@@ -92,7 +92,7 @@ export async function GET(request) {
     }
 
     // Sort all items by publication date
-    items.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+    items.sort((a, b) => new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime());
     items = items.slice(0, limit);
 
     // Generate RSS XML
