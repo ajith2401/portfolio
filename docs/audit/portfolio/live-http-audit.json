@@ -1,0 +1,1082 @@
+{
+  "sitemap": {
+    "total_locs": 3808,
+    "prefix_counts": {
+      "/": 1,
+      "/writer": 1,
+      "/screenwriter": 1,
+      "/filmmaker": 1,
+      "/books": 1,
+      "/about": 1,
+      "/quill": 3779,
+      "/spotlight": 6,
+      "/devfolio": 7,
+      "/blog": 7,
+      "/photography": 1,
+      "/privacy-policy": 1,
+      "/terms-conditions": 1
+    },
+    "total_image_locs": 3787,
+    "object_object_image_locs": 11,
+    "sample_spotlight_locs": [
+      "https://www.ajithkumarr.com/spotlight/ஆண்டெனா-மீதமர்ந்த-காக்கை",
+      "https://www.ajithkumarr.com/spotlight/முற்றிய-பிரியத்தின்-வற்றாத-துளி",
+      "https://www.ajithkumarr.com/spotlight/ஒரு-பைத்தியக்காரனின்-டைரிக்-குறிப்புகள்",
+      "https://www.ajithkumarr.com/spotlight/சிப்பிக்குள்-சிந்தா-மழை",
+      "https://www.ajithkumarr.com/spotlight/அன்புடையவளுக்கும்-அன்புக்குரியவளுக்கும்"
+    ],
+    "sample_blog_locs": [
+      "https://www.ajithkumarr.com/blog/the-human-connection-api-a-developers-guide-to-loves-bug-reports",
+      "https://www.ajithkumarr.com/blog/building-recipe-hub-a-full-stack-social-platform-for-food-enthusiasts",
+      "https://www.ajithkumarr.com/blog/building-makkalnalambot-revolutionizing-government-scheme-access-with-whatsapp",
+      "https://www.ajithkumarr.com/blog/my-journey-from-tamil-writer-to-full-stack-developer",
+      "https://www.ajithkumarr.com/blog/react-useeffect-the-complete-guide-to-dos-and-donts",
+      "https://www.ajithkumarr.com/blog/product-success-its-not-just-what-you-solve-but-how-you-solve-it"
+    ],
+    "sample_devfolio_locs": [
+      "https://www.ajithkumarr.com/devfolio/aham-daily-ritual-for-couples",
+      "https://www.ajithkumarr.com/devfolio/claude-cert-prep",
+      "https://www.ajithkumarr.com/devfolio/kural-bot-tamil-literature-assistant",
+      "https://www.ajithkumarr.com/devfolio/healthcare-chatbot",
+      "https://www.ajithkumarr.com/devfolio/sevai-bot-government-schemes-virtual-assistant",
+      "https://www.ajithkumarr.com/devfolio/recipe-hub"
+    ]
+  },
+  "api_counts": {
+    "/api/writings?limit=1": {
+      "len_writings": 1
+    },
+    "/api/books": {
+      "len_data": 5
+    },
+    "/api/tech-blog": {},
+    "/api/projects": {
+      "len_projects": 6
+    },
+    "/api/photography": {}
+  },
+  "probes": [
+    {
+      "url": "http://ajithkumarr.com/",
+      "status": 308,
+      "location": "https://ajithkumarr.com/",
+      "x_robots_tag": null,
+      "cache_control": null,
+      "title": "",
+      "canonicals": [],
+      "meta_robots": [],
+      "h1s": [],
+      "rss": [],
+      "jsonld_types": [],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": false,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://ajithkumarr.com/",
+      "status": 308,
+      "location": "https://www.ajithkumarr.com/",
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "",
+      "canonicals": [],
+      "meta_robots": [],
+      "h1s": [],
+      "rss": [],
+      "jsonld_types": [],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": false,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "Ajithkumar R — Tamil Writer, Poet, Screenwriter & Filmmaker",
+      "canonicals": [
+        "https://www.ajithkumarr.com"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "Ajithkumar R. — Tamil Writer, Poet, Screenwriter & Filmmaker"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "Person",
+        "Person"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": true
+    },
+    {
+      "url": "https://www.ajithkumarr.com/writer",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "Ajithkumar R — Tamil Writer, Author & Published Poet (அஜித்குமார் எழுத்தாளர்)",
+      "canonicals": [
+        "https://www.ajithkumarr.com/writer"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "Ajithkumar R. — Tamil Writer, Author & Poet"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "Person",
+        "FAQPage"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": true
+    },
+    {
+      "url": "https://www.ajithkumarr.com/writer/",
+      "status": 308,
+      "location": "/writer",
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "",
+      "canonicals": [],
+      "meta_robots": [],
+      "h1s": [],
+      "rss": [],
+      "jsonld_types": [],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": false,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/screenwriter",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "Ajithkumar R — Tamil Screenwriter & Story Writer (அஜித்குமார் திரைக்கதை எழுத்தாளர்)",
+      "canonicals": [
+        "https://www.ajithkumarr.com/screenwriter"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "Ajithkumar R. — Tamil Screenwriter & Story Writer"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "Person",
+        "FAQPage"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/filmmaker",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "Ajithkumar R — Independent Filmmaker & Director (அஜித்குமார் இயக்குநர்)",
+      "canonicals": [
+        "https://www.ajithkumarr.com/filmmaker"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "Ajithkumar R. — Independent Filmmaker & Director"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "Person",
+        "FAQPage"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/books",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "Published Tamil Poetry Books by Ajithkumar R (அஜித்குமார் புத்தகங்கள்)",
+      "canonicals": [
+        "https://www.ajithkumarr.com/books"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "Published Tamil Poetry Books by Ajithkumar R"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "Person",
+        "ItemList",
+        "FAQPage"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/about",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "About Ajithkumar R — Tamil Writer, Poet, Screenwriter, Filmmaker & Developer",
+      "canonicals": [
+        "https://www.ajithkumarr.com/about"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "About Ajithkumar R."
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "Person"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/quill",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "title": "Tamil Writings, Poems and Stories | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com/quill"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "A Canvas for My Boundless Expressions"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "Person"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": true,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/Quill",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "title": "Tamil Writings, Poems and Stories | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com/quill"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "A Canvas for My Boundless Expressions"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "Person"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": true,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/quill/674617c2a56c8f57d03659b4",
+      "status": 410,
+      "location": null,
+      "x_robots_tag": "noindex, nofollow, noarchive, nosnippet",
+      "cache_control": "no-cache, no-store, must-revalidate",
+      "title": "",
+      "canonicals": [],
+      "meta_robots": [],
+      "h1s": [],
+      "rss": [],
+      "jsonld_types": [],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": false,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/quill/674617c4a56c8f57d03665fe6",
+      "status": 404,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=3600, stale-while-revalidate=86400",
+      "title": "404 - Page Not Found | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com"
+      ],
+      "meta_robots": [
+        "noindex",
+        "noindex,nofollow"
+      ],
+      "h1s": [],
+      "rss": [],
+      "jsonld_types": [],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/spotlight",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "Tamil Poetry Books | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com/spotlight"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "Tamil Poetry Books"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/spotlight/67cdd38a1cf072aef6104ec3",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": "noindex, nofollow, noarchive, nosnippet",
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "title": "ஆண்டெனா மீதமர்ந்த காக்கை - Tamil Poetry Book | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com/spotlight/67cdd38a1cf072aef6104ec3"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "ஆண்டெனா மீதமர்ந்த காக்கை"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "Book"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/blog",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "title": "Technical Blog - React.js, Next.js & MERN Stack Tutorials | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com/blog"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "Technical Blog - Loading...",
+        "Technical Blog - Loading...",
+        "A Technical Journey Through Code"
+      ],
+      "rss": [
+        "https://www.ajithkumarr.com/blog/feed.xml"
+      ],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "Person",
+        "Blog"
+      ],
+      "has_blog_loading": true,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/blog/feed.xml",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "title": "Blog Post Not Found | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com"
+      ],
+      "meta_robots": [
+        "noindex",
+        "noindex, nofollow"
+      ],
+      "h1s": [
+        "Technical Blog - Loading..."
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite"
+      ],
+      "has_blog_loading": true,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/devfolio",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "Full Stack Developer & AI Architect Portfolio | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com/devfolio"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "Person"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/photography",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "Ajithkumar R — Tamil Writer, Poet, Screenwriter & Filmmaker",
+      "canonicals": [
+        "https://www.ajithkumarr.com"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "Photography Services"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/privacy-policy",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "Privacy Policy | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "Privacy Policy"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/terms-conditions",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "Terms and Conditions | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "Terms and Conditions"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/cancellation-refund",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "Cancellation & Refund Policy | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "Cancellation and Refund Policy"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/shipping-delivery",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "Shipping & Delivery Policy | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "Shipping and Delivery Policy"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/offline",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "Ajithkumar R — Tamil Writer, Poet, Screenwriter & Filmmaker",
+      "canonicals": [
+        "https://www.ajithkumarr.com"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "You're currently offline"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/subscription-verified",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": "noindex, nofollow",
+      "cache_control": "private, no-cache",
+      "title": "Subscription Verified | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com"
+      ],
+      "meta_robots": [
+        "noindex"
+      ],
+      "h1s": [
+        "Subscription Verified!"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/unsubscribed",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": "noindex, nofollow",
+      "cache_control": "private, no-cache",
+      "title": "Unsubscribed | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com"
+      ],
+      "meta_robots": [
+        "noindex"
+      ],
+      "h1s": [
+        "You've Been Unsubscribed"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/search?q=test",
+      "status": 404,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "404 - Page Not Found | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com"
+      ],
+      "meta_robots": [
+        "noindex",
+        "noindex,nofollow"
+      ],
+      "h1s": [
+        "404"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/images/fallback-cover.jpg",
+      "status": 404,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=31536000, immutable",
+      "title": "404 - Page Not Found | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com"
+      ],
+      "meta_robots": [
+        "noindex",
+        "noindex,nofollow"
+      ],
+      "h1s": [
+        "404"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/safari-pinned-tab.svg",
+      "status": 404,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=31536000, immutable",
+      "title": "404 - Page Not Found | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com"
+      ],
+      "meta_robots": [
+        "noindex",
+        "noindex,nofollow"
+      ],
+      "h1s": [
+        "404"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/browserconfig.xml",
+      "status": 404,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "404 - Page Not Found | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com"
+      ],
+      "meta_robots": [
+        "noindex",
+        "noindex,nofollow"
+      ],
+      "h1s": [
+        "404"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/favicon.svg",
+      "status": 404,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=31536000, immutable",
+      "title": "404 - Page Not Found | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com"
+      ],
+      "meta_robots": [
+        "noindex",
+        "noindex,nofollow"
+      ],
+      "h1s": [
+        "404"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/non-existent-test-page-xyz",
+      "status": 404,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "404 - Page Not Found | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com"
+      ],
+      "meta_robots": [
+        "noindex",
+        "noindex,nofollow"
+      ],
+      "h1s": [
+        "404"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "note": "Googlebot /blog",
+      "url": "https://www.ajithkumarr.com/blog",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "title": "Technical Blog - React.js, Next.js & MERN Stack Tutorials | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com/blog"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "Technical Blog - Loading...",
+        "Technical Blog - Loading...",
+        "A Technical Journey Through Code"
+      ],
+      "rss": [
+        "https://www.ajithkumarr.com/blog/feed.xml"
+      ],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "Person",
+        "Blog"
+      ],
+      "has_blog_loading": true,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "note": "Googlebot /devfolio",
+      "url": "https://www.ajithkumarr.com/devfolio",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=0, must-revalidate",
+      "title": "Full Stack Developer & AI Architect Portfolio | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com/devfolio"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "Person"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false
+    },
+    {
+      "url": "https://www.ajithkumarr.com/blog/the-human-connection-api-a-developers-guide-to-loves-bug-reports",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "title": "The Human Connection API: A Developer's Guide to Love's Bug Reports | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com/blog/the-human-connection-api-a-developers-guide-to-loves-bug-reports"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "Technical Blog - Loading...",
+        "The Human Connection API: A Developer's Guide to Love's Bug Reports"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "BlogPosting",
+        "BlogPosting"
+      ],
+      "has_blog_loading": true,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false,
+      "note": "sample_detail"
+    },
+    {
+      "url": "https://www.ajithkumarr.com/devfolio/aham-daily-ritual-for-couples",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "title": "Aham — Daily Ritual for Couples | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com/devfolio/aham-daily-ritual-for-couples"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "Aham — Daily Ritual for Couples"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "MobileApplication"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false,
+      "note": "sample_detail"
+    },
+    {
+      "url": "https://www.ajithkumarr.com/spotlight/%E0%AE%86%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AF%86%E0%AE%A9%E0%AE%BE-%E0%AE%AE%E0%AF%80%E0%AE%A4%E0%AE%AE%E0%AE%B0%E0%AF%8D%E0%AE%A8%E0%AF%8D%E0%AE%A4-%E0%AE%95%E0%AE%BE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%88",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "private, no-cache, no-store, max-age=0, must-revalidate",
+      "title": "ஆண்டெனா மீதமர்ந்த காக்கை - Tamil Poetry Book | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com/spotlight/%E0%AE%86%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AF%86%E0%AE%A9%E0%AE%BE-%E0%AE%AE%E0%AF%80%E0%AE%A4%E0%AE%AE%E0%AE%B0%E0%AF%8D%E0%AE%A8%E0%AF%8D%E0%AE%A4-%E0%AE%95%E0%AE%BE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%88"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "ஆண்டெனா மீதமர்ந்த காக்கை"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "Book"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false,
+      "note": "sample_detail"
+    },
+    {
+      "url": "https://www.ajithkumarr.com/quill/%E0%AE%95%E0%AE%BE%E0%AE%A9%E0%AE%B2%E0%AF%8D%E0%AE%B5%E0%AE%B0%E0%AE%BF%E0%AE%AF%E0%AF%81%E0%AE%AE%E0%AF%8D-%E0%AE%95%E0%AE%B2%E0%AF%8D%E0%AE%B2%E0%AF%81%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AF%81%E0%AE%AE%E0%AF%8D",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=3600, stale-while-revalidate=86400",
+      "title": "கானல்வரியும் கல்லுருவும் | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com/quill/%E0%AE%95%E0%AE%BE%E0%AE%A9%E0%AE%B2%E0%AF%8D%E0%AE%B5%E0%AE%B0%E0%AE%BF%E0%AE%AF%E0%AF%81%E0%AE%AE%E0%AF%8D-%E0%AE%95%E0%AE%B2%E0%AF%8D%E0%AE%B2%E0%AF%81%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AF%81%E0%AE%AE%E0%AF%8D"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "கானல்வரியும் கல்லுருவும்"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "CreativeWork",
+        "BreadcrumbList"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false,
+      "note": "sample_detail"
+    },
+    {
+      "url": "https://www.ajithkumarr.com/quill/%E0%AE%95%E0%AE%BE%E0%AE%A9%E0%AE%B2%E0%AF%8D%E0%AE%B5%E0%AE%B0%E0%AE%BF%E0%AE%AF%E0%AF%81%E0%AE%AE%E0%AF%8D-%E0%AE%95%E0%AE%B2%E0%AF%8D%E0%AE%B2%E0%AF%81%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AF%81%E0%AE%AE%E0%AF%8D?returnPage=1",
+      "status": 200,
+      "location": null,
+      "x_robots_tag": null,
+      "cache_control": "public, max-age=3600, stale-while-revalidate=86400",
+      "title": "கானல்வரியும் கல்லுருவும் | Ajithkumar R",
+      "canonicals": [
+        "https://www.ajithkumarr.com/quill/%E0%AE%95%E0%AE%BE%E0%AE%A9%E0%AE%B2%E0%AF%8D%E0%AE%B5%E0%AE%B0%E0%AE%BF%E0%AE%AF%E0%AF%81%E0%AE%AE%E0%AF%8D-%E0%AE%95%E0%AE%B2%E0%AF%8D%E0%AE%B2%E0%AF%81%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AF%81%E0%AE%AE%E0%AF%8D"
+      ],
+      "meta_robots": [
+        "index, follow"
+      ],
+      "h1s": [
+        "கானல்வரியும் கல்லுருவும்"
+      ],
+      "rss": [],
+      "jsonld_types": [
+        "Person",
+        "WebSite",
+        "CreativeWork",
+        "BreadcrumbList"
+      ],
+      "has_blog_loading": false,
+      "has_return_page": false,
+      "has_yandex_placeholder": true,
+      "has_600_plus": false,
+      "note": "sample_quill_returnPage"
+    }
+  ]
+}

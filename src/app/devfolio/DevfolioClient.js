@@ -6,23 +6,25 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Github, ExternalLink, Search } from 'lucide-react';
 import { useGetProjectsQuery } from '@/services/api';
-import { useRouter, useSearchParams } from 'next/navigation';
 import { getSafeUrl } from '@/utils/slugGenerator';
 
 const DevfolioClient = ({ initialProjects = [] }) => {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  
-  // Get pagination and filter state from URL or use defaults
-  const initialPage = parseInt(searchParams.get('page') || '1', 10);
-  const initialCategory = searchParams.get('category') || 'All Projects';
-  const initialSearchQuery = searchParams.get('search') || '';
-  
-  const [currentPage, setCurrentPage] = useState(initialPage);
-  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
-  const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [selectedCategory, setSelectedCategory] = useState('All Projects');
+  const [searchQuery, setSearchQuery] = useState('');
   const [categories, setCategories] = useState(['All Projects']);
   const [totalPages, setTotalPages] = useState(1);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const p = parseInt(params.get('page') || '1', 10);
+    const c = params.get('category') || 'All Projects';
+    const q = params.get('search') || '';
+    if (p > 1) setCurrentPage(p);
+    if (c !== 'All Projects') setSelectedCategory(c);
+    if (q) setSearchQuery(q);
+  }, []);
 
   // Extract unique categories from projects on mount
   useEffect(() => {

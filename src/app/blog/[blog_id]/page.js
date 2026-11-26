@@ -1,7 +1,8 @@
 import { isPrerenderSafeSlug } from '@/lib/static-params';
-import { safeJsonLd } from '@/lib/content-contract/structured-data';
+import { safeJsonLd, buildBreadcrumbJsonLd } from '@/lib/content-contract/structured-data';
 // src/app/blog/[blog_id]/page.js
-import { notFound, redirect } from 'next/navigation';
+import { cache } from 'react';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { TechBlog } from '@/models/techblog.model';
 import connectDB from '@/lib/db';
 import mongoose from 'mongoose';
@@ -18,7 +19,7 @@ function logPageAccess(identifier, accessType, userAgent) {
   console.log(`[PAGE] ${timestamp} | /blog/${identifier} | ${accessType} | UA: ${userAgent?.substring(0, 50) || 'unknown'}`);
 }
 
-async function getTechBlog(blog_id) {
+const getTechBlog = cache(async (blog_id) => {
   try {
     const conn = await connectDB();
     if (!conn) {
@@ -27,12 +28,12 @@ async function getTechBlog(blog_id) {
     
     let techBlog;
     
-    // First, try to find by slug
+    // First, try to find by slug (published only)
     if (!isObjectId(blog_id)) {
       techBlog = await TechBlog.findOne({ 
         slug: blog_id.toLowerCase().trim(),
         status: 'published'
-      }).exec(); // Add .exec() to ensure promise is returned
+      }).lean();
       
       if (techBlog) {
         logPageAccess(blog_id, 'SLUG-SUCCESS', '');
@@ -40,7 +41,7 @@ async function getTechBlog(blog_id) {
       }
     }
     
-    // If not found by slug and it's a valid ObjectId, try ObjectId
+    // If it's a valid ObjectId, try ObjectId (published only)
     if (isObjectId(blog_id)) {
       techBlog = await TechBlog.findOne({ 
         _id: blog_id,
@@ -61,7 +62,7 @@ async function getTechBlog(blog_id) {
     logPageAccess(blog_id, 'ERROR', '');
     return null;
   }
-}
+});
 
 // Generate metadata for SEO
 export async function generateMetadata(props) {
@@ -75,7 +76,7 @@ export async function generateMetadata(props) {
       return {
         title: 'Blog Post Not Found',
         description: 'The requested blog post could not be found. Browse other tech articles by Ajithkumar R.',
-        robots: 'noindex, nofollow'
+        robots: { index: false, follow: false }
       };
     }
     
@@ -83,7 +84,7 @@ export async function generateMetadata(props) {
     
     // All canonical and OG URLs should use techBlog.slug if available
     const canonicalUrl = techBlog.slug 
-      ? `https://www.ajithkumarr.com/blog/${techBlog.slug}`
+      ? `https://www.ajithkumarr.com/blog/${encodeURIComponent(techBlog.slug)}`
       : `https://www.ajithkumarr.com/blog/${techBlog._id}`;
     
     return {
@@ -93,8 +94,9 @@ export async function generateMetadata(props) {
       authors: [{ name: techBlog.author?.name || 'Ajithkumar R' }],
       creator: techBlog.author?.name || 'Ajithkumar R',
       publisher: 'Ajithkumar R',
-      robots: accessType === 'objectId' ? 'noindex, nofollow, noarchive, nosnippet' : 'index, follow',
-      canonical: canonicalUrl,
+      robots: accessType === 'objectId'
+        ? { index: false, follow: false }
+        : { index: true, follow: true },
       openGraph: {
         title: techBlog.seo?.ogTitle || techBlog.title,
         description: techBlog.seo?.ogDescription || techBlog.metaDescription || techBlog.excerpt,
@@ -143,20 +145,24 @@ export async function generateMetadata(props) {
 
 // JSON-LD structured data for better SEO
 function generateStructuredData(techBlog) {
+  const canonicalUrl = `https://www.ajithkumarr.com/blog/${encodeURIComponent(techBlog.slug || techBlog._id)}`;
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
+    '@id': `${canonicalUrl}#blogpost`,
+    url: canonicalUrl,
     headline: techBlog.title,
     description: techBlog.metaDescription || techBlog.excerpt,
-    image: techBlog.images?.large || techBlog.images?.medium,
+    image: techBlog.images?.large || techBlog.images?.medium || 'https://www.ajithkumarr.com/opengraph-image.jpg',
     author: {
       '@type': 'Person',
+      '@id': 'https://www.ajithkumarr.com/#ajithkumar',
       name: techBlog.author?.name || 'Ajithkumar R',
-      email: techBlog.author?.email || 'contact@ajithkumarr.com',
       url: 'https://www.ajithkumarr.com/about'
     },
     publisher: {
       '@type': 'Person',
+      '@id': 'https://www.ajithkumarr.com/#ajithkumar',
       name: 'Ajithkumar R',
       url: 'https://www.ajithkumarr.com'
     },
@@ -164,11 +170,11 @@ function generateStructuredData(techBlog) {
     dateModified: techBlog.updatedAt || techBlog.publishedAt,
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://www.ajithkumarr.com/blog/${techBlog.slug || techBlog._id}`
+      '@id': canonicalUrl
     },
     keywords: techBlog.tags?.join(', ') || '',
     articleSection: techBlog.category,
-    wordCount: techBlog.wordCount,
+    ...(techBlog.wordCount ? { wordCount: techBlog.wordCount } : {}),
     timeRequired: `PT${techBlog.readTime || 5}M`,
     inLanguage: 'en-US'
   };
@@ -178,37 +184,29 @@ function generateStructuredData(techBlog) {
 export default async function BlogDetailPage(props) {
   const params = await props.params;
   const { blog_id } = params;
-  let techBlog = null;
-  let accessType = null;
-
-  if (mongoose.Types.ObjectId.isValid(blog_id)) {
-    try {
-      techBlog = await TechBlog.findById(blog_id).lean();
-      if (techBlog) accessType = 'objectId';
-    } catch (e) {}
-  }
-  if (!techBlog) {
-    techBlog = await TechBlog.findOne({ slug: blog_id }).lean();
-    if (techBlog) accessType = 'slug';
-  }
-  if (!techBlog) {
+  const result = await getTechBlog(blog_id);
+  if (!result) {
     return notFound();
   }
 
-  // Don't redirect ObjectId URLs to avoid "Page with redirect" SEO issues
-  // Instead, let canonical URLs and robots.txt handle proper indexing
+  const { techBlog, accessType } = result;
+  if (accessType === 'objectId' && techBlog.slug) {
+    permanentRedirect(`/blog/${encodeURIComponent(techBlog.slug)}`);
+  }
 
-  // Convert MongoDB _id to string for client component
-  const techBlogData = {
+  // Convert MongoDB _id and dates cleanly for client component
+  const techBlogData = JSON.parse(JSON.stringify({
     ...techBlog,
     _id: techBlog._id.toString(),
-    createdAt: techBlog.createdAt?.toISOString(),
-    updatedAt: techBlog.updatedAt?.toISOString(),
-    publishedAt: techBlog.publishedAt?.toISOString(),
-    lastModified: techBlog.lastModified?.toISOString()
-  };
+  }));
 
+  const canonicalUrl = `https://www.ajithkumarr.com/blog/${encodeURIComponent(techBlogData.slug || techBlogData._id)}`;
   const structuredData = generateStructuredData(techBlogData);
+  const breadcrumbData = buildBreadcrumbJsonLd([
+    { name: 'Home', url: 'https://www.ajithkumarr.com' },
+    { name: 'Blog', url: 'https://www.ajithkumarr.com/blog' },
+    { name: techBlogData.title, url: canonicalUrl },
+  ]);
 
   return (
     <>
@@ -219,8 +217,14 @@ export default async function BlogDetailPage(props) {
           __html: safeJsonLd(structuredData)
         }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(breadcrumbData)
+        }}
+      />
       
-      <BlogDetailClient blog={techBlog} blogId={techBlog._id.toString()} />
+      <BlogDetailClient blog={techBlogData} blogId={techBlogData._id} />
     </>
   );
 }

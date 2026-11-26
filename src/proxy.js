@@ -70,35 +70,32 @@ export function proxy(request) {
   const contentSections = ['blog', 'quill', 'devfolio', 'spotlight'];
   
   if (contentSections.includes(section) && identifier) {
-    // ONLY block if it's an ObjectId, allow slug URLs to pass through
-    if (isObjectId(identifier)) {
+    // Check known problematic GSC IDs first (including legacy 25-char typo IDs)
+    if (BLOCKED_OBJECT_IDS.has(identifier)) {
+      console.log(`[BLOCKED] ${clientIP} | Problematic URL: ${pathname} | UA: ${userAgent.substring(0, 50)}`);
       
-      // Check if it's one of the known problematic IDs
-      if (BLOCKED_OBJECT_IDS.has(identifier)) {
-        console.log(`[BLOCKED] ${clientIP} | Problematic URL: ${pathname} | UA: ${userAgent.substring(0, 50)}`);
-        
-        // Return 410 Gone for these specific URLs
-        return new NextResponse(
-          JSON.stringify({
-            error: 'Gone',
-            message: 'This content has been permanently moved to a new URL structure.',
-            timestamp: new Date().toISOString(),
-            redirect: `Please visit https://www.ajithkumarr.com/${section}/ to find the content.`
-          }),
-          {
-            status: 410, // Gone - indicates the resource is no longer available
-            headers: {
-              'Content-Type': 'application/json',
-              'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet',
-              'Cache-Control': 'no-cache, no-store, must-revalidate',
-              'Pragma': 'no-cache',
-              'Expires': '0'
-            }
+      return new NextResponse(
+        JSON.stringify({
+          error: 'Gone',
+          message: 'This content has been permanently moved to a new URL structure.',
+          timestamp: new Date().toISOString(),
+          redirect: `Please visit https://www.ajithkumarr.com/${section}/ to find the content.`
+        }),
+        {
+          status: 410,
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet',
+            'Cache-Control': 'no-cache, no-store, must-revalidate',
+            'Pragma': 'no-cache',
+            'Expires': '0'
           }
-        );
-      }
-      
-      // For other ObjectId URLs, let them pass through but mark as noindex
+        }
+      );
+    }
+
+    // For other ObjectId URLs, let them pass through (or redirect) but mark as noindex
+    if (isObjectId(identifier)) {
       console.log(`[NOINDEX] ${clientIP} | ObjectId URL: ${pathname} | UA: ${userAgent.substring(0, 50)}`);
       
       const response = NextResponse.next();
@@ -142,24 +139,18 @@ export function proxy(request) {
     return response;
   }
 
-  // 6. Handle search engine crawlers with special treatment
+  // 6. Handle search engine crawlers with special treatment (without skipping security headers)
   const isCrawler = /bot|crawler|spider|scraper/i.test(userAgent);
-  
+  const isNonGoogleCrawler = isCrawler && !/googlebot/i.test(userAgent);
   if (isCrawler) {
     console.log(`[CRAWLER] ${clientIP} | ${pathname} | ${userAgent.substring(0, 100)}`);
-    
-    // Add crawl delay for non-Google bots
-    const isGoogleBot = /googlebot/i.test(userAgent);
-    if (!isGoogleBot) {
-      // Add a small delay for other bots
-      const response = NextResponse.next();
-      response.headers.set('X-Crawl-Delay', '2');
-      return response;
-    }
   }
 
   // 7. Default response with comprehensive security and SEO headers
   const response = NextResponse.next();
+  if (isNonGoogleCrawler) {
+    response.headers.set('X-Crawl-Delay', '2');
+  }
   
   // Security headers
   response.headers.set('X-Frame-Options', 'SAMEORIGIN');

@@ -14,7 +14,6 @@ import {
   Camera,
   PlayCircle
 } from 'lucide-react';
-import PersonSchema from '@/components/schema/PersonSchema';
 
 export const metadata = {
   title: { absolute: "Ajithkumar R — Independent Filmmaker & Director (அஜித்குமார் இயக்குநர்)" },
@@ -122,7 +121,6 @@ export default function FilmmakerPage() {
 
   return (
     <main className="min-h-screen py-12 md:py-16">
-      <PersonSchema includeFullBio={true} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema) }}

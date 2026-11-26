@@ -6,7 +6,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, Search } from 'lucide-react';
 import { useGetTechBlogsQuery } from '@/services/api';
-import { useSearchParams } from 'next/navigation';
 import { getSafeUrl } from '@/utils/slugGenerator';
 
 const TechBlogCard = ({ post, idx }) => {
@@ -92,18 +91,17 @@ const TechBlogCard = ({ post, idx }) => {
   );
 };
 
-export default function TechBlogClient({ initialPosts }) {
-  const searchParams = useSearchParams();
-  
-  // Get pagination and filter state from URL or use defaults
-  const initialPage = parseInt(searchParams.get('page') || '1', 10);
-  const initialCategory = searchParams.get('category') || 'all';
-  const initialSearchQuery = searchParams.get('search') || '';
-  
+export default function TechBlogClient({
+  initialPosts = [],
+  initialPage = 1,
+  initialCategory = 'all',
+  initialSearch = '',
+  initialTotalPages = 1,
+}) {
   const [currentPage, setCurrentPage] = useState(initialPage);
   const [activeFilter, setActiveFilter] = useState(initialCategory);
-  const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
-  const [totalPages, setTotalPages] = useState(1);
+  const [searchQuery, setSearchQuery] = useState(initialSearch);
+  const [totalPages, setTotalPages] = useState(initialTotalPages);
   
   // Use RTK Query hook for fetching tech blogs
   const { data, isLoading } = useGetTechBlogsQuery(
@@ -113,10 +111,9 @@ export default function TechBlogClient({ initialPosts }) {
       search: searchQuery 
     },
     {
-      // Skip the query only if we're on page 1, showing all posts, have no search query,
-      // and have initialPosts
-      skip: currentPage === 1 && activeFilter === 'all' && 
-            searchQuery === '' && initialPosts?.length > 0
+      // Skip the query when initial SSR state matches current filters
+      skip: currentPage === initialPage && activeFilter === initialCategory && 
+            searchQuery === initialSearch && initialPosts?.length > 0
     }
   );
 
@@ -150,7 +147,7 @@ export default function TechBlogClient({ initialPosts }) {
   }, [data]);
 
   // Use the data from RTK Query or fall back to initial posts
-  const posts = (currentPage === 1 && activeFilter === 'all' && searchQuery === '' && !data)
+  const posts = (currentPage === initialPage && activeFilter === initialCategory && searchQuery === initialSearch && !data)
     ? initialPosts
     : data?.techBlogs || [];
 

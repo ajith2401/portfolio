@@ -1,12 +1,9 @@
 import { safeJsonLd } from '@/lib/content-contract/structured-data';
 // src/app/blog/page.js
 import Link from 'next/link';
-import { Suspense } from 'react';
 import connectDB from '@/lib/db';
 import { TechBlog } from '@/models';
 import TechBlogClient from './TechBlogClient';
-import DeveloperSchema from '@/components/schema/DeveloperSchema';
-import PageSEO from '@/components/SEO/PageSEO';
 import { notFound } from 'next/navigation';
 
 // Enhanced metadata for better SEO
@@ -61,7 +58,7 @@ export const metadata = {
     canonical: 'https://www.ajithkumarr.com/blog',
     types: {
       'application/rss+xml': [
-        { url: '/blog/feed.xml', title: 'Tech Blog RSS Feed' }
+        { url: '/api/feed?type=blog', title: 'Tech Blog RSS Feed' }
       ]
     }
   },
@@ -101,7 +98,6 @@ function BlogLoading() {
 
 // Set dynamic rendering since we use searchParams
 export const dynamic = 'force-dynamic';
-export const revalidate = 60; // Revalidate every 60 seconds
 
 // Server component for better SEO
 export default async function TechBlogPage(props) {
@@ -210,55 +206,14 @@ export default async function TechBlogPage(props) {
 
     return (
       <>
-        {/* Enhanced SEO metadata */}
-        <PageSEO
-          title={`Technical Blog${category ? ` - ${category}` : ''}${tag ? ` - ${tag}` : ''}${search ? ` - ${search}` : ''}`}
-          description={`${search ? `Search results for "${search}" in` : 'Explore'} React.js, Next.js, Node.js, and MERN stack tutorials. Learn modern web development through practical examples and best practices.`}
-          canonicalPath="/blog"
-          ogType="website"
-          keywords={[
-            'React.js tutorials',
-            'Next.js guide', 
-            'MERN stack',
-            'JavaScript',
-            'Node.js',
-            'MongoDB',
-            'Tamil developer',
-            ...(category ? [category] : []),
-            ...(tag ? [tag] : [])
-          ]}
-          category="Technology"
+        {/* Main content rendered directly on server for full crawlability */}
+        <TechBlogClient 
+          initialPosts={serializedData.posts}
+          initialPage={page}
+          initialCategory={category || 'all'}
+          initialSearch={search || ''}
+          initialTotalPages={totalPages}
         />
-
-        {/* Developer Schema for technical expertise */}
-        <DeveloperSchema 
-          includedSkills={[
-            'JavaScript',
-            'React.js',
-            'Next.js',
-            'Node.js',
-            'Express.js',
-            'MongoDB',
-            'MERN Stack',
-            'Full Stack Development',
-            'RESTful APIs',
-            'Web Development',
-            'Frontend Development',
-            'Backend Development',
-            'Database Design',
-            'TypeScript',
-            'GraphQL',
-            'AWS',
-            'Docker'
-          ]} 
-        />
-        
-        {/* Main content */}
-        <Suspense fallback={<BlogLoading />}>
-           <TechBlogClient 
-            initialPosts={serializedData.posts}
-          />
-        </Suspense>
 
         {/* Additional structured data for blog listing */}
         <script

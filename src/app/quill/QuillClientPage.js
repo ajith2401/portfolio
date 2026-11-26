@@ -7,8 +7,8 @@ import { resolveCoverSrc } from '@/lib/cover-src';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Search, CalendarIcon, SortAsc, SortDesc } from 'lucide-react';
 import { useGetWritingsQuery } from '@/services/api';
-import PersonSchema from '@/components/schema/PersonSchema';
 import { getSafeUrl } from '@/utils/slugGenerator';
+import { writingPath } from '@/lib/content-contract/seo.js';
 import PoemPreview from './PoemPreview';
 
 // Safe localStorage access functions
@@ -123,7 +123,7 @@ const QuillClientPage = ({ initialWritings = [], initialPagination = null }) => 
     },
     {
       // Skip RTK query on pristine default view if server-rendered initialWritings is available
-      skip: !isMounted || (isDefaultView && initialWritings.length > 0 && !isInitialized)
+      skip: !isMounted || !isInitialized || (isDefaultView && initialWritings.length > 0)
     }
   );
 
@@ -299,9 +299,6 @@ const QuillClientPage = ({ initialWritings = [], initialPagination = null }) => 
 
   return (
   <main className="min-h-screen tamil-quill">
-      {/* Add PersonSchema for writer identity */}
-      <PersonSchema includeFullBio={true} />
-      
       {/* Hero Section */}
       <div className="w-full py-8 sm:py-12 lg:py-16 px-4 mb-4 sm:mb-6 lg:mb-8">
         <div className="max-w-6xl mx-auto text-center">
@@ -456,7 +453,8 @@ const QuillClientPage = ({ initialWritings = [], initialPagination = null }) => 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-foreground">
             {writings.map((writing) => (
               <Link 
-                href={`${getSafeUrl(writing, 'quill')}?returnPage=${currentPage}`} 
+                href={writing.slug ? writingPath(writing.slug) : getSafeUrl(writing, 'quill')}
+                onClick={() => setLocalStorage('quillPage', String(currentPage))}
                 key={writing._id}
                 className="block w-full"
               >

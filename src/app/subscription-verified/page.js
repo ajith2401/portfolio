@@ -4,7 +4,7 @@ import Link from 'next/link';
 export const metadata = {
   title: 'Subscription Verified',
   description: 'Your email subscription has been successfully verified.',
-  robots: { index: false }
+  robots: { index: false, follow: false },
 };
 
 export default function SubscriptionVerifiedPage() {

@@ -69,7 +69,7 @@ const SpotlightClient = ({ initialBooks = [], musicVideos = [] }) => {
                     {/* Fixed aspect ratio container for book cover */}
                     <div className="relative w-full aspect-[3/4] mb-6 overflow-hidden rounded-lg">
                       <Image
-                        src={book.coverImage || '/images/fallback-cover.jpg'}
+                        src={book.coverImage || '/placeholder.jpg'}
                         alt={book.title || 'Book cover'}
                         fill
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -129,13 +129,13 @@ const SpotlightClient = ({ initialBooks = [], musicVideos = [] }) => {
                 className="group relative overflow-hidden rounded-xl aspect-video clean-container"
               >
                 <Image
-                  src={video.thumbnail || '/images/fallback-thumbnail.jpg'}
+                  src={video.thumbnail || '/placeholder.jpg'}
                   alt={video.title || 'Music video thumbnail'}
                   fill
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
                   onError={(e) => {
                     console.error(`Failed to load image: ${video.thumbnail}`);
-                    e.target.src = '/images/fallback-thumbnail.jpg';
+                    e.target.src = '/placeholder.jpg';
                   }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent/10 
@@ -177,7 +177,7 @@ const SpotlightClient = ({ initialBooks = [], musicVideos = [] }) => {
               {/* Book Image */}
               <div className="relative h-[400px] md:h-[500px] rounded-xl overflow-hidden shadow-lg">
                 <Image
-                  src={selectedBook.coverImage || '/images/fallback-cover.jpg'}
+                  src={selectedBook.coverImage || '/placeholder.jpg'}
                   alt={selectedBook.title || 'Book cover'}
                   fill
                   className="object-cover transition-transform duration-300 hover:scale-105"

@@ -4,7 +4,7 @@ import Link from 'next/link';
 export const metadata = {
   title: 'Unsubscribed',
   description: 'You have been successfully unsubscribed from email notifications.',
-  robots: { index: false }
+  robots: { index: false, follow: false },
 };
 
 export default function UnsubscribedPage() {
