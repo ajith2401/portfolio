@@ -101,7 +101,6 @@ function BlogLoading() {
 
 // Set dynamic rendering since we use searchParams
 export const dynamic = 'force-dynamic';
-export const revalidate = 60; // Revalidate every 60 seconds
 
 // Server component for better SEO
 export default async function TechBlogPage(props) {
@@ -110,7 +109,7 @@ export default async function TechBlogPage(props) {
     await connectDB();
     
     // Get query parameters for filtering
-    const page = parseInt(searchParams?.page) || 1;
+    const page = Math.min(10000, Math.max(1, parseInt(searchParams?.page, 10) || 1));
     const category = searchParams?.category;
     const tag = searchParams?.tag;
     const search = searchParams?.search;
@@ -133,7 +132,8 @@ export default async function TechBlogPage(props) {
     }
 
     // Fetch posts with proper sorting and pagination
-    const [posts, totalPosts, categories, popularTags] = await Promise.all([
+    // Only what the page renders: the list, its count and the category chips.
+    const [posts, totalPosts, categories] = await Promise.all([
       TechBlog.find(query)
         .sort(search ? { score: { $meta: 'textScore' }, publishedAt: -1 } : { publishedAt: -1 })
         .skip(skip)
@@ -146,22 +146,7 @@ export default async function TechBlogPage(props) {
       
       // Get all categories for navigation
       TechBlog.distinct('category', { status: 'published' }),
-      
-      // Get popular tags
-      TechBlog.aggregate([
-        { $match: { status: 'published' } },
-        { $unwind: '$tags' },
-        { $group: { _id: '$tags', count: { $sum: 1 } } },
-        { $sort: { count: -1 } },
-        { $limit: 20 }
-      ])
     ]);
-
-    // Get featured posts for first page
-    let featuredPosts = [];
-    if (page === 1 && !category && !tag && !search) {
-      featuredPosts = await TechBlog.getFeatured(3);
-    }
 
     // Calculate pagination info
     const totalPages = Math.ceil(totalPosts / limit);
@@ -171,15 +156,6 @@ export default async function TechBlogPage(props) {
     // Serialize data for client component
     const serializedData = {
       posts: posts.map(post => ({
-        ...post,
-        slug: post.slug,
-        _id: post._id.toString(),
-        createdAt: post.createdAt?.toString(),
-        updatedAt: post.updatedAt?.toString(),
-        publishedAt: post.publishedAt?.toString(),
-        lastModified: post.lastModified?.toString()
-      })),
-      featuredPosts: featuredPosts.map(post => ({
         ...post,
         slug: post.slug,
         _id: post._id.toString(),
@@ -198,10 +174,6 @@ export default async function TechBlogPage(props) {
       },
       filters: {
         categories,
-        popularTags: popularTags.map(tag => ({
-          name: tag._id,
-          count: tag.count
-        })),
         activeCategory: category,
         activeTag: tag,
         searchQuery: search
@@ -255,8 +227,10 @@ export default async function TechBlogPage(props) {
         
         {/* Main content */}
         <Suspense fallback={<BlogLoading />}>
-           <TechBlogClient 
+           <TechBlogClient
             initialPosts={serializedData.posts}
+            initialTotalPages={serializedData.pagination.totalPages}
+            categories={serializedData.filters.categories}
           />
         </Suspense>
 

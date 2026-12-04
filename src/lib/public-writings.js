@@ -37,11 +37,16 @@ export async function toCardsWithPreview(docs) {
   return docs.map((d) => ({ ...toPublicWritingCard(d), preview: byId.get(String(d._id)) || null }));
 }
 
-export async function listPublishedCards({ category, search, sort = { publishedAt: -1, createdAt: -1 }, skip = 0, limit = 12 } = {}) {
+export async function listPublishedCards({ category, search, sort = { publishedAt: -1, createdAt: -1 }, from = null, to = null, skip = 0, limit = 12 } = {}) {
   await connectDB();
   const query = { status: 'published' };
   if (category) query.category = category;
   if (search) query.$text = { $search: search };
+  if (from || to) {
+    query.publishedAt = {};
+    if (from) query.publishedAt.$gte = from;
+    if (to) query.publishedAt.$lte = to;
+  }
   const [total, docs] = await Promise.all([
     Writing.countDocuments(query),
     Writing.find(query).select(CARD_FIELDS).sort(sort).skip(skip).limit(limit).lean(),

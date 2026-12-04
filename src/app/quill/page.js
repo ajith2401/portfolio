@@ -2,6 +2,7 @@
 import { Suspense } from 'react';
 import QuillClientPage from './QuillClientPage';
 import { listPublishedCards } from '@/lib/public-writings';
+import { normalizeWritingCategory, normalizeWritingSort, parseDay, writingSortSpec } from '@/lib/writing-categories';
 
 // Metadata must be in a server component, not a client component
 export const revalidate = 60;
@@ -72,17 +73,32 @@ export default async function QuillPage(props) {
     limit: 12
   };
 
-  try {
-    const page = Math.max(1, parseInt(searchParams?.page || '1', 10) || 1);
-    const limit = 12;
-    const category = searchParams?.category && searchParams.category !== 'All Writings'
-      ? String(searchParams.category).slice(0, 50) : undefined;
+  let initialFilters = { category: null, search: '', sortBy: 'date', startDate: '', endDate: '' };
 
-    const first = await listPublishedCards({ category, skip: 0, limit: 1 });
-    const total = first.total;
+  try {
+    const page = Math.max(1, Math.min(10000, parseInt(searchParams?.page || '1', 10) || 1));
+    const limit = 12;
+    // Same normalisation as /api/writings so the server-rendered list matches the client filters.
+    const category = normalizeWritingCategory(searchParams?.category);
+    const search = String(searchParams?.search || '').trim().slice(0, 200);
+    const sortBy = normalizeWritingSort(searchParams?.sortBy);
+    const from = parseDay(searchParams?.startDate);
+    const to = parseDay(searchParams?.endDate, true);
+    initialFilters = {
+      category,
+      search,
+      sortBy,
+      startDate: from ? String(searchParams.startDate) : '',
+      endDate: to ? String(searchParams.endDate) : '',
+    };
+    const base = { category: category || undefined, search: search || undefined, sort: writingSortSpec(sortBy), from, to, limit };
+
+    let { total, cards } = await listPublishedCards({ ...base, skip: (page - 1) * limit });
     const totalPages = Math.ceil(total / limit) || 1;
     const safePage = Math.min(page, totalPages);
-    const { cards } = await listPublishedCards({ category, skip: (safePage - 1) * limit, limit });
+    if (safePage !== page) {
+      ({ cards } = await listPublishedCards({ ...base, skip: (safePage - 1) * limit }));
+    }
 
     // Public cards only: no body, ratings or revisions reach the client.
     initialWritings = cards.map((c) => ({
@@ -114,9 +130,10 @@ export default async function QuillPage(props) {
 
   return (
     <Suspense fallback={<QuillLoading />}>
-      <QuillClientPage 
-        initialWritings={initialWritings} 
-        initialPagination={initialPagination} 
+      <QuillClientPage
+        initialWritings={initialWritings}
+        initialPagination={initialPagination}
+        initialFilters={initialFilters}
       />
     </Suspense>
   );

@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import connectDB from '@/lib/db';
 import { Writing } from '@/models';
 import { toCardsWithPreview } from '@/lib/public-writings';
+import { normalizeWritingCategory, normalizeWritingSort, parseDay, writingSortSpec } from '@/lib/writing-categories';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -23,63 +24,40 @@ export async function GET(request) {
     const query = {
       status: 'published'
     };
-    const sort = {};
     
-    // Category filter - use exact match for indexed performance
-    let category = searchParams.get('category');
-    if (category && category.length <= 60 && category.toLowerCase() !== 'all writings') {
-      query.category = category;
-    }
-    
-    // Date filter
+    // Category filter. Stored values are lowercase ('poem', 'short story'); the UI and old links may
+    // send 'Poem' or 'Short Story', so normalise instead of exact-matching the raw parameter.
+    const rawCategory = searchParams.get('category');
+    const category = normalizeWritingCategory(rawCategory);
+    if (category) query.category = category;
+
+    // Date filter on the published date, which is the date shown on every card.
     const startDate = searchParams.get('startDate');
     const endDate = searchParams.get('endDate');
-    if (startDate || endDate) {
-      query.createdAt = {};
-      if (startDate) {
-        const start = new Date(startDate);
-        start.setHours(0, 0, 0, 0);
-        query.createdAt.$gte = start;
-      }
-      if (endDate) {
-        const end = new Date(endDate);
-        end.setHours(23, 59, 59, 999);
-        query.createdAt.$lte = end;
-      }
+    const start = parseDay(startDate);
+    const end = parseDay(endDate, true);
+    if (start || end) {
+      query.publishedAt = {};
+      if (start) query.publishedAt.$gte = start;
+      if (end) query.publishedAt.$lte = end;
     }
-    
-    // Search text - use $text if indexed
-    const search = searchParams.get('search');
-    if (search && search.trim() !== '') {
-      query.$text = { $search: search.slice(0, 200) };
+
+    // Full-text search (text index on title, body, tags).
+    const search = (searchParams.get('search') || '').trim().slice(0, 200);
+    if (search) {
+      query.$text = { $search: search };
     }
-    
-    // Sorting
-    const sortBy = searchParams.get('sortBy') || 'date';
-    switch (sortBy) {
-      case 'rating':
-        sort.averageRating = -1;
-        sort.createdAt = -1;
-        break;
-      case 'oldest':
-        sort.createdAt = 1;
-        break;
-      case 'title':
-        sort.title = 1;
-        break;
-      case 'date':
-      default:
-        sort.createdAt = -1;
-        break;
-    }
-    
+
+    const sortBy = normalizeWritingSort(searchParams.get('sortBy'));
+    const sort = writingSortSpec(sortBy);
+
     // Pagination
     const pageParam = searchParams.get('page');
     const limitParam = searchParams.get('limit');
     let requestedPage = 1;
     if (pageParam) {
       const parsedPage = parseInt(pageParam);
-      requestedPage = !isNaN(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+      requestedPage = !isNaN(parsedPage) && parsedPage > 0 ? Math.min(parsedPage, 10000) : 1;
     }
     let limit = 12;
     if (limitParam) {
@@ -87,8 +65,13 @@ export async function GET(request) {
       limit = !isNaN(parsedLimit) && parsedLimit > 0 ? Math.min(parsedLimit, 50) : 12;
     }
 
-    // Get total count of matching documents
-    const total = await Writing.countDocuments(query);
+    // Count and first-page fetch run in parallel; only an out-of-range page needs a second query.
+    const projection = 'title slug excerpt wordCount readTime language tags images publishedAt createdAt updatedAt category averageRating totalRatings status featured trending';
+    const firstSkip = (requestedPage - 1) * limit;
+    const [total, firstTry] = await Promise.all([
+      Writing.countDocuments(query),
+      Writing.find(query).select(projection).sort(sort).skip(firstSkip).limit(limit).lean(),
+    ]);
     const totalPages = Math.max(1, Math.ceil(total / limit));
     
     // Clamp requested page to valid range so out-of-bounds requests return valid data
@@ -96,12 +79,9 @@ export async function GET(request) {
     const skip = (currentPage - 1) * limit;
     
     // Select needed fields for listing
-    const writings = await Writing.find(query)
-      .select('title slug excerpt wordCount readTime language tags images publishedAt createdAt updatedAt category averageRating totalRatings status featured trending')
-      .sort(sort)
-      .skip(skip)
-      .limit(limit)
-      .lean();
+    const writings = skip === firstSkip
+      ? firstTry
+      : await Writing.find(query).select(projection).sort(sort).skip(skip).limit(limit).lean();
     
     const cards = await toCardsWithPreview(writings);
     return NextResponse.json({

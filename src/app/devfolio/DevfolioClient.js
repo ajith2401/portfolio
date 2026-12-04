@@ -14,15 +14,21 @@ const DevfolioClient = ({ initialProjects = [] }) => {
   const searchParams = useSearchParams();
   
   // Get pagination and filter state from URL or use defaults
-  const initialPage = parseInt(searchParams.get('page') || '1', 10);
+  const initialPage = Math.max(1, parseInt(searchParams.get('page') || '1', 10) || 1);
   const initialCategory = searchParams.get('category') || 'All Projects';
   const initialSearchQuery = searchParams.get('search') || '';
   
   const [currentPage, setCurrentPage] = useState(initialPage);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
+  const [debouncedSearch, setDebouncedSearch] = useState(initialSearchQuery.trim());
+
+  // Query the API only after typing pauses, not on every keystroke.
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedSearch(searchQuery.trim()), 350);
+    return () => clearTimeout(t);
+  }, [searchQuery]);
   const [categories, setCategories] = useState(['All Projects']);
-  const [totalPages, setTotalPages] = useState(1);
 
   // Extract unique categories from projects on mount
   useEffect(() => {
@@ -33,18 +39,15 @@ const DevfolioClient = ({ initialProjects = [] }) => {
   }, [initialProjects]);
 
   // Use RTK Query hook with appropriate parameters
-  const { data, isLoading } = useGetProjectsQuery(
-    { 
-      page: currentPage,
-      category: selectedCategory === 'All Projects' ? '' : selectedCategory, 
-      search: searchQuery 
-    },
+  const isDefaultView = currentPage === 1 && selectedCategory === 'All Projects' && debouncedSearch === '';
+  // `currentData` is the result for exactly these arguments (RTK's `data` keeps the previous filter's result).
+  const { currentData: data, isLoading, isFetching } = useGetProjectsQuery(
     {
-      // Skip the query only if we're on page 1, showing all projects, have no search query,
-      // and have initialProjects
-      skip: currentPage === 1 && selectedCategory === 'All Projects' && 
-            searchQuery === '' && initialProjects.length > 0
-    }
+      page: currentPage,
+      category: selectedCategory === 'All Projects' ? '' : selectedCategory,
+      search: debouncedSearch
+    },
+    { skip: isDefaultView && initialProjects.length > 0 }
   );
 
   // Update URL when filter or pagination changes
@@ -59,25 +62,21 @@ const DevfolioClient = ({ initialProjects = [] }) => {
       params.set('category', selectedCategory);
     }
     
-    if (searchQuery) {
-      params.set('search', searchQuery);
+    if (debouncedSearch) {
+      params.set('search', debouncedSearch);
     }
     
     const newUrl = params.toString() ? `?${params.toString()}` : '/devfolio';
     
     // Use replaceState to avoid adding browser history entries for pagination changes
     window.history.replaceState({}, '', newUrl);
-  }, [currentPage, selectedCategory, searchQuery]);
+  }, [currentPage, selectedCategory, debouncedSearch]);
 
-  // Extract projects and pagination data
-  useEffect(() => {
-    if (data) {
-      setTotalPages(data.pagination?.pages || 1);
-    }
-  }, [data]);
+  // The server renders every published project on the default view; filtered views page through the API.
+  const totalPages = isDefaultView && initialProjects.length > 0 ? 1 : (data?.pagination?.pages || 1);
 
   // Use the data from RTK Query or fall back to initial projects if needed
-  const projects = (currentPage === 1 && selectedCategory === 'All Projects' && searchQuery === '' && !data)
+  const projects = isDefaultView && initialProjects.length > 0
     ? initialProjects
     : data?.projects || [];
 
@@ -189,7 +188,7 @@ const DevfolioClient = ({ initialProjects = [] }) => {
         </div>
 
         {/* Loading state */}
-        {isLoading && projects.length === 0 && (
+        {(isLoading || isFetching) && projects.length === 0 && (
           <div className="flex justify-center items-center py-20">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500"></div>
           </div>
@@ -316,7 +315,7 @@ const DevfolioClient = ({ initialProjects = [] }) => {
         )}
 
         {/* No results message */}
-        {!isLoading && projects.length === 0 && (
+        {!isLoading && !isFetching && projects.length === 0 && (
           <div className="text-center py-12 space-y-4">
             <p className="text-secondary-600">No projects found matching your criteria.</p>
             <button

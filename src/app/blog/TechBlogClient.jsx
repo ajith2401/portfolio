@@ -92,32 +92,36 @@ const TechBlogCard = ({ post, idx }) => {
   );
 };
 
-export default function TechBlogClient({ initialPosts }) {
+export default function TechBlogClient({ initialPosts, initialTotalPages = 1, categories: serverCategories = [] }) {
   const searchParams = useSearchParams();
   
   // Get pagination and filter state from URL or use defaults
-  const initialPage = parseInt(searchParams.get('page') || '1', 10);
+  const initialPage = Math.max(1, parseInt(searchParams.get('page') || '1', 10) || 1);
   const initialCategory = searchParams.get('category') || 'all';
   const initialSearchQuery = searchParams.get('search') || '';
   
   const [currentPage, setCurrentPage] = useState(initialPage);
   const [activeFilter, setActiveFilter] = useState(initialCategory);
   const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
-  const [totalPages, setTotalPages] = useState(1);
-  
-  // Use RTK Query hook for fetching tech blogs
-  const { data, isLoading } = useGetTechBlogsQuery(
-    { 
-      page: currentPage,
-      category: activeFilter === 'all' ? '' : activeFilter, 
-      search: searchQuery 
-    },
+  const [debouncedSearch, setDebouncedSearch] = useState(initialSearchQuery.trim());
+
+  // Query the API only after typing pauses, not on every keystroke.
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedSearch(searchQuery.trim()), 350);
+    return () => clearTimeout(t);
+  }, [searchQuery]);
+
+  const isDefaultView = currentPage === 1 && activeFilter === 'all' && debouncedSearch === '';
+  const useServerList = isDefaultView && initialPosts?.length > 0 && !initialSearchQuery && initialCategory === 'all';
+
+  // `currentData` is the result for exactly these arguments (RTK's `data` keeps the previous filter's result).
+  const { currentData: data, isLoading, isFetching } = useGetTechBlogsQuery(
     {
-      // Skip the query only if we're on page 1, showing all posts, have no search query,
-      // and have initialPosts
-      skip: currentPage === 1 && activeFilter === 'all' && 
-            searchQuery === '' && initialPosts?.length > 0
-    }
+      page: currentPage,
+      category: activeFilter === 'all' ? '' : activeFilter,
+      search: debouncedSearch
+    },
+    { skip: useServerList }
   );
 
   // Update URL when filter or pagination changes
@@ -132,37 +136,23 @@ export default function TechBlogClient({ initialPosts }) {
       params.set('category', activeFilter);
     }
     
-    if (searchQuery) {
-      params.set('search', searchQuery);
+    if (debouncedSearch) {
+      params.set('search', debouncedSearch);
     }
     
     const newUrl = params.toString() ? `?${params.toString()}` : '/blog';
     
     // Use replaceState to avoid adding browser history entries for pagination changes
     window.history.replaceState({}, '', newUrl);
-  }, [currentPage, activeFilter, searchQuery]);
+  }, [currentPage, activeFilter, debouncedSearch]);
 
-  // Extract posts and pagination data
-  useEffect(() => {
-    if (data) {
-      setTotalPages(data.pagination?.pages || 1);
-    }
-  }, [data]);
+  const posts = useServerList ? initialPosts : data?.techBlogs || [];
+  const totalPages = useServerList ? Math.max(1, initialTotalPages) : (data?.pagination?.pages || 1);
+  const busy = isLoading || isFetching;
 
-  // Use the data from RTK Query or fall back to initial posts
-  const posts = (currentPage === 1 && activeFilter === 'all' && searchQuery === '' && !data)
-    ? initialPosts
-    : data?.techBlogs || [];
-
-  const categories = [
-    'all',
-    'web-development',
-    'javascript',
-    'react',
-    'backend',
-    'devops',
-    'cloud'
-  ];
+  // Chips come from the categories that actually have published posts, so none leads to an empty list.
+  const categories = ['all', ...serverCategories.filter((c) => c && c !== 'all').sort()];
+  if (activeFilter !== 'all' && !categories.includes(activeFilter)) categories.push(activeFilter);
 
   // Generate pagination array for rendering
   const generatePaginationArray = () => {
@@ -245,7 +235,9 @@ export default function TechBlogClient({ initialPosts }) {
             <div className="flex gap-4 overflow-x-auto pb-2 w-full md:w-auto">
               {categories.map(category => (
                 <button
+                  type="button"
                   key={category}
+                  aria-pressed={activeFilter === category}
                   onClick={() => handleCategoryChange(category)}
                   className={`whitespace-nowrap px-4 py-2 rounded-xl text-sm transition-all font-work-sans
                     ${activeFilter === category
@@ -253,15 +245,16 @@ export default function TechBlogClient({ initialPosts }) {
                       : 'bg-tertiary text-secondary hover:bg-card border border-primary'
                     }`}
                 >
-                  {category.charAt(0).toUpperCase() + category.slice(1).replace('-', ' ')}
+                  {category === 'all' ? 'All' : category.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase())}
                 </button>
               ))}
             </div>
             <div className="relative w-full md:w-64">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted w-4 h-4" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted w-4 h-4" aria-hidden="true" />
               <input
-                type="text"
-                placeholder="Search posts..."
+                type="search"
+                aria-label="Search posts"
+                placeholder="Search posts…"
                 value={searchQuery}
                 onChange={handleSearchChange}
                 className="modern-input w-full pl-10 pr-4 py-2 rounded-xl text-sm"
@@ -271,8 +264,8 @@ export default function TechBlogClient({ initialPosts }) {
         </div>
 
         {/* Grid of Posts */}
-        {isLoading ? (
-          <div className="flex justify-center items-center py-20">
+        {busy && posts.length === 0 ? (
+          <div className="flex justify-center items-center py-20" role="status" aria-label="Loading posts">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
           </div>
         ) : (
@@ -284,7 +277,7 @@ export default function TechBlogClient({ initialPosts }) {
         )}
 
         {/* Empty State */}
-        {!isLoading && posts.length === 0 && (
+        {!busy && posts.length === 0 && (
           <div className="text-center py-16">
             <h3 className="text-xl font-semibold mb-2">No posts found</h3>
             <p className="text-gray-600">

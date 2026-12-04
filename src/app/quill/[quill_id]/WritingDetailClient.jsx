@@ -17,32 +17,30 @@ import ReaderShell from './ReaderShell';
 import PoemPreview from '../PoemPreview';
 import { notoSerifTamil, notoSansTamil } from './reader-fonts';
 
-const getLocalStorage = (key, fallback) => {
+// The list page remembers its exact filtered URL (category, search, dates, page) for this tab.
+const readReturnQuery = () => {
   try {
-    return localStorage.getItem(key) || fallback;
+    return sessionStorage.getItem('quillReturn') || '';
   } catch {
-    return fallback;
+    return '';
   }
 };
 
 const BackButtonWithParams = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const returnPage = searchParams.get('returnPage') || getLocalStorage('quillPage', '1');
-  const category = getLocalStorage('quillCategory', '');
-  const search = getLocalStorage('quillSearch', '');
 
   const handleBack = () => {
-    const backUrl = new URL('/quill', window.location.origin);
-    backUrl.searchParams.set('page', returnPage);
-    if (category && category !== 'All Writings') backUrl.searchParams.set('category', category);
-    if (search) backUrl.searchParams.set('search', search);
-    router.push(backUrl.toString());
+    const legacyPage = searchParams.get('returnPage');
+    const saved = readReturnQuery();
+    let qs = saved;
+    if (!qs && legacyPage && /^\d{1,5}$/.test(legacyPage) && legacyPage !== '1') qs = `?page=${legacyPage}`;
+    router.push(`/quill${qs.startsWith('?') ? qs : ''}`);
   };
 
   return (
     <div className="py-4 sm:py-6 md:py-8">
-      <button onClick={handleBack} className="inline-flex items-center text-xs sm:text-sm hover:text-primary min-h-11">
+      <button type="button" onClick={handleBack} className="inline-flex items-center text-xs sm:text-sm hover:text-primary min-h-11">
         <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4 mr-2" aria-hidden="true" />
         Back to Writings
       </button>

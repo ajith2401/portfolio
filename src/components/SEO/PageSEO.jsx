@@ -94,7 +94,7 @@ export default function PageSEO({
           "@type": "SearchAction",
           "target": {
             "@type": "EntryPoint",
-            "urlTemplate": `${baseUrl}/search?q={search_term_string}`
+            "urlTemplate": `${baseUrl}/quill?search={search_term_string}`
           },
           "query-input": "required name=search_term_string"
         }
@@ -263,10 +263,6 @@ export default function PageSEO({
         }}
       />
 
-      {/* Additional Performance Hints */}
-      <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-      <link rel="dns-prefetch" href="//www.google-analytics.com" />
-      <link rel="preconnect" href="https://fonts.googleapis.com" crossOrigin="anonymous" />
       
       {/* Mobile Optimization */}
       <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />

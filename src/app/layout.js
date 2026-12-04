@@ -1,6 +1,5 @@
 import { safeJsonLd } from '@/lib/content-contract/structured-data';
 // src/app/layout.js
-import localFont from "next/font/local";
 import { getSiteUrl } from "@/lib/public/site.js";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme/themeProvider";
@@ -14,7 +13,6 @@ import OfflineNotice from "@/components/ui/OfflineNotice";
 import { Providers } from "./providers";
 import { Analytics } from "@vercel/analytics/react"
 import ReduxProvider from '@/components/providers/ReduxProvider'
-import ContactForm from '@/components/ui/ContactForm'
 import SubscriptionModal from "@/components/ui/form/SubscriptionModal";
 // Initialize the fonts
 const merriweather = Merriweather({
@@ -50,17 +48,6 @@ const playfair = Playfair_Display({
   display: 'swap',
 });
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
-
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
-});
 
 export const metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -215,7 +202,6 @@ export default function RootLayout({ children }) {
       className={`
         ${greatVibes.variable} 
         ${playfair.variable}
-        ${geistSans.variable} 
         ${merriweather.variable}
         ${dmSans.variable}
         ${workSans.variable}
@@ -223,10 +209,7 @@ export default function RootLayout({ children }) {
     >
       <head>
         {/* Preconnect to external domains for performance */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://www.google-analytics.com" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        {/* Fonts are self-hosted by next/font; no third-party font or analytics origins to warm up. */}
         
         {/* DNS prefetch for better performance */}
         <link rel="dns-prefetch" href="//vercel-insights.com" />
@@ -362,7 +345,7 @@ export default function RootLayout({ children }) {
               "inLanguage": "en-US",
               "potentialAction": [{
                 "@type": "SearchAction",
-                "target": "https://www.ajithkumarr.com/search?q={search_term_string}",
+                "target": "https://www.ajithkumarr.com/quill?search={search_term_string}",
                 "query-input": "required name=search_term_string"
               }]
             })

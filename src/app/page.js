@@ -21,16 +21,23 @@ import {
   CheckCircle2,
   FileText
 } from 'lucide-react';
-import ContactForm from '@/components/ui/ContactForm';
+import dynamic from 'next/dynamic';
 import PersonSchema from '@/components/schema/PersonSchema';
 import DeveloperSchema from '@/components/schema/DeveloperSchema';
 import TechnicalKeywords from '@/components/SEO/TechnicalKeywords';
+
+// The contact modal's code is fetched the first time someone opens it, not on every home-page load.
+const ContactForm = dynamic(() => import('@/components/ui/ContactForm'), { ssr: false });
 
 export default function HomePage() {
   const [isContactFormOpen, setIsContactFormOpen] = useState(false);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
 
-  const openContactForm = () => setIsContactFormOpen(true);
+  const [contactFormMounted, setContactFormMounted] = useState(false);
+  const openContactForm = () => {
+    setContactFormMounted(true);
+    setIsContactFormOpen(true);
+  };
 
   const scrollToContent = () => {
     const section = document.getElementById('about-entity-section');
@@ -949,10 +956,12 @@ export default function HomePage() {
       </section>
 
       {/* Contact Form Modal */}
-      <ContactForm 
-        isOpen={isContactFormOpen} 
-        onClose={() => setIsContactFormOpen(false)} 
-      />
+      {contactFormMounted && (
+        <ContactForm
+          isOpen={isContactFormOpen}
+          onClose={() => setIsContactFormOpen(false)}
+        />
+      )}
     </>
   );
 }

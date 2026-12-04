@@ -125,7 +125,7 @@ export async function GET(request) {
           'Node.js development',
           'JavaScript best practices'
         ]
-      }, { status: 400 });
+      });
     }
 
     let allResults = [];

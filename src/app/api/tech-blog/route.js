@@ -2,6 +2,7 @@
 import { NextResponse } from 'next/server';
 import connectDB from '@/lib/db';
 import { TechBlog } from '@/models';
+import { escapeRegex, parseLimit, parsePage, parseSearch } from '@/lib/public/list-params';
 
 // Add this to prevent static generation attempts
 export const dynamic = 'force-dynamic';
@@ -14,37 +15,29 @@ export async function GET(request) {
     const { searchParams } = new URL(request.url);
     
     // Pagination parameters
-    const page = parseInt(searchParams.get('page') || '1');
-    const limit = parseInt(searchParams.get('limit') || '9'); // Default 9 for 3x3 grid
+    const page = parsePage(searchParams.get('page'));
+    const limit = parseLimit(searchParams.get('limit'), 9);
     const skip = (page - 1) * limit;
     
     // Filter parameters
-    const category = searchParams.get('category');
-    const status = searchParams.get('status') || 'published';
-    const search = searchParams.get('search');
-    
-    // Build query object
-    const query = { status };
-    
-    if (category) {
+    const category = parseSearch(searchParams.get('category'), 60);
+    const search = parseSearch(searchParams.get('search'));
+
+    // Public API: only published posts, whatever the query string says.
+    const query = { status: 'published' };
+
+    if (category && category.toLowerCase() !== 'all') {
       query.category = category;
     }
     
     // Add search functionality
     if (search) {
-      query.$or = [
-        { title: { $regex: search, $options: 'i' } },
-        { subtitle: { $regex: search, $options: 'i' } },
-        { content: { $regex: search, $options: 'i' } },
-        { category: { $regex: search, $options: 'i' } }
-      ];
-      
-      // If you have tags, add them to search
-      query.$or.push({ tags: { $in: [new RegExp(search, 'i')] } });
+      const rx = new RegExp(escapeRegex(search), 'i');
+      query.$or = [{ title: rx }, { subtitle: rx }, { content: rx }, { category: rx }, { tags: rx }];
     }
-    
+
     // Count total documents for pagination
-    const totalBlogs = await TechBlog.countDocuments(query);
+    const totalBlogsPromise = TechBlog.countDocuments(query);
     
     // Define projection to exclude large content field from list view
     const projection = {
@@ -52,11 +45,10 @@ export async function GET(request) {
     };
     
     // Fetch blogs with pagination
-    const techBlogs = await TechBlog.find(query, projection)
-      .sort({ publishedAt: -1, createdAt: -1 }) // Sort by publish date, then creation date
-      .skip(skip)
-      .limit(limit)
-      .lean(); // Use lean() for better performance
+    const [totalBlogs, techBlogs] = await Promise.all([
+      totalBlogsPromise,
+      TechBlog.find(query, projection).sort({ publishedAt: -1, createdAt: -1 }).skip(skip).limit(limit).lean(),
+    ]);
     
     // Calculate pagination metadata
     const pages = Math.ceil(totalBlogs / limit);

@@ -2,6 +2,7 @@
 import { NextResponse } from 'next/server';
 import { Project } from '@/models/project.model';
 import connectDB from '@/lib/db';
+import { escapeRegex, parseLimit, parsePage, parseSearch } from '@/lib/public/list-params';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,23 +10,22 @@ export const dynamic = 'force-dynamic';
 function parseQueryParams(request) {
   const searchParams = request.nextUrl.searchParams;
   
-  const page = parseInt(searchParams.get('page') || '1');
-  const limit = parseInt(searchParams.get('limit') || '9'); // Changed default to 9 for 3x3 grid
-  
-  // Sorting
-  const sortField = searchParams.get('sortBy') || 'createdAt';
-  const sortOrder = searchParams.get('sortOrder') || 'desc';
-  
-  // Filtering
-  const category = searchParams.get('category');
+  const page = parsePage(searchParams.get('page'));
+  const limit = parseLimit(searchParams.get('limit'), 9);
+
+  // Sorting: whitelist only. 'date' (sent by the client) means newest first, matching the server-rendered page.
+  const SORTS = { date: 'createdAt', createdAt: 'createdAt', publishedAt: 'publishedAt', title: 'title' };
+  const sortField = SORTS[searchParams.get('sortBy')] || 'createdAt';
+  const sortOrder = searchParams.get('sortOrder') === 'asc' ? 1 : -1;
+
+  // Filtering. Public API: only published projects, whatever the query string says.
+  const category = parseSearch(searchParams.get('category'), 60);
   const featured = searchParams.get('featured');
-  const status = searchParams.get('status') || 'published'; // Default to published
-  const search = searchParams.get('search');
-  
-  // Build filter object
-  const filter = { status };
-  
-  if (category) {
+  const search = parseSearch(searchParams.get('search'));
+
+  const filter = { status: 'published' };
+
+  if (category && category.toLowerCase() !== 'all') {
     filter.category = category;
   }
   
@@ -34,21 +34,14 @@ function parseQueryParams(request) {
   }
   
   if (search) {
-    filter.$or = [
-      { title: { $regex: search, $options: 'i' } },
-      { shortDescription: { $regex: search, $options: 'i' } },
-      { subtitle: { $regex: search, $options: 'i' } },
-      { category: { $regex: search, $options: 'i' } }
-    ];
-    
-    // Add stack search (renamed from technologies to match your frontend model)
-    filter.$or.push({ stack: { $in: [new RegExp(search, 'i')] } });
+    const rx = new RegExp(escapeRegex(search), 'i');
+    filter.$or = [{ title: rx }, { shortDescription: rx }, { subtitle: rx }, { category: rx }, { stack: rx }];
   }
   
   return { 
     page, 
     limit, 
-    sort: { [sortField]: sortOrder === 'asc' ? 1 : -1 },
+    sort: sortField === 'title' ? { title: sortOrder } : { [sortField]: sortOrder, createdAt: sortOrder },
     filter
   };
 }
@@ -81,15 +74,10 @@ export async function GET(request) {
       featured: 1
     };
     
-    // Get total count for pagination
-    const totalProjects = await Project.countDocuments(filter);
-    
-    // Fetch projects with pagination, sorting and filtering
-    const projects = await Project.find(filter, projection)
-      .sort(sort)
-      .skip(skip)
-      .limit(limit)
-      .lean(); // Use lean() for better performance on list views
+    const [totalProjects, projects] = await Promise.all([
+      Project.countDocuments(filter),
+      Project.find(filter, projection).sort(sort).skip(skip).limit(limit).lean(),
+    ]);
     
     // Calculate pagination metadata
     const pages = Math.ceil(totalProjects / limit);
@@ -113,7 +101,7 @@ export async function GET(request) {
   } catch (error) {
     console.error('Error fetching projects:', error);
     return NextResponse.json(
-      { error: error.message },
+      { error: 'Failed to fetch projects' },
       { status: 500 }
     );
   }
