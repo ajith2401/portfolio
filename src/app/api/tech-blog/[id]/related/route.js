@@ -1,5 +1,6 @@
 // src/app/api/tech-blog/[id]/related/route.js
 import { NextResponse } from 'next/server';
+import mongoose from 'mongoose';
 import connectDB from '@/lib/db';
 import { TechBlog } from '@/models';
 
@@ -11,7 +12,11 @@ export async function GET(request, props) {
   try {
     await connectDB();
     
-    const blog = await TechBlog.findById(params.id);
+    // Only a published post has public related posts; drafts/archived (or a malformed id) are "not found".
+    if (!mongoose.isValidObjectId(params.id)) {
+      return NextResponse.json({ error: 'Blog not found' }, { status: 404 });
+    }
+    const blog = await TechBlog.findOne({ _id: params.id, status: 'published' });
     if (!blog) {
       return NextResponse.json({ error: 'Blog not found' }, { status: 404 });
     }
@@ -24,7 +29,7 @@ export async function GET(request, props) {
         { tags: { $in: blog.tags || [] } }
       ],
       // Only include published items
-      ...(blog.status === 'published' ? { status: 'published' } : {})
+      status: 'published'
     };
     
     // Get more results to filter out recent ones
@@ -62,7 +67,7 @@ export async function GET(request, props) {
       const textSearchQuery = {
         _id: { $nin: Array.from(existingIds).map(id => id) },
         $text: { $search: searchTerms },
-        ...(blog.status === 'published' ? { status: 'published' } : {})
+        status: 'published'
       };
       
       const textSearchResults = await TechBlog.find(textSearchQuery)
@@ -81,7 +86,7 @@ export async function GET(request, props) {
       const popularBlogsQuery = {
         _id: { $nin: Array.from(existingIds).map(id => id) },
         category: { $ne: blog.category }, // Different category
-        ...(blog.status === 'published' ? { status: 'published' } : {})
+        status: 'published'
       };
       
       const popularBlogs = await TechBlog.find(popularBlogsQuery)

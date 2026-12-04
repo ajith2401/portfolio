@@ -16,8 +16,8 @@ export default async function sitemap() {
     const [techBlogs, writings, projects, books] = await Promise.all([
       TechBlog.find({ 
         status: 'published',
-        slug: { $exists: true, $ne: null, $ne: '' },
-        title: { $exists: true, $ne: null, $ne: '' }
+        slug: { $exists: true, $nin: [null, ''] },
+        title: { $exists: true, $nin: [null, ''] }
       })
         .select('slug title updatedAt publishedAt createdAt images')
         .sort({ publishedAt: -1 })
@@ -25,25 +25,27 @@ export default async function sitemap() {
         
       Writing.find({ 
         status: 'published',
-        slug: { $exists: true, $ne: null, $ne: '' },
-        title: { $exists: true, $ne: null, $ne: '' }
+        // The CMS's "hide from search engines" switch: such pages are noindex, so keep them out of the sitemap too.
+        'seo.robots.index': { $ne: false },
+        slug: { $exists: true, $nin: [null, ''] },
+        title: { $exists: true, $nin: [null, ''] }
       })
-        .select('slug title updatedAt publishedAt createdAt images')
+        .select('slug title updatedAt publishedAt createdAt images seo.robots')
         .sort({ publishedAt: -1 })
         .lean(),
         
       Project.find({ 
         status: 'published',
-        slug: { $exists: true, $ne: null, $ne: '' },
-        title: { $exists: true, $ne: null, $ne: '' }
+        slug: { $exists: true, $nin: [null, ''] },
+        title: { $exists: true, $nin: [null, ''] }
       })
         .select('slug title updatedAt publishedAt createdAt images')
         .sort({ publishedAt: -1 })
         .lean(),
         
       Book.find(withBookVisibility({
-        slug: { $exists: true, $ne: null, $ne: '' },
-        title: { $exists: true, $ne: null, $ne: '' }
+        slug: { $exists: true, $nin: [null, ''] },
+        title: { $exists: true, $nin: [null, ''] }
       }))
         .select('slug title updatedAt createdAt publishYear coverImage')
         .sort({ publishYear: -1 })

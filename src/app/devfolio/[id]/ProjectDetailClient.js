@@ -14,6 +14,7 @@ import { getSafeUrl } from '@/utils/slugGenerator';
 
 import MarkdownRenderer from '@/components/MarkdownRenderer';
 import { StructuredContent } from '@/lib/render/structured';
+import { safeExternalHref } from '@/lib/public/safe-href';
 
 export default function ProjectDetailClient({ project, projectId }) {
   const [relatedProjects, setRelatedProjects] = useState([]);
@@ -87,9 +88,9 @@ export default function ProjectDetailClient({ project, projectId }) {
             </div>
             <div className="my-6">
               <div className="flex flex-wrap gap-4 mb-4">
-                {project.links?.github && (
+                {safeExternalHref(project.links?.github) && (
                   <a
-                    href={project.links.github}
+                    href={safeExternalHref(project.links?.github)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 px-4 py-2 bg-foreground text-background rounded-lg hover:bg-foreground/90 transition-colors"
@@ -98,9 +99,9 @@ export default function ProjectDetailClient({ project, projectId }) {
                     <span>View Code</span>
                   </a>
                 )}
-                {project.links?.live && (
+                {safeExternalHref(project.links?.live) && (
                   <a
-                    href={project.links.live}
+                    href={safeExternalHref(project.links?.live)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors"
@@ -109,9 +110,9 @@ export default function ProjectDetailClient({ project, projectId }) {
                     <span>Live Demo</span>
                   </a>
                 )}
-                {project.links?.demo && !project.links?.live && (
+                {safeExternalHref(project.links?.demo) && !safeExternalHref(project.links?.live) && (
                   <a
-                    href={project.links.demo}
+                    href={safeExternalHref(project.links?.demo)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors"

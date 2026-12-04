@@ -10,6 +10,7 @@ const toDate = (v) => {
 
 export function writingSitemapEntry(w, site = DEFAULT_SITE) {
   if (!w || w.status === 'draft' || w.status === 'archived') return null;
+  if (w.seo?.robots?.index === false) return null; // noindex pages never go in the sitemap
   const slug = typeof w.slug === 'string' ? w.slug.trim() : '';
   if (!slug || looksLikeObjectId(slug)) return null;
   if (typeof w.title !== 'string' || !w.title.trim()) return null;

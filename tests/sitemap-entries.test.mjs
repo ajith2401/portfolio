@@ -23,3 +23,11 @@ test('lastmod falls back to publishedAt, then undefined', () => {
   assert.equal(writingSitemapEntry({ ...base, updatedAt: null }).lastModified.toISOString(), '2025-01-01T00:00:00.000Z');
   assert.equal(writingSitemapEntry({ ...base, updatedAt: null, publishedAt: null }).lastModified, undefined);
 });
+
+test('a writing the CMS marked noindex is left out of the sitemap', async () => {
+  const { writingSitemapEntry: entry } = await import('../src/lib/public/sitemap-entries.js');
+  const w = { status: 'published', slug: 'மழை', title: 'மழை', publishedAt: '2024-01-01' };
+  assert.ok(entry(w));
+  assert.equal(entry({ ...w, seo: { robots: { index: false } } }), null);
+  assert.ok(entry({ ...w, seo: { robots: { index: true } } }));
+});

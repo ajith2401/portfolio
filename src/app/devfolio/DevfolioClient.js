@@ -8,6 +8,7 @@ import { Github, ExternalLink, Search } from 'lucide-react';
 import { useGetProjectsQuery } from '@/services/api';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { getSafeUrl } from '@/utils/slugGenerator';
+import { safeExternalHref } from '@/lib/public/safe-href';
 
 const DevfolioClient = ({ initialProjects = [] }) => {
   const router = useRouter();
@@ -282,9 +283,9 @@ const DevfolioClient = ({ initialProjects = [] }) => {
                 
                 <div className="flex justify-between items-center px-6 pb-6">
                   <div className="flex gap-4">
-                    {project.links?.github && (
+                    {safeExternalHref(project.links?.github) && (
                       <a
-                        href={project.links.github}
+                        href={safeExternalHref(project.links?.github)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-2 text-secondary-600 hover:text-primary-500 transition-colors"
@@ -294,9 +295,9 @@ const DevfolioClient = ({ initialProjects = [] }) => {
                         <span className="text-sm">Code</span>
                       </a>
                     )}
-                    {(project.links?.live || project.links?.demo) && (
+                    {(safeExternalHref(project.links?.live) || safeExternalHref(project.links?.demo)) && (
                       <a
-                        href={project.links.live || project.links.demo}
+                        href={safeExternalHref(project.links?.live) || safeExternalHref(project.links?.demo)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-2 text-secondary-600 hover:text-primary-500 transition-colors"

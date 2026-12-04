@@ -334,6 +334,8 @@ test("document: hostile documents are rejected", () => {
   ];
   bad.forEach((d, i) => assert.equal(validateDoc(d).ok, false, `hostile #${i + 1}`));
   assert.equal(isSafeUrl("//evil.test/x"), false);
+  assert.equal(isSafeUrl("/\\evil.test/x"), false); // backslash is read as "/" by browsers
+  assert.equal(isSafeUrl("/a\\b"), false);
   assert.equal(isSafeUrl("/images/a.png"), true);
 });
 test("document: headings and images extracted", () => {
