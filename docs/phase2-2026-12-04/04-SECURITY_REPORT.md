@@ -1,0 +1,41 @@
+# Security re-audit — 2026-12-04 (Phase 2, Phase 3)
+
+Scope: the public site (`portfolio`) and the CMS (`portfolio_admin`). No production system was contacted, no secret was read, and `npm audit fix` was **not** run.
+
+## 1. Changes made in this phase (verified)
+
+| Change                                                                                                                                                           | Repo  | Verification                                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `__proto__` is rejected as a key anywhere in a Tech Blog / Project update body, including inside the rich-editor `doc` (`src/lib/content-update.js`, `badKey`)   | admin | New test in `tests/security/content-allowlist.test.mjs` **failed before** the change and passes after (10/10).                  |
+| Admin search is bounded: the input is regex-escaped, capped at 100 chars, the query has `maxTimeMS: 3000`, and a timeout returns 503 (`src/lib/admin-search.js`) | admin | `tests/security/admin-search.test.mjs`                                                                                          |
+| Comment moderation: status allowlist (pending, approved or rejected) and ObjectId validation (`src/lib/comment-moderation.js`, `/api/comments`)                                    | admin | `tests/security/comment-moderation.test.mjs`. The new e2e spec 27 covers it end to end (see the testing report for its result). |
+| Content API field allowlist (Tech Blog, Project): unknown, `$`-prefixed and dotted keys are rejected                                                             | admin | `tests/security/content-allowlist.test.mjs` and e2e spec 26                                                                     |
+| Book create is forced to `status: 'draft'` at the API (the model default is still `published`; see pending approvals)                                            | admin | `tests/security/book-status-guard.test.mjs`                                                                                     |
+| Upload validation by magic bytes plus a size cap (`src/lib/image-validation.js`)                                                                                 | admin | unit tests                                                                                                                      |
+
+## 2. Dependency advisories — reachability analysis
+
+`npm audit --omit=dev` (2026-12-04): **portfolio** has 25 (5 critical, 13 high) and **admin** has 21 (3 critical, 15 high). None is claimed as resolved. Every fix below needs owner approval and a test run.
+
+| Package (installed)                                                 | Advisory class                                                 | Reachable?                                                                                                                                                                       | Evidence                                        | Recommendation                                                                                  |
+| ------------------------------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| mongoose 8.15.2 (portfolio), 8.10.1 (admin)                         | `sanitizeFilter` bypass; prototype pollution in update casting | `sanitizeFilter`: **not used**. Update casting: **mitigated**, because `__proto__` keys are now rejected before they reach mongoose and the writing service already blocked them | grep shows `sanitizeFilter` is absent; new test | Upgrade to the latest **8.x ≥ 8.25** in **both** repos together (shared models). P1             |
+| isomorphic-dompurify 1.13 → dompurify 3.2.6 (admin)                 | sanitizer bypasses                                             | **Reachable**: it is the HTML sanitizer for rich content                                                                                                                         | `src/lib/sanitize.js`                           | Upgrade to dompurify ≥ 3.4.18 (via isomorphic-dompurify) and re-run the sanitizer tests. **P1** |
+| cloudinary 2.5.1 (admin), < 2.7 (portfolio)                         | argument injection through upload options                      | Not reachable from user input: the folder and options are constants                                                                                                              | upload route                                    | Upgrade to ≥ 2.7.0. P2                                                                          |
+| jws 3.2.2 via jsonwebtoken 9.0.2 (admin)                            | HMAC verification                                              | **Not reachable**: `jsonwebtoken` is never imported, and auth uses `jose`                                                                                                        | grep shows no imports                           | Remove the unused `jsonwebtoken` dependency. P2                                                 |
+| bcrypt (admin)                                                      | transitive tar and node-pre-gyp                                | Install-time only                                                                                                                                                                | —                                               | bcrypt 6 is a major upgrade; test login first. P2                                               |
+| nodemailer, sharp (portfolio)                                       | various                                                        | Partly (newsletter mail; image processing)                                                                                                                                       | —                                               | Major upgrades (nodemailer 10, sharp 0.35); schedule them with tests. P2                        |
+| axios, form-data, lodash, cross-spawn, protobufjs, websocket-driver | transitive                                                     | Mostly build-time or transitive                                                                                                                                                  | —                                               | Resolve through the parent upgrades above, not with `audit fix --force`. P3                     |
+
+## 3. Re-audit findings still open
+
+- **P2 — orphaned uploads:** if a Project `PUT` uploads an image and the DB update then fails, the Cloudinary asset is not deleted. No data is exposed, but storage leaks.
+- **P2 — revalidation secret transport:** `PORTFOLIO_REVALIDATE_URL` must be https (enforced except for localhost). Confirm it points at `https://www.ajithkumarr.com/api/revalidate` (see the SEO report).
+- **P3 —** `/offline` and `/checkout/[orderId]` are now noindex but still inherit the homepage canonical tag. This is harmless (noindex wins) and is cleaned up if the root-layout canonical is moved per page (SEO branch port).
+
+## 4. Allowlists in force (admin)
+
+- Tech Blog and Project create/update: explicit field allowlist and key-shape rules (`content-update.js`).
+- Comment moderation: status ∈ {pending, approved, rejected}, IDs must be valid and de-duplicated, and anything else gets a 400.
+- Search: fields are fixed per collection, and the term is escaped and length-capped.
+- Upload: only JPEG, PNG, WebP and GIF, checked by magic bytes, with a 5 MB cap.
