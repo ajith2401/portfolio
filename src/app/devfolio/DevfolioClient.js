@@ -6,23 +6,30 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Github, ExternalLink, Search } from 'lucide-react';
 import { useGetProjectsQuery } from '@/services/api';
-import { useRouter, useSearchParams } from 'next/navigation';
 import { getSafeUrl } from '@/utils/slugGenerator';
 import { safeExternalHref } from '@/lib/public/safe-href';
 
 const DevfolioClient = ({ initialProjects = [] }) => {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  
-  // Get pagination and filter state from URL or use defaults
-  const initialPage = Math.max(1, parseInt(searchParams.get('page') || '1', 10) || 1);
-  const initialCategory = searchParams.get('category') || 'All Projects';
-  const initialSearchQuery = searchParams.get('search') || '';
-  
-  const [currentPage, setCurrentPage] = useState(initialPage);
-  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
-  const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
-  const [debouncedSearch, setDebouncedSearch] = useState(initialSearchQuery.trim());
+  // Filter state starts at the defaults so the server can prerender the full project list.
+  // (useSearchParams here forced a client-only render: the static HTML held only the Suspense
+  // fallback, so crawlers saw no projects.) A shared ?page=/?category=/?search= URL is applied
+  // after mount instead.
+  const [currentPage, setCurrentPage] = useState(1);
+  const [selectedCategory, setSelectedCategory] = useState('All Projects');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [urlRead, setUrlRead] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const p = Math.max(1, parseInt(params.get('page') || '1', 10) || 1);
+    const c = params.get('category') || 'All Projects';
+    const q = params.get('search') || '';
+    if (p > 1) setCurrentPage(p);
+    if (c !== 'All Projects') setSelectedCategory(c);
+    if (q) { setSearchQuery(q); setDebouncedSearch(q.trim()); }
+    setUrlRead(true);
+  }, []);
 
   // Query the API only after typing pauses, not on every keystroke.
   useEffect(() => {
@@ -53,6 +60,7 @@ const DevfolioClient = ({ initialProjects = [] }) => {
 
   // Update URL when filter or pagination changes
   useEffect(() => {
+    if (!urlRead) return; // don't overwrite a shared URL before it has been applied
     const params = new URLSearchParams();
     
     if (currentPage > 1) {
@@ -71,7 +79,7 @@ const DevfolioClient = ({ initialProjects = [] }) => {
     
     // Use replaceState to avoid adding browser history entries for pagination changes
     window.history.replaceState({}, '', newUrl);
-  }, [currentPage, selectedCategory, debouncedSearch]);
+  }, [urlRead, currentPage, selectedCategory, debouncedSearch]);
 
   // The server renders every published project on the default view; filtered views page through the API.
   const totalPages = isDefaultView && initialProjects.length > 0 ? 1 : (data?.pagination?.pages || 1);
@@ -166,6 +174,7 @@ const DevfolioClient = ({ initialProjects = [] }) => {
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
           <div className="w-full md:w-auto">
             <select 
+              aria-label="Filter projects by category"
               className="glass-input px-4 py-2 rounded-md w-full md:w-48"
               value={selectedCategory}
               onChange={(e) => handleCategoryChange(e.target.value)}
@@ -178,7 +187,8 @@ const DevfolioClient = ({ initialProjects = [] }) => {
 
           <div className="relative w-full md:w-64">
             <input
-              type="text"
+              type="search"
+              aria-label="Search projects"
               placeholder="Search projects..."
               className="glass-input w-full pl-10 pr-4 py-2 rounded-md"
               value={searchQuery}

@@ -287,7 +287,7 @@ export default function AboutClient() {
         <div className="flex flex-wrap gap-4 items-center">
           <button
             onClick={handleOpenContact}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent-primary text-white font-medium hover:opacity-90 transition-opacity shadow-sm"
+            className="inline-flex items-center gap-2 px-6 py-3 btn-accent rounded-full bg-accent-primary text-white font-medium hover:opacity-90 transition-opacity shadow-sm"
           >
             Contact Me
             <ArrowRight className="w-4 h-4" />

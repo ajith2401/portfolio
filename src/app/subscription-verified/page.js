@@ -4,7 +4,9 @@ import Link from 'next/link';
 export const metadata = {
   title: 'Subscription Verified',
   description: 'Your email subscription has been successfully verified.',
-  robots: { index: false }
+  robots: { index: false, follow: false },
+  // Own canonical: otherwise the homepage canonical is inherited from the root layout.
+  alternates: { canonical: 'https://www.ajithkumarr.com/subscription-verified' },
 };
 
 export default function SubscriptionVerifiedPage() {

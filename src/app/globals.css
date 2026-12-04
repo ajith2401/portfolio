@@ -972,3 +972,41 @@ input[type="checkbox"]:hover {
 .writing-content hr { border: 0; border-top: 1px dashed var(--reader-border); margin: 2em 0; }
 @media (max-width: 480px) { .reader-article { padding: 0.5rem; } }
 @media (prefers-reduced-motion: reduce) { .reader-progress-bar { transition: none; } }
+
+/* Code in article bodies (Markdown and rich-editor renderers emit bare <pre><code>).
+   Without this a long code line widened the whole page: 708px of horizontal overflow at 320px. */
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  -webkit-overflow-scrolling: touch;
+}
+:not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+/* Filled accent button. The global `button { color: inherit !important }` and
+   `button:hover { color: var(--accent-primary) !important }` rules made this label fail contrast
+   (1.72:1 light, 1.42:1 dark) and vanish on hover (text = background). `button.btn-accent` outranks
+   them. White on #404040 (light) and #171717 on #d4d4d4 (dark) both exceed 10:1. */
+button.btn-accent,
+button.btn-accent:hover,
+button.btn-accent svg,
+button.btn-accent:hover svg {
+  color: #ffffff !important;
+  stroke: currentColor !important;
+}
+[data-theme='dark'] button.btn-accent,
+[data-theme='dark'] button.btn-accent:hover,
+[data-theme='dark'] button.btn-accent svg,
+[data-theme='dark'] button.btn-accent:hover svg {
+  color: #171717 !important;
+}
+
+/* Code blocks follow the theme (dark mode had #fafafa text on a white block, 1.04:1). */
+pre {
+  background: var(--bg-tertiary, rgba(127, 127, 127, 0.12));
+  color: var(--text-primary);
+  padding: 1rem;
+  border-radius: 8px;
+}

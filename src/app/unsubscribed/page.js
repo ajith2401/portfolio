@@ -4,7 +4,9 @@ import Link from 'next/link';
 export const metadata = {
   title: 'Unsubscribed',
   description: 'You have been successfully unsubscribed from email notifications.',
-  robots: { index: false }
+  robots: { index: false, follow: false },
+  // Own canonical: otherwise the homepage canonical is inherited from the root layout.
+  alternates: { canonical: 'https://www.ajithkumarr.com/unsubscribed' },
 };
 
 export default function UnsubscribedPage() {

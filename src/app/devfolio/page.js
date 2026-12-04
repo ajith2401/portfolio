@@ -6,6 +6,11 @@ import { Suspense } from "react";
 import DeveloperSchema from "@/components/schema/DeveloperSchema";
 
 // Enhanced metadata for better SEO - targeting developer-focused keywords
+// Rebuilt at most hourly: project writes in the admin do not call on-demand revalidation,
+// and the default view shows only this server list, so without this a new project stays
+// invisible until the next deploy.
+export const revalidate = 3600;
+
 export const metadata = {
   title: "Full Stack Developer & AI Architect Portfolio",
   description: "Explore technical projects and applications by Ajithkumar R built with React.js, Next.js, Node.js, TypeScript, and MongoDB. Full stack developer, Anthropic-certified Claude Architect, and GovTechThon winner.",

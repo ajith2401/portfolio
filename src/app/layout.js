@@ -199,6 +199,7 @@ export default function RootLayout({ children }) {
   return (
     <html 
       lang="en" 
+      suppressHydrationWarning
       className={`
         ${greatVibes.variable} 
         ${playfair.variable}
@@ -208,6 +209,14 @@ export default function RootLayout({ children }) {
       `}
     >
       <head>
+        {/* Apply the saved (or system) theme before first paint. ThemeProvider only sets it after
+            hydration, so dark-mode readers saw a light flash on every full page load. Same keys and
+            values as components/theme/themeProvider.js. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}var d=document.documentElement;d.setAttribute('data-theme',t);d.classList.add(t==='dark'?'dark-mode':'light-mode')}catch(e){}})();`,
+          }}
+        />
         {/* Preconnect to external domains for performance */}
         {/* Fonts are self-hosted by next/font; no third-party font or analytics origins to warm up. */}
         
