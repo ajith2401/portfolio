@@ -1,7 +1,11 @@
 const { MongoClient } = require('mongodb');
 
 async function seedClaudeCertPrep() {
-  const uri = process.env.MONGODB_URI || "mongodb+srv://REDACTED:REDACTED@portfolio.5tfqx.mongodb.net/?retryWrites=true&w=majority&appName=Portfolio";
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    console.error("Set MONGODB_URI to run this script.");
+    process.exit(1);
+  }
   const client = new MongoClient(uri);
 
   try {
