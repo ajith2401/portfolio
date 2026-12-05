@@ -18,7 +18,7 @@ const LOOKUPS = [
 
 export async function generateMetadata({ params }) {
   const { code } = await params;
-  if (!isValidShortCode(code)) return { title: 'Link' };
+  if (!isValidShortCode(code)) return { title: 'Link', robots: { index: false, follow: false } };
 
   try {
     await connectDB();

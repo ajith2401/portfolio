@@ -89,9 +89,6 @@ export const metadata = {
   }],
   creator: "Ajithkumar R",
   publisher: "Ajithkumar R",
-  alternates: {
-    canonical: "https://www.ajithkumarr.com",
-  },
   icons: {
     icon: [
       { url: '/favicon.ico' },
@@ -101,13 +98,6 @@ export const metadata = {
     apple: [
       { url: '/apple-touch-icon.png' },
     ],
-    other: [
-      {
-        rel: 'mask-icon',
-        url: '/favicon.svg',
-        color: '#0ea5e9'
-      }
-    ]
   },
   openGraph: {
     title: "Ajithkumar R — Tamil Writer, Poet, Lyricist & Full-Stack Developer",
@@ -145,54 +135,11 @@ export const metadata = {
   },
   verification: {
     google: "ZQmUyyc_YFdaL87F16F0RyC5i2dRIYENA478ZwUSZx4",
-    yandex: "your-yandex-verification-code",
-    bing: "1234567890ABCDEF",
-    yahoo: "1234567890ABCDEF"
-  },
-  appLinks: {
-    ios: {
-      url: "https://www.ajithkumarr.com/",
-      app_store_id: "123456789"
-    },
-    android: {
-      package: "com.ajithkumarr.app",
-      app_name: "Ajithkumar"
-    },
-    web: {
-      url: "https://www.ajithkumarr.com/",
-      should_fallback: true
-    }
   },
   category: "literature",
   other: {
     "pinterest": "nopin",
   },
-  archives: [
-    "https://www.ajithkumarr.com/archive/2024",
-    "https://www.ajithkumarr.com/archive/2023",
-    "https://www.ajithkumarr.com/archive/2022"
-  ],
-  bookmarks: ["https://www.ajithkumarr.com/featured"],
-  links: [
-    {
-      rel: 'alternate',
-      type: 'application/rss+xml',
-      title: 'Ajithkumar RSS Feed',
-      href: '/api/rss'
-    },
-    {
-      rel: 'manifest',
-      href: '/manifest.json'
-    },
-    {
-      rel: 'author',
-      href: '/about'
-    },
-    {
-      rel: 'me',
-      href: 'https://www.goodreads.com/author/show/ajithkumarr'
-    }
-  ],
 };
 
 export default function RootLayout({ children }) {
@@ -224,18 +171,17 @@ export default function RootLayout({ children }) {
         <link rel="dns-prefetch" href="//vercel-insights.com" />
         <link rel="dns-prefetch" href="//vitals.vercel-insights.com" />
         
-        {/* Manifest and icons */}
-        <link rel="manifest" href="/site.webmanifest" />
+        {/* Manifest, RSS, and icons */}
+        <link rel="manifest" href="/manifest.json" />
+        <link rel="alternate" type="application/rss+xml" title="Ajithkumar R RSS Feed" href="/api/rss" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-        <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#1e40af" />
         
-        {/* Meta tags for better SEO */}
+        {/* Meta tags for better mobile presentation */}
         <meta name="msapplication-TileColor" content="#1e40af" />
-        <meta name="msapplication-config" content="/browserconfig.xml" />
-        <meta name="application-name" content="Ajithkumar" />
-        <meta name="apple-mobile-web-app-title" content="Ajithkumar" />
+        <meta name="application-name" content="Ajithkumar R" />
+        <meta name="apple-mobile-web-app-title" content="Ajithkumar R" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="mobile-web-app-capable" content="yes" />
@@ -273,20 +219,38 @@ export default function RootLayout({ children }) {
               "@type": "Person",
               "@id": "https://www.ajithkumarr.com/#ajithkumar",
               "name": "Ajithkumar R",
-              "alternateName": ["Ajithkumar", "Ajith Kumar", "அஜித்குமார்"],
+              "alternateName": [
+                "Ajithkumar",
+                "Ajith Kumar",
+                "Ajithkumar R.",
+                "அஜித்குமார்",
+                "அஜித்குமார் எழுத்தாளர்",
+                "அஜித்குமார் கவிஞர்",
+                "அஜித்குமார் திரைக்கதை எழுத்தாளர்",
+                "அஜித்குமார் இயக்குநர்"
+              ],
               "givenName": "Ajithkumar",
               "familyName": "R",
-              "description": "Ajithkumar R is a Full Stack Developer, AI automation specialist, Anthropic-certified Claude Architect (CCA-F), and author of 5 published Tamil poetry books based in Bengaluru, Karnataka, India.",
+              "disambiguatingDescription": "Ajithkumar R is a Bengaluru-based Tamil writer, published author of 5 poetry books, screenwriter, independent filmmaker, and Full Stack software engineer. He is distinct from Tamil cinema actor Ajith Kumar and Malayalam film editor/director B. Ajithkumar.",
+              "description": "Ajithkumar R is a Tamil writer, published author of 5 poetry books, screenwriter, independent filmmaker, Full Stack Developer, and Anthropic-certified Claude Architect (CCA-F) based in Bengaluru, Karnataka, India.",
               "url": "https://www.ajithkumarr.com",
               "image": "https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741809430/techblog/ujikvc0er4tebs8mps0d.jpg",
               "sameAs": [
                 "https://github.com/ajith2401",
                 "https://www.linkedin.com/in/ajithkumar-r-a6531a232/",
-                "https://www.credly.com/users/ajithkumar-r",
+                "https://www.credly.com/org/anthropic/badge/claude-certified-architect-foundations",
                 "https://claude.ajithkumarr.com/",
-                "https://www.instagram.com/ajithkumarr"
+                "https://www.instagram.com/ajithkumarr",
+                "https://www.amazon.in/Antenna-Meedhamarndha-Kakkai-Vaanawill/dp/B0DCZVKSFZ"
               ],
-              "jobTitle": ["Full Stack Developer", "AI Automation Specialist", "Claude Certified Architect", "Tamil Writer & Poet", "Lyricist"],
+              "jobTitle": [
+                "Tamil Writer & Published Author",
+                "Tamil Poet & Lyricist",
+                "Screenwriter & Story Writer",
+                "Independent Filmmaker & Director",
+                "Full Stack Developer",
+                "Claude Certified Architect"
+              ],
               "knowsLanguage": [
                 { "@type": "Language", "name": "Tamil", "alternateName": "ta" },
                 { "@type": "Language", "name": "English", "alternateName": "en" }
@@ -311,11 +275,11 @@ export default function RootLayout({ children }) {
                     "@type": "Organization",
                     "name": "Anthropic"
                   },
-                  "url": "https://www.credly.com/users/ajithkumar-r"
+                  "url": "https://www.credly.com/org/anthropic/badge/claude-certified-architect-foundations"
                 },
                 {
                   "@type": "EducationalOccupationalCredential",
-                  "name": "Published Author",
+                  "name": "Published Author (5 Tamil Poetry Books)",
                   "description": "Author of 5 published Tamil poetry books exploring feminism, social justice, and human relationships"
                 }
               ],
@@ -326,9 +290,14 @@ export default function RootLayout({ children }) {
                   "description": "Published author of 5 Tamil poetry books"
                 },
                 {
+                  "@type": "Occupation",
+                  "name": "Screenwriter & Independent Filmmaker",
+                  "description": "Developing original Tamil screenplays and independent film treatments"
+                },
+                {
                   "@type": "Occupation", 
                   "name": "Full Stack Developer",
-                  "description": "Specializing in React.js, Next.js, Node.js, and MERN stack development"
+                  "description": "Specializing in React.js, Next.js, Node.js, TypeScript, and MERN stack development"
                 }
               ],
               "mainEntityOfPage": "https://www.ajithkumarr.com"
@@ -345,8 +314,8 @@ export default function RootLayout({ children }) {
               "@type": "WebSite",
               "@id": "https://www.ajithkumarr.com/#website",
               "url": "https://www.ajithkumarr.com",
-              "name": "Ajithkumar R — Tamil Writer, Poet, Lyricist & Full-Stack Developer",
-              "description": "Personal website of Ajithkumar R: Tamil literary works, poetry books, and full-stack software engineering portfolio.",
+              "name": "Ajithkumar R — Tamil Writer, Poet, Screenwriter, Filmmaker & Full-Stack Developer",
+              "description": "Personal website of Ajithkumar R: Tamil literary works, poetry books, screenwriting, filmmaking, and full-stack software engineering portfolio.",
               "publisher": {
                 "@type": "Person",
                 "@id": "https://www.ajithkumarr.com/#ajithkumar"

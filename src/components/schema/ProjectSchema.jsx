@@ -53,11 +53,14 @@ export default function ProjectSchema({ project }) {
     }
   };
   
+  const slugOrId = encodeURIComponent(project.slug || project._id);
+  const canonicalUrl = `https://www.ajithkumarr.com/devfolio/${slugOrId}`;
+
   // Create a comprehensive schema object
   const schema = {
     '@context': 'https://schema.org',
     '@type': schemaType,
-    '@id': `https://www.ajithkumarr.com/devfolio/${project._id}#project`,
+    '@id': `${canonicalUrl}#project`,
     'name': project.title || '',
     'headline': project.title || '',
     'description': project.shortDescription || project.longDescription?.substring(0, 160) || '',
@@ -70,8 +73,7 @@ export default function ProjectSchema({ project }) {
     'author': {
       '@type': 'Person',
       '@id': 'https://www.ajithkumarr.com/#ajithkumar',
-      'name': 'Ajithkumar',
-      'description': 'Tamil writer with 5 published poetry books and Full Stack MERN Developer, creating compelling literature and innovative web applications.',
+      'name': 'Ajithkumar R',
       'url': 'https://www.ajithkumarr.com'
     },
     'creator': {
@@ -87,7 +89,7 @@ export default function ProjectSchema({ project }) {
     } : undefined,
     'mainEntityOfPage': {
       '@type': 'WebPage',
-      '@id': `https://www.ajithkumarr.com/devfolio/${project._id}`
+      '@id': canonicalUrl
     }
   };
   
@@ -119,20 +121,14 @@ export default function ProjectSchema({ project }) {
       {
         '@type': 'ListItem',
         'position': 2,
-        'name': 'Projects',
+        'name': 'DevFolio',
         'item': 'https://www.ajithkumarr.com/devfolio'
       },
       {
         '@type': 'ListItem',
         'position': 3,
-        'name': project.category?.charAt(0).toUpperCase() + project.category?.slice(1) || 'Project',
-        'item': `https://www.ajithkumarr.com/devfolio?category=${project.category || ''}`
-      },
-      {
-        '@type': 'ListItem',
-        'position': 4,
         'name': project.title,
-        'item': `https://www.ajithkumarr.com/devfolio/${project._id}`
+        'item': canonicalUrl
       }
     ]
   };

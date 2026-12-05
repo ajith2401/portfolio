@@ -13,7 +13,6 @@ import {
   ShoppingBag,
   PenTool
 } from 'lucide-react';
-import PersonSchema from '@/components/schema/PersonSchema';
 import connectDB from '@/lib/db';
 import { Book } from '@/models';
 
@@ -184,7 +183,6 @@ export default async function BooksPage() {
 
   return (
     <main className="min-h-screen py-12 md:py-16">
-      <PersonSchema includeFullBio={true} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(bookListSchema) }}

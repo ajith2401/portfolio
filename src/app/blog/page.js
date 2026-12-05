@@ -1,12 +1,10 @@
 import { safeJsonLd } from '@/lib/content-contract/structured-data';
 // src/app/blog/page.js
 import Link from 'next/link';
-import { Suspense } from 'react';
 import connectDB from '@/lib/db';
 import { TechBlog } from '@/models';
 import TechBlogClient from './TechBlogClient';
 import DeveloperSchema from '@/components/schema/DeveloperSchema';
-import PageSEO from '@/components/SEO/PageSEO';
 import { notFound } from 'next/navigation';
 
 // Enhanced metadata for better SEO
@@ -61,43 +59,13 @@ export const metadata = {
     canonical: 'https://www.ajithkumarr.com/blog',
     types: {
       'application/rss+xml': [
-        { url: '/blog/feed.xml', title: 'Tech Blog RSS Feed' }
+        { url: '/api/feed?type=blog', title: 'Tech Blog RSS Feed' }
       ]
     }
   },
   category: 'Technology',
   classification: 'Educational Content'
 };
-
-// Loading component for better UX
-function BlogLoading() {
-  return (
-    <div className="min-h-screen">
-      {/* SEO-friendly loading content */}
-      <div className="container mx-auto px-4 py-8">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold mb-4">
-            Technical Blog - Loading...
-          </h1>
-          <p className="text-xl text-gray-600">
-            React.js, Next.js & MERN Stack Tutorials
-          </p>
-        </div>
-        
-        {/* Loading skeleton */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {[...Array(6)].map((_, i) => (
-            <div key={i} className="animate-pulse">
-              <div className="bg-gray-300 h-48 rounded-lg mb-4"></div>
-              <div className="h-4 bg-gray-300 rounded mb-2"></div>
-              <div className="h-4 bg-gray-300 rounded w-3/4"></div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 // Set dynamic rendering since we use searchParams
 export const dynamic = 'force-dynamic';
@@ -139,7 +107,6 @@ export default async function TechBlogPage(props) {
         .skip(skip)
         .limit(limit)
         .select('title slug excerpt category tags images publishedAt readTime performance.views averageRating author.name')
-        .populate('author', 'name')
         .lean(),
       
       TechBlog.countDocuments(query),
@@ -182,24 +149,13 @@ export default async function TechBlogPage(props) {
 
     return (
       <>
-        {/* Enhanced SEO metadata */}
-        <PageSEO
-          title={`Technical Blog${category ? ` - ${category}` : ''}${tag ? ` - ${tag}` : ''}${search ? ` - ${search}` : ''}`}
-          description={`${search ? `Search results for "${search}" in` : 'Explore'} React.js, Next.js, Node.js, and MERN stack tutorials. Learn modern web development through practical examples and best practices.`}
-          canonicalPath="/blog"
-          ogType="website"
-          keywords={[
-            'React.js tutorials',
-            'Next.js guide', 
-            'MERN stack',
-            'JavaScript',
-            'Node.js',
-            'MongoDB',
-            'Tamil developer',
-            ...(category ? [category] : []),
-            ...(tag ? [tag] : [])
-          ]}
-          category="Technology"
+        {/* Main content rendered directly on server for full crawlability */}
+        <TechBlogClient 
+          initialPosts={serializedData.posts}
+          initialPage={page}
+          initialCategory={category || 'all'}
+          initialSearch={search || ''}
+          initialTotalPages={totalPages}
         />
 
         {/* Developer Schema for technical expertise */}
@@ -226,13 +182,14 @@ export default async function TechBlogPage(props) {
         />
         
         {/* Main content */}
-        <Suspense fallback={<BlogLoading />}>
-           <TechBlogClient
-            initialPosts={serializedData.posts}
-            initialTotalPages={serializedData.pagination.totalPages}
-            categories={serializedData.filters.categories}
-          />
-        </Suspense>
+        <TechBlogClient
+          initialPosts={serializedData.posts}
+          initialTotalPages={serializedData.pagination.totalPages}
+          categories={serializedData.filters.categories}
+          initialPageParam={typeof searchParams?.page === 'string' ? searchParams.page : '1'}
+          initialCategoryParam={typeof searchParams?.category === 'string' ? searchParams.category : ''}
+          initialSearchParam={typeof searchParams?.search === 'string' ? searchParams.search : ''}
+        />
 
         {/* Additional structured data for blog listing */}
         <script

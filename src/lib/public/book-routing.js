@@ -10,7 +10,12 @@ export async function resolveBookRoute(param, { byId, bySlug, byHistory }) {
   if (!slug) return { action: 'notfound' };
   if (looksLikeObjectId(slug)) {
     const book = await byId(slug);
-    if (book) return { action: 'render', book, via: 'objectId' };
+    if (book) {
+      if (book.slug) {
+        return { action: 'redirect', to: `/spotlight/${encodeSlugForUrl(book.slug)}` };
+      }
+      return { action: 'render', book, via: 'objectId' };
+    }
   }
   const book = await bySlug(slug);
   if (book) return { action: 'render', book, via: 'slug' };

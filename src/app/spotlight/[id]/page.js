@@ -5,6 +5,8 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { cache } from 'react';
 import { resolveBookRoute } from '@/lib/public/book-routing.js';
 import connectDB from '@/lib/db';
+import { encodeSlugForUrl } from '@/lib/content-contract/slug.js';
+import { safeJsonLd, buildBreadcrumbJsonLd } from '@/lib/content-contract/structured-data.js';
 
 import { withBookVisibility } from '@/lib/content-contract/book-visibility.js';
 // Drafts and archived books are never public (legacy docs without a status stay visible).
@@ -34,7 +36,7 @@ export async function generateMetadata(props) {
     if (route.action === 'redirect') return { robots: { index: false, follow: false } };
     const book = route.action === 'render' ? route.book : null;
     
-    if (!book) return { title: 'Book Not Found' };
+    if (!book) return { title: 'Book Not Found', robots: { index: false, follow: false } };
     
     // Clean up the text for description
     const cleanDescription = (text) => {
@@ -43,6 +45,9 @@ export async function generateMetadata(props) {
     };
     
     const description = cleanDescription(book.description);
+    const canonicalSlug = book.slug ? encodeSlugForUrl(book.slug) : String(book._id);
+    const canonicalUrl = `https://www.ajithkumarr.com/spotlight/${canonicalSlug}`;
+    const isObjectIdAccess = route.via === 'objectId';
     
     // Safely handle dates
     let publishDate;
@@ -70,23 +75,24 @@ export async function generateMetadata(props) {
         'tamil poetry', 
         'tamil literature', 
         book.title, 
-        'Ajith Kumar', 
+        'Ajithkumar R', 
         book.publisher, 
         'tamil poems', 
         'poetry collection'
-      ],
-      authors: [{ name: 'Ajith Kumar' }],
+      ].filter(Boolean),
+      authors: [{ name: 'Ajithkumar R' }],
       category: 'Poetry',
+      robots: isObjectIdAccess ? { index: false, follow: false } : { index: true, follow: true },
       alternates: {
-        canonical: `https://www.ajithkumarr.com/spotlight/${params.id}`,
+        canonical: canonicalUrl,
       },
       openGraph: {
         title: book.title,
         description: description,
-        url: `https://www.ajithkumarr.com/spotlight/${params.id}`,
+        url: canonicalUrl,
         type: 'book',
         publishedTime: publishDate,
-        authors: ['Ajith Kumar'],
+        authors: ['Ajithkumar R'],
         images: [
           {
             url: book.coverImage || 'https://www.ajithkumarr.com/opengraph-image.jpg',
@@ -96,7 +102,7 @@ export async function generateMetadata(props) {
           },
         ],
         locale: 'ta_IN',
-        siteName: 'Ajith Kumar Poetry'
+        siteName: 'Ajithkumar R'
       },
       twitter: {
         card: 'summary_large_image',
@@ -104,28 +110,10 @@ export async function generateMetadata(props) {
         description: description,
         images: [book.coverImage || 'https://www.ajithkumarr.com/twitter-image.jpg'],
       },
-      // Schema.org structured data specifically for books
-      bookInfo: {
-        "@context": "https://schema.org",
-        "@type": "Book",
-        "name": book.title,
-        "author": {
-          "@type": "Person",
-          "name": "Ajith Kumar"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": book.publisher
-        },
-        "inLanguage": "ta",
-        "datePublished": publishDate,
-        "image": book.coverImage,
-        "description": description
-      }
     };
   } catch (error) {
     console.error("Error generating metadata:", error);
-    return { title: 'Book Details' };
+    return { title: 'Book Details', robots: { index: false, follow: false } };
   }
 }
 
@@ -140,6 +128,7 @@ export default async function BookDetailPage(props) {
   // Create a safe object for serialization - with explicit mapping of all nested objects
   const safeBook = {
     _id: book._id.toString(),
+    slug: book.slug || '',
     title: book.title || '',
     description: book.description || '',
     publisher: book.publisher || '',
@@ -192,9 +181,44 @@ export default async function BookDetailPage(props) {
     price: relatedBook.price || 0
   }));
 
+  const canonicalSlug = safeBook.slug ? encodeSlugForUrl(safeBook.slug) : safeBook._id;
+  const canonicalUrl = `https://www.ajithkumarr.com/spotlight/${canonicalSlug}`;
+  const bookLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Book',
+    '@id': `${canonicalUrl}#book`,
+    name: safeBook.title,
+    url: canonicalUrl,
+    mainEntityOfPage: canonicalUrl,
+    inLanguage: safeBook.language === 'English' ? 'en' : 'ta',
+    bookFormat: 'https://schema.org/Paperback',
+    author: {
+      '@type': 'Person',
+      '@id': 'https://www.ajithkumarr.com/#ajithkumar',
+      name: 'Ajithkumar R',
+    },
+    ...(safeBook.publisher ? { publisher: { '@type': 'Organization', name: safeBook.publisher } } : {}),
+    ...(safeBook.publishYear ? { datePublished: String(safeBook.publishYear) } : {}),
+    ...(safeBook.coverImage ? { image: safeBook.coverImage } : {}),
+    ...(safeBook.description ? { description: safeBook.description.slice(0, 500).replace(/[\r\n]+/g, ' ').trim() } : {}),
+    ...(safeBook.isbn ? { isbn: safeBook.isbn } : {}),
+    ...(safeBook.pageCount ? { numberOfPages: safeBook.pageCount } : {}),
+  };
+  const breadcrumbLd = buildBreadcrumbJsonLd([
+    { name: 'Home', url: 'https://www.ajithkumarr.com' },
+    { name: 'Books', url: 'https://www.ajithkumarr.com/books' },
+    { name: safeBook.title, url: canonicalUrl },
+  ]);
+
   // Pass the safely serialized data to the client component
-  return <BookDetailClient 
-    book={safeBook} 
-    relatedBooks={safeRelatedBooks} 
-  />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(bookLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }} />
+      <BookDetailClient 
+        book={safeBook} 
+        relatedBooks={safeRelatedBooks} 
+      />
+    </>
+  );
 }

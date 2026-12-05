@@ -6,7 +6,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, Search } from 'lucide-react';
 import { useGetTechBlogsQuery } from '@/services/api';
-import { useSearchParams } from 'next/navigation';
 import { getSafeUrl } from '@/utils/slugGenerator';
 
 const TechBlogCard = ({ post, idx }) => {
@@ -92,13 +91,21 @@ const TechBlogCard = ({ post, idx }) => {
   );
 };
 
-export default function TechBlogClient({ initialPosts, initialTotalPages = 1, categories: serverCategories = [] }) {
-  const searchParams = useSearchParams();
+// The URL's page/category/search arrive as props from the server page, so the first HTML already
+// holds the list (reading the URL with the client search-params hook would force a client-only render).
+export default function TechBlogClient({
+  initialPosts,
+  initialTotalPages = 1,
+  categories: serverCategories = [],
+  initialPageParam = '1',
+  initialCategoryParam = '',
+  initialSearchParam = '',
+}) {
   
   // Get pagination and filter state from URL or use defaults
-  const initialPage = Math.max(1, parseInt(searchParams.get('page') || '1', 10) || 1);
-  const initialCategory = searchParams.get('category') || 'all';
-  const initialSearchQuery = searchParams.get('search') || '';
+  const initialPage = Math.max(1, parseInt(initialPageParam || '1', 10) || 1);
+  const initialCategory = initialCategoryParam || 'all';
+  const initialSearchQuery = initialSearchParam || '';
   
   const [currentPage, setCurrentPage] = useState(initialPage);
   const [activeFilter, setActiveFilter] = useState(initialCategory);

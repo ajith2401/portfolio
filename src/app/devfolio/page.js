@@ -2,8 +2,6 @@
 import DevfolioClient from "./DevfolioClient";
 import { Project } from '@/models/project.model';
 import connectDB from '@/lib/db';
-import { Suspense } from "react";
-import DeveloperSchema from "@/components/schema/DeveloperSchema";
 
 // Enhanced metadata for better SEO - targeting developer-focused keywords
 // Rebuilt at most hourly: project writes in the admin do not call on-demand revalidation,
@@ -96,29 +94,5 @@ export default async function DevfolioPage() {
     console.error('Error prefetching devfolio projects on server:', error);
   }
 
-  return (
-    <>
-      {/* Add Developer Schema */}
-      <DeveloperSchema 
-        includedSkills={[
-          'JavaScript',
-          'React.js',
-          'Node.js',
-          'Express.js',
-          'MongoDB',
-          'MERN Stack',
-          'Full Stack Development',
-          'RESTful APIs',
-          'Web Application Development',
-          'Frontend Development',
-          'Backend Development',
-          'Database Design'
-        ]} 
-      />
-      
-      <Suspense fallback={<DevfolioLoading />}>
-        <DevfolioClient initialProjects={safeProjects} />
-      </Suspense>
-    </>
-  );
+  return <DevfolioClient initialProjects={safeProjects} />;
 }

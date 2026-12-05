@@ -3,34 +3,42 @@ import { Project } from '@/models/project.model';
 import connectDB from '@/lib/db';
 import ProjectDetailClient from './ProjectDetailClient';
 import mongoose from 'mongoose';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { cache } from 'react';
+
+const lookupProject = cache(async (id) => {
+  await connectDB();
+  let project = null;
+  let accessType = null;
+
+  if (mongoose.Types.ObjectId.isValid(id)) {
+    try {
+      project = await Project.findOne({ _id: id, status: 'published' }).lean();
+      if (project) accessType = 'objectId';
+    } catch (e) {
+      console.error('ObjectId query failed:', e);
+    }
+  }
+
+  if (!project) {
+    try {
+      project = await Project.findOne({ slug: id.toLowerCase().trim(), status: 'published' }).lean();
+      if (project) accessType = 'slug';
+    } catch (e) {
+      console.error('Slug query failed:', e);
+    }
+  }
+
+  return project ? { project, accessType } : null;
+});
 
 export async function generateMetadata(props) {
   const params = await props.params;
-  await connectDB();
 
   try {
-    let project = null;
-    
-    // Try ObjectId first if it's valid
-    if (mongoose.Types.ObjectId.isValid(params.id)) {
-      try {
-        project = await Project.findById(params.id).lean();
-      } catch (e) {
-        console.error('ObjectId query failed:', e);
-      }
-    }
-    
-    // If not found by ObjectId, try slug
-    if (!project) {
-      try {
-        project = await Project.findOne({ slug: params.id }).lean();
-      } catch (e) {
-        console.error('Slug query failed:', e);
-      }
-    }
-    
-    if (!project) return { title: 'Project Not Found' };
+    const result = await lookupProject(params.id);
+    if (!result) return { title: 'Project Not Found', robots: { index: false, follow: false } };
+    const { project, accessType } = result;
     
     // Clean up the text for description
     const description = project.shortDescription || (project.longDescription 
@@ -58,7 +66,7 @@ export async function generateMetadata(props) {
       console.error("Date conversion error in metadata:", error);
     }
     
-    const canonicalSlug = project.slug || params.id;
+    const canonicalSlug = project.slug ? encodeURIComponent(project.slug) : String(project._id);
     const canonicalUrl = `https://www.ajithkumarr.com/devfolio/${canonicalSlug}`;
 
     return {
@@ -67,6 +75,7 @@ export async function generateMetadata(props) {
       keywords: [project.category, 'project', 'portfolio', 'development', 'Ajithkumar R'].concat(project.technologies || []).filter(Boolean),
       authors: [{ name: 'Ajithkumar R' }],
       category: project.category,
+      robots: accessType === 'objectId' ? { index: false, follow: false } : { index: true, follow: true },
       alternates: {
         canonical: canonicalUrl,
       },
@@ -77,7 +86,7 @@ export async function generateMetadata(props) {
         type: 'article',
         publishedTime: publishedTime,
         modifiedTime: modifiedTime,
-        authors: ['Ajith Kumar'],
+        authors: ['Ajithkumar R'],
         images: [
           {
             url: project.images?.large || project.images?.medium || 'https://www.ajithkumarr.com/opengraph-image.jpg',
@@ -96,45 +105,28 @@ export async function generateMetadata(props) {
     };
   } catch (error) {
     console.error("Error generating metadata:", error);
-    return { title: 'Project Details | Ajith Kumar' };
+    return { title: 'Project Details', robots: { index: false, follow: false } };
   }
 }
 
 export default async function ProjectDetailPage(props) {
   const params = await props.params;
-  await connectDB();
-
   const { id } = params;
-  let project = null;
-  let accessType = null;
+  const result = await lookupProject(id);
 
-  // Try ObjectId only if valid
-  if (mongoose.Types.ObjectId.isValid(id)) {
-    try {
-      project = await Project.findById(id).lean();
-      if (project) accessType = 'objectId';
-    } catch (e) {
-      console.error('ObjectId query failed in main function:', e);
-    }
-  }
-
-  // If not found by ObjectId, try slug
-  if (!project) {
-    try {
-      project = await Project.findOne({ slug: id }).lean();
-      if (project) accessType = 'slug';
-    } catch (e) {
-      console.error('Slug query failed in main function:', e);
-    }
-  }
-
-  if (!project) {
+  if (!result) {
     return notFound();
+  }
+
+  const { project, accessType } = result;
+  if (accessType === 'objectId' && project.slug) {
+    permanentRedirect(`/devfolio/${encodeURIComponent(project.slug)}`);
   }
 
   // Create a safe object for serialization - explicitly handle all nested objects
   const safeProject = {
     _id: project._id.toString(),
+    slug: project.slug || '',
     title: project.title || '',
     shortDescription: project.shortDescription || '',
     longDescription: project.longDescription || '',

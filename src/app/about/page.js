@@ -1,5 +1,5 @@
 import React from 'react';
-import PersonSchema from '@/components/schema/PersonSchema';
+import { safeJsonLd } from '@/lib/content-contract/structured-data';
 import AboutClient from './AboutClient';
 
 export const metadata = {
@@ -28,9 +28,23 @@ export const metadata = {
 };
 
 export default function About() {
+  const profileLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': 'https://www.ajithkumarr.com/about#profile',
+    url: 'https://www.ajithkumarr.com/about',
+    name: 'About Ajithkumar R',
+    mainEntity: {
+      '@type': 'Person',
+      '@id': 'https://www.ajithkumarr.com/#ajithkumar',
+    },
+  };
   return (
     <>
-      <PersonSchema />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(profileLd) }}
+      />
       <AboutClient />
     </>
   );

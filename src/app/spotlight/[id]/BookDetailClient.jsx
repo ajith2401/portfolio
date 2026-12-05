@@ -6,7 +6,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ExternalLink, ShoppingCart, ArrowLeft, Star, BookOpen, Clock, Tag, Share2 } from 'lucide-react';
 import { useGetBookByIdQuery } from '@/services/api';
-import BookSchema from '@/components/schema/BookSchema';
 import DecorativeLine from '@/components/ui/DecorativeLine';
 import ShareButtons from '@/components/layout/ShareButtons';
 import { getSafeUrl } from '@/utils/slugGenerator';
@@ -84,8 +83,6 @@ export default function BookDetailClient({ book: initialBook, relatedBooks = [] 
 
   return (
     <div className="min-h-screen text-foreground">
-      <BookSchema book={book} />
-      
       <div className="container mx-auto px-4 md:px-6 lg:px-8">
         {/* Back Button */}
         <div className="py-4 sm:py-6 md:py-8">
@@ -102,7 +99,7 @@ export default function BookDetailClient({ book: initialBook, relatedBooks = [] 
     <div className="flex justify-center items-center">
       <div className="w-full max-w-[420px] rounded-lg overflow-hidden shadow-md flex justify-center items-center">
         <Image
-          src={book.coverImage || '/images/fallback-cover.jpg'}
+          src={book.coverImage || '/placeholder.jpg'}
           alt={book.title || 'Book cover'}
           width={600}
           height={900}
@@ -110,7 +107,7 @@ export default function BookDetailClient({ book: initialBook, relatedBooks = [] 
           priority
           onError={(e) => {
             console.error(`Failed to load image: ${book.coverImage}`);
-            e.target.src = '/images/fallback-cover.jpg';
+            e.target.src = '/placeholder.jpg';
           }}
         />
       </div>
@@ -310,7 +307,7 @@ export default function BookDetailClient({ book: initialBook, relatedBooks = [] 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
               {safeRelatedBooks.map((relatedBook) => (
                 <Link
-                  href={relatedBook.slug ? `/spotlight/${relatedBook.slug}` : `/spotlight/${relatedBook._id}`}
+                  href={relatedBook.slug ? `/spotlight/${encodeURIComponent(relatedBook.slug)}` : `/spotlight/${relatedBook._id}`}
                   key={relatedBook._id}
                   className="w-full group"
                 >
@@ -322,14 +319,14 @@ export default function BookDetailClient({ book: initialBook, relatedBooks = [] 
                     {/* Image Container */}
                     <div className="relative h-[400px] rounded-lg overflow-hidden">
                       <Image
-                        src={relatedBook.coverImage || '/images/fallback-cover.jpg'}
+                        src={relatedBook.coverImage || '/placeholder.jpg'}
                         alt={relatedBook.title || 'Book cover'}
                         fill
                         className="object-contain"
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         onError={(e) => {
                           console.error(`Failed to load image: ${relatedBook.coverImage}`);
-                          e.target.src = '/images/fallback-cover.jpg';
+                          e.target.src = '/placeholder.jpg';
                         }}
                       />
                     </div>

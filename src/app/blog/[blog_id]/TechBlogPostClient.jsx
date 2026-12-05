@@ -7,7 +7,6 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import SharedContentHeader from '@/components/layout/QuillPageHeader';
 import DecorativeLine from '@/components/ui/DecorativeLine';
-import BlogSchema from '@/components/schema/BlogSchema';
 import RatingForm from '@/components/ui/form/RatingForm';
 import WordCard from '@/components/ui/card/WordCard'; 
 import { 
@@ -65,8 +64,6 @@ export default function TechBlogPostClient({ blog, blogId }) {
   
   return (
     <div className="min-h-screen text-foreground">
-      <BlogSchema blog={blogPost} />
-      
       <div className="container mx-auto px-4 md:px-6 lg:px-8">
         {/* Back Button */}
         <div className="py-4 sm:py-6 md:py-8">

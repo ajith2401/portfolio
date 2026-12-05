@@ -53,7 +53,6 @@ export async function GET(request, props) {
           .skip(type === 'blog' ? skip : 0)
           .limit(type === 'blog' ? limit : Math.floor(limit / 3))
           .select('title slug _id excerpt category tags publishedAt readTime images performance.views averageRating author.name')
-          .populate('author', 'name')
           .lean(),
         
         TechBlog.countDocuments(blogQuery)

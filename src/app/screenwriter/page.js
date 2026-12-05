@@ -13,7 +13,6 @@ import {
   PenTool,
   Compass
 } from 'lucide-react';
-import PersonSchema from '@/components/schema/PersonSchema';
 
 export const metadata = {
   title: { absolute: "Ajithkumar R — Tamil Screenwriter & Story Writer (அஜித்குமார் திரைக்கதை எழுத்தாளர்)" },
@@ -122,7 +121,6 @@ export default function ScreenwriterPage() {
 
   return (
     <main className="min-h-screen py-12 md:py-16">
-      <PersonSchema includeFullBio={true} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema) }}

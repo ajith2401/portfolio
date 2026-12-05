@@ -11,7 +11,7 @@ import { safeExternalHref } from '@/lib/public/safe-href';
 
 const DevfolioClient = ({ initialProjects = [] }) => {
   // Filter state starts at the defaults so the server can prerender the full project list.
-  // (useSearchParams here forced a client-only render: the static HTML held only the Suspense
+  // (the client search-params hook here forced a client-only render: the static HTML held only the Suspense
   // fallback, so crawlers saw no projects.) A shared ?page=/?category=/?search= URL is applied
   // after mount instead.
   const [currentPage, setCurrentPage] = useState(1);
@@ -37,6 +37,17 @@ const DevfolioClient = ({ initialProjects = [] }) => {
     return () => clearTimeout(t);
   }, [searchQuery]);
   const [categories, setCategories] = useState(['All Projects']);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const p = parseInt(params.get('page') || '1', 10);
+    const c = params.get('category') || 'All Projects';
+    const q = params.get('search') || '';
+    if (p > 1) setCurrentPage(p);
+    if (c !== 'All Projects') setSelectedCategory(c);
+    if (q) setSearchQuery(q);
+  }, []);
 
   // Extract unique categories from projects on mount
   useEffect(() => {
