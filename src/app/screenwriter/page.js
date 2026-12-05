@@ -103,7 +103,7 @@ export default function ScreenwriterPage() {
     },
     {
       question: "How can directors or producers collaborate with Ajithkumar R for scripts?",
-      answer: "Producers, independent filmmakers, and directors interested in reviewing script treatments, character bibles, or collaborating on original Tamil screenplays can connect via the contact form on his official website or by emailing ajith24ram@gmail.com."
+      answer: "Producers, independent filmmakers, and directors interested in reviewing script treatments, character bibles, or collaborating on original Tamil screenplays can connect via the contact form on his official website."
     }
   ];
 

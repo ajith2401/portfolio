@@ -1,6 +1,6 @@
 # CMS (portfolio_admin) — 2026-12-04 (Phase 1, Phase 4)
 
-All changes are **uncommitted** in `/Users/ajithkumarr/Desktop/portfolio_admin`. Whether they are verified is stated per item. Being "in the source" is not the same as "verified in a browser". The e2e results are in `08-TESTING_REPORT.md`.
+All changes are **uncommitted** in the `portfolio_admin` repo. Whether they are verified is stated per item. Being "in the source" is not the same as "verified in a browser". The e2e results are in `08-TESTING_REPORT.md`.
 
 ## 1. Open issues closed (Phase 1)
 

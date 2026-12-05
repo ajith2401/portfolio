@@ -103,7 +103,7 @@ export default function FilmmakerPage() {
     },
     {
       question: "How can cinematographers, crew, and producers collaborate with Ajithkumar R?",
-      answer: "Passionate collaborators, cinematographers, sound designers, and independent producers can reach out through the contact form on his website or via email at ajith24ram@gmail.com."
+      answer: "Passionate collaborators, cinematographers, sound designers, and independent producers can reach out through the contact form on his website."
     }
   ];
 
