@@ -52,7 +52,7 @@ export async function GET(request, props) {
           .sort({ publishedAt: -1 })
           .skip(type === 'blog' ? skip : 0)
           .limit(type === 'blog' ? limit : Math.floor(limit / 3))
-          .select('title slug _id excerpt category tags publishedAt readTime images performance.views averageRating author')
+          .select('title slug _id excerpt category tags publishedAt readTime images performance.views averageRating author.name')
           .populate('author', 'name')
           .lean(),
         

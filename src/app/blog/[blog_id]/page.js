@@ -6,6 +6,7 @@ import { TechBlog } from '@/models/techblog.model';
 import connectDB from '@/lib/db';
 import mongoose from 'mongoose';
 import BlogDetailClient from './TechBlogPostClient';
+import { toPublicTechBlog } from '@/lib/public/tech-blog';
 
 // Helper to check if string is ObjectId
 function isObjectId(str) {
@@ -183,12 +184,12 @@ export default async function BlogDetailPage(props) {
 
   if (mongoose.Types.ObjectId.isValid(blog_id)) {
     try {
-      techBlog = await TechBlog.findById(blog_id).lean();
+      techBlog = await TechBlog.findOne({ _id: blog_id, status: 'published' }).lean();
       if (techBlog) accessType = 'objectId';
     } catch (e) {}
   }
   if (!techBlog) {
-    techBlog = await TechBlog.findOne({ slug: blog_id }).lean();
+    techBlog = await TechBlog.findOne({ slug: blog_id, status: 'published' }).lean();
     if (techBlog) accessType = 'slug';
   }
   if (!techBlog) {
@@ -199,14 +200,8 @@ export default async function BlogDetailPage(props) {
   // Instead, let canonical URLs and robots.txt handle proper indexing
 
   // Convert MongoDB _id to string for client component
-  const techBlogData = {
-    ...techBlog,
-    _id: techBlog._id.toString(),
-    createdAt: techBlog.createdAt?.toISOString(),
-    updatedAt: techBlog.updatedAt?.toISOString(),
-    publishedAt: techBlog.publishedAt?.toISOString(),
-    lastModified: techBlog.lastModified?.toISOString()
-  };
+  // Public shape only: drafts are never rendered, and no author/reviewer email reaches the HTML.
+  const techBlogData = toPublicTechBlog(techBlog);
 
   const structuredData = generateStructuredData(techBlogData);
 
@@ -220,7 +215,7 @@ export default async function BlogDetailPage(props) {
         }}
       />
       
-      <BlogDetailClient blog={techBlog} blogId={techBlog._id.toString()} />
+      <BlogDetailClient blog={techBlogData} blogId={techBlogData._id} />
     </>
   );
 }

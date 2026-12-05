@@ -4,6 +4,7 @@ import { TechBlog } from '@/models/techblog.model';
 import mongoose from 'mongoose';
 import connectDB from '@/lib/db';
 import { verifyAdminAuth, adminUnauthorizedResponse } from '@/lib/authGuard';
+import { toPublicTechBlog } from '@/lib/public/tech-blog';
 
 // Helper to validate MongoDB ObjectId
 function isValidObjectId(id) {
@@ -79,7 +80,7 @@ export async function GET(request, props) {
         
         return NextResponse.json({
           status: 'success',
-          data: { techBlog },
+          data: { techBlog: toPublicTechBlog(techBlog) },
           meta: {
             accessedBy: 'objectId',
             hasSlug: false,
@@ -147,7 +148,7 @@ export async function GET(request, props) {
     // Return successful response
     return NextResponse.json({
       status: 'success',
-      data: { techBlog },
+      data: { techBlog: toPublicTechBlog(techBlog) },
       meta: {
         accessedBy: foundByObjectId ? 'objectId' : 'slug',
         hasSlug: !!techBlog.slug,

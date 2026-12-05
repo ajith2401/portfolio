@@ -138,7 +138,7 @@ export default async function TechBlogPage(props) {
         .sort(search ? { score: { $meta: 'textScore' }, publishedAt: -1 } : { publishedAt: -1 })
         .skip(skip)
         .limit(limit)
-        .select('title slug excerpt category tags images publishedAt readTime performance.views averageRating author')
+        .select('title slug excerpt category tags images publishedAt readTime performance.views averageRating author.name')
         .populate('author', 'name')
         .lean(),
       

@@ -137,7 +137,7 @@ export async function GET(request) {
           status: 'published',
           $text: { $search: query }
         })
-        .select('title slug _id excerpt content category tags publishedAt readTime images performance.views averageRating author')
+        .select('title slug _id excerpt content category tags publishedAt readTime images performance.views averageRating author.name')
         .populate('author', 'name')
         .sort({ score: { $meta: 'textScore' }, publishedAt: -1 })
         .limit(type === 'blog' ? limit : Math.ceil(limit / 4))

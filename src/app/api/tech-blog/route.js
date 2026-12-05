@@ -42,6 +42,9 @@ export async function GET(request) {
     // Define projection to exclude large content field from list view
     const projection = {
       content: 0, // Exclude full content for better performance
+      ratings: 0, // reviewer names and emails are private
+      'author.email': 0,
+      __v: 0,
     };
     
     // Fetch blogs with pagination

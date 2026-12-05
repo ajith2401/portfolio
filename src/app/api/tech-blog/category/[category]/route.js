@@ -13,7 +13,7 @@ export async function GET(request, props) {
       status: 'published'
     })
       .sort({ publishedAt: -1 })
-      .select('title slug _id excerpt category tags publishedAt readTime images performance.views averageRating author')
+      .select('title slug _id excerpt category tags publishedAt readTime images performance.views averageRating author.name')
       .lean();
     
     return NextResponse.json(blogs);
