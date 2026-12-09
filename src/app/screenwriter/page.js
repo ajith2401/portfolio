@@ -13,6 +13,7 @@ import {
   PenTool,
   Compass
 } from 'lucide-react';
+import SectionBreadcrumb from '@/components/schema/SectionBreadcrumb';
 
 export const metadata = {
   title: { absolute: "Ajithkumar R — Tamil Screenwriter & Story Writer (அஜித்குமார் திரைக்கதை எழுத்தாளர்)" },
@@ -121,6 +122,7 @@ export default function ScreenwriterPage() {
 
   return (
     <main className="min-h-screen py-12 md:py-16">
+      <SectionBreadcrumb path="/screenwriter" name="Screenwriter" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema) }}

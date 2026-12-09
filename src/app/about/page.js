@@ -2,6 +2,7 @@ import React from 'react';
 import { safeJsonLd } from '@/lib/content-contract/structured-data';
 import AboutClient from './AboutClient';
 import { PROFILE_FAQ, EXPERIENCE, formatMonth, faqPageJsonLd } from '@/lib/public/profile-faq';
+import SectionBreadcrumb from '@/components/schema/SectionBreadcrumb';
 
 export const metadata = {
   title: { absolute: 'About Ajithkumar R — Full-Stack & Applied AI Engineer, Tamil Writer & Filmmaker' },
@@ -47,6 +48,7 @@ export default function About() {
   };
   return (
     <>
+      <SectionBreadcrumb path="/about" name="About" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(profileLd) }}

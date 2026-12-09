@@ -17,6 +17,7 @@ import connectDB from '@/lib/db';
 import { Book } from '@/models';
 
 import { withBookVisibility } from '@/lib/content-contract/book-visibility.js';
+import SectionBreadcrumb from '@/components/schema/SectionBreadcrumb';
 export const metadata = {
   title: { absolute: "Published Tamil Poetry Books by Ajithkumar R (அஜித்குமார் புத்தகங்கள்)" },
   description: "Five published Tamil poetry books by Ajithkumar R exploring social justice, feminism, identity and human emotion, with summaries and publication details.",
@@ -183,6 +184,7 @@ export default async function BooksPage() {
 
   return (
     <main className="min-h-screen py-12 md:py-16">
+      <SectionBreadcrumb path="/books" name="Books" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(bookListSchema) }}

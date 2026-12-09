@@ -2,6 +2,19 @@
 // Deliberately absent: aggregateRating, review, comment, publisher logo, keywords boilerplate.
 import { DEFAULT_SITE } from './seo.js';
 
+// Human-readable genres for search engines and AI answers ("poem" -> "Poetry").
+const GENRES = {
+  poem: "Poetry",
+  "short story": "Short story",
+  "short writings": "Micro poetry",
+  article: "Essay",
+  philosophy: "Philosophy",
+  letter: "Letter",
+  joke: "Humour",
+  politics: "Political commentary",
+  cinema: "Film criticism",
+};
+
 /** Safe for embedding inside <script type="application/ld+json">. */
 export function safeJsonLd(value) {
   return JSON.stringify(value)
@@ -52,6 +65,8 @@ export function buildWritingJsonLd(doc, seo, { authorName } = {}) {
     '@id': `${seo.canonical}#work`,
     url: seo.canonical,
     mainEntityOfPage: seo.canonical,
+    // Ties every piece to the section's CollectionPage (/quill#collection) in the site graph.
+    isPartOf: { '@id': `${site.siteUrl}/${site.section}#collection` },
     headline: seo.title,
     name: seo.title,
     description: seo.description,
@@ -60,7 +75,7 @@ export function buildWritingJsonLd(doc, seo, { authorName } = {}) {
     ...(seo.publishedTime ? { datePublished: new Date(seo.publishedTime).toISOString() } : {}),
     ...(seo.modifiedTime ? { dateModified: new Date(seo.modifiedTime).toISOString() } : {}),
     ...(seo.og.imageSource !== 'default' && seo.og.image ? { image: seo.og.image } : {}),
-    ...(doc.category ? { genre: doc.category } : {}),
+    ...(doc.category ? { genre: GENRES[doc.category] || doc.category } : {}),
     ...(doc.wordCount ? { wordCount: doc.wordCount } : {}),
     ...(Array.isArray(doc.tags) && doc.tags.length ? { keywords: doc.tags.join(', ') } : {}), // real tags only
   };

@@ -90,7 +90,8 @@ export default function ProjectSchema({ project }) {
     'mainEntityOfPage': {
       '@type': 'WebPage',
       '@id': canonicalUrl
-    }
+    },
+    'isPartOf': { '@id': 'https://www.ajithkumarr.com/devfolio#collection' }
   };
   
   // Add code repository if available

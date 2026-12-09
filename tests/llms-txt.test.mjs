@@ -55,3 +55,13 @@ test('collection JSON-LD lists the visible items in order with absolute URLs', a
     [2, 'https://www.ajithkumarr.com/quill/b'],
   ]);
 });
+
+test('llms.txt lists featured stories with encoded Tamil URLs and plain-text notes', async () => {
+  const { buildLlmsTxt } = await import('../src/lib/public/llms-txt.js');
+  const txt = buildLlmsTxt({
+    stories: [{ title: 'நித்தியா', slug: 'நித்தியா', seo: { description: '**காதல்** பற்றிய கதை' } }],
+    posts: [{ title: 'Recipe Hub', slug: 'r', excerpt: '## Recipe Hub\n\nHow we **built** it' }],
+  });
+  assert.match(txt, /## Featured Tamil short stories\n- \[நித்தியா\]\(https:\/\/www\.ajithkumarr\.com\/quill\/%E0%AE%A8[^)]*\): காதல் பற்றிய கதை/);
+  assert.match(txt, /\[Recipe Hub\]\(https:\/\/www\.ajithkumarr\.com\/blog\/r\): How we built it/);
+});

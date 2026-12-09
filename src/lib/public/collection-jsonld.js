@@ -29,3 +29,16 @@ export function buildCollectionJsonLd({ path, name, description, items, about })
     },
   };
 }
+
+/** BreadcrumbList for a top-level section page: Home > name. */
+export function sectionBreadcrumbJsonLd({ path, name }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    '@id': `${SITE}${path}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name, item: `${SITE}${path}` },
+    ],
+  };
+}

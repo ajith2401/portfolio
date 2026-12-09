@@ -3,9 +3,11 @@ import { Suspense } from 'react';
 import QuillClientPage from './QuillClientPage';
 import { safeJsonLd } from '@/lib/content-contract/structured-data';
 import { encodeSlugForUrl } from '@/lib/content-contract/slug';
+import { searchTitle } from '@/lib/content-contract/seo';
 import { buildCollectionJsonLd } from '@/lib/public/collection-jsonld';
 import { listPublishedCards } from '@/lib/public-writings';
 import { normalizeWritingCategory, normalizeWritingSort, parseDay, writingSortSpec } from '@/lib/writing-categories';
+import SectionBreadcrumb from '@/components/schema/SectionBreadcrumb';
 
 // Metadata must be in a server component, not a client component
 export const revalidate = 60;
@@ -140,12 +142,13 @@ export default async function QuillPage(props) {
         name: 'Quill: Tamil poems, stories and essays by Ajithkumar R',
         description: 'Original Tamil poetry, short stories, essays and lyrics by Ajithkumar R.',
         about: { '@type': 'Thing', name: 'Tamil literature' },
-        items: initialWritings.filter((w) => w.slug).map((w) => ({ path: `/quill/${encodeSlugForUrl(w.slug)}`, name: w.title })),
+        items: initialWritings.filter((w) => w.slug).map((w) => ({ path: `/quill/${encodeSlugForUrl(w.slug)}`, name: searchTitle(w) })),
       })
     : null;
 
   return (
     <>
+    <SectionBreadcrumb path="/quill" name="Quill" />
     {collectionLd && (
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(collectionLd) }} />
     )}

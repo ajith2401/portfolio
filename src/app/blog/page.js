@@ -7,6 +7,7 @@ import TechBlogClient from './TechBlogClient';
 import DeveloperSchema from '@/components/schema/DeveloperSchema';
 import { toSnippet } from '@/lib/public/plain-text';
 import { notFound } from 'next/navigation';
+import SectionBreadcrumb from '@/components/schema/SectionBreadcrumb';
 
 // Enhanced metadata for better SEO
 export const metadata = {
@@ -151,6 +152,7 @@ export default async function TechBlogPage(props) {
 
     return (
       <>
+        <SectionBreadcrumb path="/blog" name="Tech Blog" />
         {/* Developer Schema for technical expertise */}
         <DeveloperSchema 
           includedSkills={[

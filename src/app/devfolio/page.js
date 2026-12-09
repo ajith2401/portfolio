@@ -4,6 +4,7 @@ import { Project } from '@/models/project.model';
 import connectDB from '@/lib/db';
 import { safeJsonLd } from '@/lib/content-contract/structured-data';
 import { buildCollectionJsonLd } from '@/lib/public/collection-jsonld';
+import SectionBreadcrumb from '@/components/schema/SectionBreadcrumb';
 
 // Enhanced metadata for better SEO - targeting developer-focused keywords
 // Rebuilt at most hourly: project writes in the admin do not call on-demand revalidation,
@@ -107,6 +108,7 @@ export default async function DevfolioPage() {
 
   return (
     <>
+      <SectionBreadcrumb path="/devfolio" name="DevFolio" />
       {collectionLd && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(collectionLd) }} />
       )}

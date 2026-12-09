@@ -32,6 +32,74 @@ const CREATIVE_CATEGORIES = new Set([
   "joke",
 ]);
 
+// Untitled pieces carry only their category word as a title ("கவிதை" = poem, "சிறுகதை" = short story), so
+// thousands of pages would share one search title. Search engines get the piece's own opening words instead,
+// followed by that label; the title shown on the page is unchanged.
+const GENERIC_TITLES = new Set([
+  "சிறுகதை",
+  "கவிதை",
+  "கட்டுரை",
+  "தத்துவம்",
+  "கடிதம்",
+  "குறுங்கதை",
+  "குறுங்கவிதை",
+  "நகைச்சுவை",
+  "அரசியல்",
+  "சினிமா",
+]);
+
+const CATEGORY_LABELS = {
+  poem: "கவிதை",
+  "short story": "சிறுகதை",
+  "short writings": "குறுங்கவிதை",
+  article: "கட்டுரை",
+  philosophy: "தத்துவம்",
+  letter: "கடிதம்",
+  joke: "நகைச்சுவை",
+  politics: "அரசியல்",
+  cinema: "சினிமா",
+};
+
+/** True when a title says nothing about the piece: a bare category word, or only punctuation/symbols. */
+export function isGenericTitle(title) {
+  const t = String(title ?? "").trim();
+  if (!t) return true;
+  if (GENERIC_TITLES.has(t.replace(/[\s.!?,:;…-]+$/u, ""))) return true;
+  return !/[\p{L}\p{N}]/u.test(t);
+}
+
+function openingWords(doc) {
+  const plain =
+    resolveContentFormat(doc) === "tiptap"
+      ? analyzeWriting(doc).plain
+      : markdownToPlainText(doc?.body || doc?.excerpt || "");
+  const line = String(plain || "")
+    .split(/\n+/)
+    .map((l) => toOneLine(l))
+    .find((l) => /[\p{L}\p{N}]/u.test(l));
+  if (!line) return "";
+  const sentence = line.split(/(?<=[.!?])\s+/u)[0] || line;
+  return truncateText(sentence.replace(/[\s,;:–—-]+$/u, ""), 45);
+}
+
+/**
+ * The title search engines see. A custom seo.title wins; a real title is kept; a generic one becomes
+ * "<opening words> – <category label>".
+ */
+export function searchTitle(doc, fallback = DEFAULT_SITE.siteName) {
+  const custom = first(doc?.seo?.title);
+  if (custom) return custom;
+  const title = first(doc?.title);
+  if (title && !isGenericTitle(title)) return title;
+  const opening = openingWords(doc);
+  const label =
+    (title && GENERIC_TITLES.has(title) && title) ||
+    CATEGORY_LABELS[doc?.category] ||
+    "";
+  if (opening) return label ? `${opening} – ${label}` : opening;
+  return title || fallback;
+}
+
 export function languageInfo(language) {
   return LANGUAGES[language] || LANGUAGES.Tamil;
 }
@@ -77,7 +145,7 @@ export function resolveCanonical(doc, site = DEFAULT_SITE) {
 
 /**
  * Resolve every SEO value for a writing, with the documented fallback chain:
- * title: seo.title -> title. description: seo.description -> metaDescription -> excerpt -> cleaned body.
+ * title: seo.title -> title (generic titles -> opening words + label, see searchTitle). description: seo.description -> metaDescription -> excerpt -> cleaned body.
  * image: seo.ogImage -> images.large/medium/small -> (caller supplied generated card) -> site default.
  */
 export function resolveWritingSeo(
@@ -90,7 +158,7 @@ export function resolveWritingSeo(
   const lang = languageInfo(doc?.language);
   const poem = doc?.category === "poem";
 
-  const title = first(seo.title, doc?.title) || site.siteName;
+  const title = searchTitle(doc, site.siteName);
   const excerptPlain = doc?.excerpt
     ? toOneLine(markdownToPlainText(doc.excerpt))
     : "";
@@ -162,9 +230,12 @@ export function resolveWritingSeo(
     publishedTime: doc?.publishedAt || null,
     modifiedTime:
       doc?.updatedAt || doc?.lastModified || doc?.publishedAt || null,
-    schemaType: CREATIVE_CATEGORIES.has(doc?.category)
-      ? "CreativeWork"
-      : "BlogPosting",
+    schemaType:
+      doc?.category === "short story"
+        ? "ShortStory"
+        : CREATIVE_CATEGORIES.has(doc?.category)
+          ? "CreativeWork"
+          : "BlogPosting",
     site,
   };
 }

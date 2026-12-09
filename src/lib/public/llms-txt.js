@@ -1,11 +1,13 @@
 // Builds /llms.txt (https://llmstxt.org): a plain-Markdown map of the site for AI answer engines.
 import { SITE, PROFILE_SUMMARY, PROFILE_FAQ, EXPERIENCE, formatMonth } from './profile-faq.js';
+import { toSnippet } from './plain-text.js';
+import { encodeSlugForUrl } from '../content-contract/slug.js';
 
 const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 const link = (title, path, note) =>
   `- [${clean(title)}](${SITE}${path})${note ? `: ${clean(note)}` : ''}`;
 
-export function buildLlmsTxt({ projects = [], posts = [] } = {}) {
+export function buildLlmsTxt({ projects = [], posts = [], stories = [] } = {}) {
   const lines = [
     '# Ajithkumar R',
     '',
@@ -36,7 +38,7 @@ export function buildLlmsTxt({ projects = [], posts = [] } = {}) {
   const bs = posts.filter((b) => b?.slug && b?.title);
   if (bs.length) {
     lines.push('## Articles');
-    for (const b of bs) lines.push(link(b.title, `/blog/${encodeURIComponent(b.slug)}`, b.excerpt));
+    for (const b of bs) lines.push(link(b.title, `/blog/${encodeURIComponent(b.slug)}`, toSnippet(b.excerpt, { title: b.title })));
     lines.push('');
   }
   lines.push(
@@ -47,8 +49,16 @@ export function buildLlmsTxt({ projects = [], posts = [] } = {}) {
     link('Screenwriter', '/screenwriter'),
     link('Filmmaker', '/filmmaker'),
     '',
-    '## Quick answers',
   );
+  const ss = stories.filter((s) => s?.slug && s?.title);
+  if (ss.length) {
+    lines.push('## Featured Tamil short stories');
+    for (const s of ss) {
+      lines.push(link(s.title, `/quill/${encodeSlugForUrl(s.slug)}`, toSnippet(s.seo?.description || s.excerpt, { max: 200, title: s.title })));
+    }
+    lines.push('');
+  }
+  lines.push('## Quick answers');
   for (const { q, a } of PROFILE_FAQ) lines.push(`- **${q}** ${a}`);
   lines.push('', '## Optional', link('Sitemap', '/sitemap.xml'), link('RSS feed', '/api/rss'), '');
   return lines.join('\n');

@@ -185,6 +185,7 @@ function generateStructuredData(techBlog) {
     articleSection: techBlog.category,
     ...(techBlog.wordCount ? { wordCount: techBlog.wordCount } : {}),
     timeRequired: `PT${techBlog.readTime || 5}M`,
+    isPartOf: { '@id': 'https://www.ajithkumarr.com/blog#blog' },
     inLanguage: 'en-US'
   };
 }

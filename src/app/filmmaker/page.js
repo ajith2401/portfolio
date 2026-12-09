@@ -14,6 +14,7 @@ import {
   Camera,
   PlayCircle
 } from 'lucide-react';
+import SectionBreadcrumb from '@/components/schema/SectionBreadcrumb';
 
 export const metadata = {
   title: { absolute: "Ajithkumar R — Independent Filmmaker & Director (அஜித்குமார் இயக்குநர்)" },
@@ -121,6 +122,7 @@ export default function FilmmakerPage() {
 
   return (
     <main className="min-h-screen py-12 md:py-16">
+      <SectionBreadcrumb path="/filmmaker" name="Filmmaker" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema) }}

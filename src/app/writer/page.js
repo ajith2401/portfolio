@@ -15,6 +15,7 @@ import {
   HelpCircle,
   FileText
 } from 'lucide-react';
+import SectionBreadcrumb from '@/components/schema/SectionBreadcrumb';
 
 export const metadata = {
   title: { absolute: "Ajithkumar R — Tamil Writer, Author & Published Poet (அஜித்குமார் எழுத்தாளர்)" },
@@ -148,6 +149,7 @@ export default function WriterPage() {
 
   return (
     <main className="min-h-screen py-12 md:py-16">
+      <SectionBreadcrumb path="/writer" name="Writer" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(faqSchema) }}
