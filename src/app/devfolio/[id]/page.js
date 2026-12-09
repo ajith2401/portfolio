@@ -168,6 +168,6 @@ export default async function ProjectDetailPage(props) {
 
   // Pass project and accessType to client component
   return (
-    <ProjectDetailClient project={safeProject} projectId={project._id} />
+    <ProjectDetailClient project={safeProject} projectId={safeProject._id} />
   );
 }

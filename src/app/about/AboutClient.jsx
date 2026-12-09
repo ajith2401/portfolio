@@ -56,7 +56,7 @@ export default function AboutClient() {
           </h2>
         </div>
         <p className="text-secondary leading-relaxed mb-4">
-          As a Full Stack Developer specialising in the MERN stack, I build web applications, backend services, APIs, and digital products with an emphasis on usability, maintainability, and thoughtful engineering.
+          As a full-stack and applied AI engineer, I build web applications, backend services, APIs, AI-powered tools and digital products with an emphasis on usability, maintainability, and thoughtful engineering.
         </p>
         <p className="text-secondary leading-relaxed mb-4">
           My core technologies include React.js, Next.js, Node.js, Express.js, MongoDB, TypeScript, Tailwind CSS, REST APIs, and Git. My work also extends into automation, data processing, system integration, and AI-powered applications.

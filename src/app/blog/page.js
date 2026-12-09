@@ -9,7 +9,7 @@ import { notFound } from 'next/navigation';
 
 // Enhanced metadata for better SEO
 export const metadata = {
-  title: "Technical Blog - React.js, Next.js & MERN Stack Tutorials",
+  title: "Tech Blog — React, Next.js, Node.js & Product Engineering",
   description: "Comprehensive tutorials and insights on React.js, Next.js, Node.js, MongoDB, and full stack development by Ajithkumar - Tamil developer and writer.",
   keywords: [
     'React.js tutorials',
@@ -50,7 +50,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Technical Blog | React.js & MERN Stack Tutorials",
+    title: "Tech Blog — React, Next.js, Node.js & Product Engineering",
     description: "Learn modern web development with React.js, Next.js, Node.js tutorials and best practices.",
     images: ['https://www.ajithkumarr.com/twitter-image.jpg'],
     creator: '@ajithkumarr'

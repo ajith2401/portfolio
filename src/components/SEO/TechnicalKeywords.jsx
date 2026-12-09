@@ -1,4 +1,3 @@
-'use client';
 import { safeJsonLd } from '@/lib/content-contract/structured-data';
 // src/components/SEO/TechnicalKeywords.jsx
 
@@ -79,7 +78,7 @@ export default function TechnicalKeywords() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "name": "Ajithkumar's Technical Skills",
-    "description": "Technical skills and expertise of Ajithkumar as a Full Stack MERN Developer",
+    "description": "Technical skills and expertise of Ajithkumar R as a full-stack and applied AI engineer",
     "itemListOrder": "Unordered",
     "numberOfItems": technicalSkills.length,
     "itemListElement": technicalSkills.map((skill, index) => ({
@@ -93,13 +92,13 @@ export default function TechnicalKeywords() {
   const developerSchema = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    "name": "Ajithkumar - Full Stack MERN Developer",
-    "description": "Professional profile of Ajithkumar, a Full Stack Developer specializing in MERN stack (MongoDB, Express.js, React.js, Node.js) and JavaScript development.",
+    "name": "Ajithkumar R - Full-Stack & Applied AI Engineer",
+    "description": "Professional profile of Ajithkumar R, a full-stack and applied AI engineer working with TypeScript, Next.js, React, Node.js, MongoDB and Anthropic Claude.",
     "mainEntity": {
       "@type": "Person",
       "@id": "https://www.ajithkumarr.com/#ajithkumar-developer",
       "name": "Ajithkumar",
-      "description": "Full Stack MERN Developer with expertise in JavaScript, React.js, Node.js and MongoDB",
+      "description": "Full-stack and applied AI engineer with expertise in TypeScript, React, Next.js, Node.js, MongoDB and LLM integration",
       "knowsAbout": technicalKeywords,
       "hasOccupation": {
         "@type": "Occupation",

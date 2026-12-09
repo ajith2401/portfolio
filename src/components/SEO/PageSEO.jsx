@@ -65,7 +65,7 @@ export default function PageSEO({
           "https://github.com/ajith2401",
           "https://www.goodreads.com/author/show/ajithkumarr"
         ],
-        "jobTitle": ["Writer", "Poet", "Full Stack Developer"],
+        "jobTitle": ["Full-Stack & Applied AI Engineer", "Writer", "Poet"],
         "knowsLanguage": ["Tamil", "English"],
         "nationality": "Indian"
       },

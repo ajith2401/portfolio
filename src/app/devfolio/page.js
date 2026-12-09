@@ -10,7 +10,7 @@ import connectDB from '@/lib/db';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Full Stack Developer & AI Architect Portfolio",
+  title: "Full-Stack & Applied AI Engineering Projects",
   description: "Explore technical projects and applications by Ajithkumar R built with React.js, Next.js, Node.js, TypeScript, and MongoDB. Full stack developer, Anthropic-certified Claude Architect, and GovTechThon winner.",
   keywords: [
     "Ajithkumar R",

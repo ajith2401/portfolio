@@ -48,8 +48,8 @@ export default function BlogSchema({ blog }) {
       '@id': 'https://www.ajithkumarr.com/#ajithkumar',
       'name': blog.author?.name || 'Ajithkumar',
       'url': 'https://www.ajithkumarr.com/',
-      'description': 'Tamil writer with 5 published poetry books and Full Stack MERN Developer, creating compelling literature that explores themes of feminism, social justice, and human emotions.',
-      'jobTitle': ['Writer and Poet', 'Full Stack Developer'],
+      'description': 'Full-stack and applied AI engineer and Claude Certified Architect (CCA-F), and a Tamil writer with 5 published poetry books.',
+      'jobTitle': ['Full-Stack & Applied AI Engineer', 'Tamil Writer and Poet'],
       'sameAs': [
         'https://github.com/ajith2401',
         'https://www.linkedin.com/in/ajithkumar-r-a6531a232/',
@@ -80,7 +80,7 @@ export default function BlogSchema({ blog }) {
     'isPartOf': {
       '@type': 'Blog',
       'name': 'Ajithkumar Tech Blog',
-      'description': 'Technical blog by Ajithkumar - Tamil writer and Full Stack MERN Developer',
+      'description': 'Technical blog by Ajithkumar R, full-stack and applied AI engineer',
       'url': 'https://www.ajithkumarr.com/blog/'
     }
   };

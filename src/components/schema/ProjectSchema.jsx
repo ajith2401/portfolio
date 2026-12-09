@@ -140,7 +140,7 @@ export default function ProjectSchema({ project }) {
   schema.about = {
     '@type': 'Thing',
     'name': project.category?.charAt(0).toUpperCase() + project.category?.slice(1) || 'Web Development',
-    'description': `MERN Stack development by Ajithkumar, a published Tamil writer and Full Stack Developer with expertise in ${getSkills()}`
+    'description': `Software project by Ajithkumar R, a full-stack and applied AI engineer, built with ${getSkills()}`
   };
   
   // Clean up undefined values

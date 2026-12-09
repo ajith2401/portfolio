@@ -52,10 +52,10 @@ const playfair = Playfair_Display({
 export const metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "Ajithkumar R — Tamil Writer, Poet, Screenwriter & Filmmaker",
+    default: "Ajithkumar R — Full-Stack & Applied AI Engineer, Tamil Writer & Filmmaker",
     template: "%s | Ajithkumar R"
   },
-  description: "Official website of Ajithkumar R — Published Tamil author of 5 poetry books, screenwriter, independent filmmaker, and Full Stack Developer based in Bengaluru, Karnataka, India.",
+  description: "Ajithkumar R is a Bengaluru-based full-stack and applied AI engineer and Anthropic Claude Certified Architect (CCA-F) who builds web apps, APIs and AI-powered tools with Next.js, Node.js and Claude. Also a published Tamil poet (5 books), screenwriter and filmmaker.",
   keywords: [
     "Ajithkumar R",
     "Ajithkumar writer",
@@ -100,8 +100,8 @@ export const metadata = {
     ],
   },
   openGraph: {
-    title: "Ajithkumar R — Tamil Writer, Poet, Lyricist & Full-Stack Developer",
-    description: "Official website of Ajithkumar R. Exploring Tamil poetry, literature, full-stack software engineering, applied AI architecture, and creative storytelling.",
+    title: "Ajithkumar R — Full-Stack & Applied AI Engineer, Tamil Writer & Filmmaker",
+    description: "Ajithkumar R is a Bengaluru-based full-stack and applied AI engineer and Anthropic Claude Certified Architect (CCA-F) who builds web apps, APIs and AI-powered tools with Next.js, Node.js and Claude. Also a published Tamil poet (5 books), screenwriter and filmmaker.",
     url: "https://www.ajithkumarr.com",
     siteName: "Ajithkumar R",
     images: [
@@ -109,7 +109,7 @@ export const metadata = {
         url: "/opengraph-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Ajithkumar R — Tamil Writer, Poet, Lyricist & Full-Stack Developer" 
+        alt: "Ajithkumar R — Full-Stack & Applied AI Engineer, Tamil Writer & Filmmaker" 
       }
     ],
     locale: "en_US",
@@ -117,8 +117,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ajithkumar R — Tamil Writer, Poet, Lyricist & Full-Stack Developer",
-    description: "Official website of Ajithkumar R — Published Tamil poet with 5 books, Claude Certified Architect (CCA-F), and Full Stack Developer.",
+    title: "Ajithkumar R — Full-Stack & Applied AI Engineer, Tamil Writer & Filmmaker",
+    description: "Full-stack & applied AI engineer, Claude Certified Architect (CCA-F), and published Tamil poet based in Bengaluru.",
     images: ["/twitter-image.jpg"],
     creator: "@ajithkumarr"
   },
@@ -231,8 +231,8 @@ export default function RootLayout({ children }) {
               ],
               "givenName": "Ajithkumar",
               "familyName": "R",
-              "disambiguatingDescription": "Ajithkumar R is a Bengaluru-based Tamil writer, published author of 5 poetry books, screenwriter, independent filmmaker, and Full Stack software engineer. He is distinct from Tamil cinema actor Ajith Kumar and Malayalam film editor/director B. Ajithkumar.",
-              "description": "Ajithkumar R is a Tamil writer, published author of 5 poetry books, screenwriter, independent filmmaker, Full Stack Developer, and Anthropic-certified Claude Architect (CCA-F) based in Bengaluru, Karnataka, India.",
+              "disambiguatingDescription": "Ajithkumar R is a Bengaluru-based full-stack and applied AI engineer, and a published Tamil author of 5 poetry books, screenwriter and independent filmmaker. He is distinct from Tamil cinema actor Ajith Kumar and Malayalam film editor/director B. Ajithkumar.",
+              "description": "Ajithkumar R is a full-stack and applied AI engineer and Anthropic Claude Certified Architect (CCA-F) based in Bengaluru, Karnataka, India. He builds web applications, APIs and AI-powered tools, and is also a published Tamil poet with 5 books, a screenwriter and an independent filmmaker.",
               "url": "https://www.ajithkumarr.com",
               "image": "https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741809430/techblog/ujikvc0er4tebs8mps0d.jpg",
               "sameAs": [
@@ -244,13 +244,27 @@ export default function RootLayout({ children }) {
                 "https://www.amazon.in/Antenna-Meedhamarndha-Kakkai-Vaanawill/dp/B0DCZVKSFZ"
               ],
               "jobTitle": [
+                "Full-Stack & Applied AI Engineer",
+                "Claude Certified Architect",
                 "Tamil Writer & Published Author",
                 "Tamil Poet & Lyricist",
                 "Screenwriter & Story Writer",
-                "Independent Filmmaker & Director",
-                "Full Stack Developer",
-                "Claude Certified Architect"
+                "Independent Filmmaker & Director"
               ],
+              "knowsAbout": [
+                "Full-stack web development",
+                "Applied AI and LLM application development",
+                "Anthropic Claude",
+                "AI agents and tool use",
+                "Next.js", "React", "Node.js", "TypeScript", "MongoDB",
+                "REST API design",
+                "Conversational chatbots",
+                "Mobile app development",
+                "Tamil literature and poetry",
+                "Screenwriting",
+                "Independent filmmaking"
+              ],
+              "worksFor": { "@type": "Organization", "name": "Accel4 Inc" },
               "knowsLanguage": [
                 { "@type": "Language", "name": "Tamil", "alternateName": "ta" },
                 { "@type": "Language", "name": "English", "alternateName": "en" }
@@ -286,6 +300,12 @@ export default function RootLayout({ children }) {
               "hasOccupation": [
                 {
                   "@type": "Occupation",
+                  "name": "Full-Stack & Applied AI Engineer",
+                  "description": "Builds web applications, APIs and AI-powered tools with Next.js, React, Node.js, TypeScript, MongoDB and Anthropic Claude",
+                  "occupationLocation": { "@type": "City", "name": "Bengaluru" }
+                },
+                {
+                  "@type": "Occupation",
                   "name": "Tamil Writer & Poet",
                   "description": "Published author of 5 Tamil poetry books"
                 },
@@ -293,11 +313,6 @@ export default function RootLayout({ children }) {
                   "@type": "Occupation",
                   "name": "Screenwriter & Independent Filmmaker",
                   "description": "Developing original Tamil screenplays and independent film treatments"
-                },
-                {
-                  "@type": "Occupation", 
-                  "name": "Full Stack Developer",
-                  "description": "Specializing in React.js, Next.js, Node.js, TypeScript, and MERN stack development"
                 }
               ],
               "mainEntityOfPage": "https://www.ajithkumarr.com"
@@ -314,8 +329,8 @@ export default function RootLayout({ children }) {
               "@type": "WebSite",
               "@id": "https://www.ajithkumarr.com/#website",
               "url": "https://www.ajithkumarr.com",
-              "name": "Ajithkumar R — Tamil Writer, Poet, Screenwriter, Filmmaker & Full-Stack Developer",
-              "description": "Personal website of Ajithkumar R: Tamil literary works, poetry books, screenwriting, filmmaking, and full-stack software engineering portfolio.",
+              "name": "Ajithkumar R — Full-Stack & Applied AI Engineer, Tamil Writer & Filmmaker",
+              "description": "Personal website of Ajithkumar R: full-stack and applied AI engineering projects and articles, plus Tamil poetry books, writing, screenplays and films.",
               "publisher": {
                 "@type": "Person",
                 "@id": "https://www.ajithkumarr.com/#ajithkumar"

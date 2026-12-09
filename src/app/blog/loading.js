@@ -8,7 +8,7 @@ export default function BlogLoading() {
             Technical Blog - Loading...
           </h1>
           <p className="text-xl text-gray-600">
-            React.js, Next.js & MERN Stack Tutorials
+            React, Next.js, Node.js & Product Engineering
           </p>
         </div>
         

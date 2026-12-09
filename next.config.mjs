@@ -44,6 +44,7 @@ const nextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     formats: ['image/avif', 'image/webp'],
+    qualities: [75, 90], // every quality={} used in src must be listed (Next 16)
     loader: 'default',
     remotePatterns: [
       {
@@ -125,6 +126,9 @@ const nextConfig = {
 
   // Redirects for SEO and URL consistency
   redirects: async () => [
+    // An old sitemap address was submitted to Search Console ("Couldn't fetch"); send it to the real one.
+    { source: '/api/sitemap', destination: '/sitemap.xml', permanent: true },
+    { source: '/sitemap', destination: '/sitemap.xml', permanent: true },
     // Redirect non-www to www for SEO consistency
     {
       source: '/:path*',

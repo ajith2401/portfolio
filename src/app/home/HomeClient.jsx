@@ -22,9 +22,6 @@ import {
   FileText
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
-import PersonSchema from '@/components/schema/PersonSchema';
-import DeveloperSchema from '@/components/schema/DeveloperSchema';
-import TechnicalKeywords from '@/components/SEO/TechnicalKeywords';
 
 // The contact modal's code is fetched the first time someone opens it, not on every home-page load.
 const ContactForm = dynamic(() => import('@/components/ui/ContactForm'), { ssr: false });
@@ -132,21 +129,6 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Entity Schemas */}
-      <PersonSchema includeFullBio={true} />
-      <DeveloperSchema includedSkills={[
-        'Full Stack Development',
-        'MERN Stack',
-        'React.js',
-        'Next.js',
-        'Node.js',
-        'Express.js',
-        'MongoDB',
-        'TypeScript',
-        'Applied AI & Automation'
-      ]} />
-      <TechnicalKeywords />
-
       {/* SECTION 1: Introduction / Hero (Personal Identity) */}
       <header className="min-h-[calc(100vh-80px)] flex flex-col justify-between py-8 md:py-12 border-b border-color/40">
         <div className="container mx-auto px-4 flex-grow flex items-center">
@@ -164,10 +146,10 @@ export default function HomePage() {
               {/* H1 Heading */}
               <div className="space-y-3">
                 <h1 className="font-playfair text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.15]">
-                  Ajithkumar R. — <span className="text-accent-primary">Tamil Writer</span>, Poet, Screenwriter &amp; Filmmaker
+                  Ajithkumar R — <span className="text-accent-primary">Full-Stack &amp; Applied AI Engineer</span>
                 </h1>
                 <p className="text-base sm:text-lg md:text-xl text-secondary font-medium leading-relaxed">
-                  Published Tamil author of five poetry books, writing original stories and screenplays, developing independent filmmaking projects, and working across creative and technology domains.
+                  Software Engineer at Accel4 Inc. I build production web applications and AI-powered systems with Next.js, React, Node.js, TypeScript and MongoDB, and design LLM features with Anthropic&apos;s Claude (Claude Certified Architect – Foundations). I am also a published Tamil poet with five books, a screenwriter and an independent filmmaker.
                 </p>
               </div>
 
@@ -183,27 +165,19 @@ export default function HomePage() {
                 </button>
 
                 <Link
+                  href="/devfolio"
+                  className="modern-card px-5 py-3 rounded-xl hover:-translate-y-1 transition-all text-foreground font-medium inline-flex items-center gap-2"
+                >
+                  <Code2 className="w-4 h-4 text-accent-primary" />
+                  Engineering Projects
+                </Link>
+
+                <Link
                   href="/writer"
                   className="modern-card px-5 py-3 rounded-xl hover:-translate-y-1 transition-all text-foreground font-medium inline-flex items-center gap-2"
                 >
                   <PenTool className="w-4 h-4 text-accent-primary" />
                   Writer Profile
-                </Link>
-
-                <Link
-                  href="/screenwriter"
-                  className="modern-card px-5 py-3 rounded-xl hover:-translate-y-1 transition-all text-foreground font-medium inline-flex items-center gap-2"
-                >
-                  <FileText className="w-4 h-4 text-accent-primary" />
-                  Screenplay Work
-                </Link>
-
-                <Link
-                  href="/filmmaker"
-                  className="modern-card px-5 py-3 rounded-xl hover:-translate-y-1 transition-all text-foreground font-medium inline-flex items-center gap-2"
-                >
-                  <Film className="w-4 h-4 text-accent-primary" />
-                  Filmmaking
                 </Link>
 
                 <div className="flex gap-2 text-accent-primary">
@@ -238,6 +212,12 @@ export default function HomePage() {
               {/* Core Credentials Badges */}
               <div className="pt-4 flex flex-wrap gap-2 text-xs">
                 <span className="px-3 py-1.5 rounded-lg bg-tertiary text-foreground border border-color">
+                  Full-Stack &amp; Applied AI Engineer
+                </span>
+                <span className="px-3 py-1.5 rounded-lg bg-tertiary text-foreground border border-color">
+                  Anthropic Claude Certified Architect (CCA-F)
+                </span>
+                <span className="px-3 py-1.5 rounded-lg bg-tertiary text-foreground border border-color">
                   5 Published Poetry Books
                 </span>
                 <span className="px-3 py-1.5 rounded-lg bg-tertiary text-foreground border border-color">
@@ -245,12 +225,6 @@ export default function HomePage() {
                 </span>
                 <span className="px-3 py-1.5 rounded-lg bg-tertiary text-foreground border border-color">
                   Independent Film Vision
-                </span>
-                <span className="px-3 py-1.5 rounded-lg bg-tertiary text-foreground border border-color">
-                  Full Stack MERN Developer
-                </span>
-                <span className="px-3 py-1.5 rounded-lg bg-tertiary text-foreground border border-color">
-                  Anthropic Claude Certified Architect (CCA-F)
                 </span>
               </div>
             </div>
@@ -263,7 +237,7 @@ export default function HomePage() {
               >
                 <Image 
                   src="https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741809430/techblog/ujikvc0er4tebs8mps0d.jpg"
-                  alt="Ajithkumar R — Tamil Writer, Poet, Screenwriter and Filmmaker"
+                  alt="Ajithkumar R — Full-Stack and Applied AI Engineer, Tamil writer and filmmaker"
                   fill
                   sizes="(max-width: 768px) 256px, 320px"
                   className="object-cover"
@@ -297,10 +271,10 @@ export default function HomePage() {
               <span>Entity Profile &amp; Disambiguation</span>
             </div>
             <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground">
-              About Ajithkumar R. — Literary Voice &amp; Creative Vision
+              About Ajithkumar R — Engineer &amp; Tamil Writer
             </h2>
             <p className="text-lg text-secondary leading-relaxed">
-              Ajithkumar R is an Indian Tamil writer, poet, screenwriter, independent filmmaker, and Full Stack software developer based in Bengaluru, Karnataka, India. Born with a deep passion for Tamil literature, his published poetry explores social justice, feminism, human vulnerability, and the contradictions of everyday life.
+              Ajithkumar R is a full-stack and applied AI engineer based in Bengaluru, Karnataka, India, and an Anthropic Claude Certified Architect (CCA-F). He builds web applications, APIs and AI-powered tools, and helped build the GovTechThon-winning MakkalNalamBot / SEVAI welfare-scheme chatbot. He is also a published Tamil poet with five books, whose poetry explores social justice, feminism, human vulnerability and the contradictions of everyday life, and he writes screenplays and develops independent films.
             </p>
             <div className="p-5 rounded-xl bg-tertiary/60 border border-color space-y-2">
               <h3 className="text-base font-bold text-foreground flex items-center gap-2">
@@ -403,7 +377,7 @@ export default function HomePage() {
                     Developer Portfolio
                   </h3>
                   <p className="text-xs text-secondary leading-relaxed">
-                    Full Stack engineering projects, MERN stack web apps, Next.js systems, and Claude Architect AI tools.
+                    Full-stack and applied AI projects: Next.js products, APIs, mobile apps and Claude-powered tools.
                   </p>
                 </div>
                 <div className="relative z-10 pt-4 mt-auto">
@@ -438,6 +412,74 @@ export default function HomePage() {
                 </div>
               </div>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 2.6: Technology & Software Engineering (engineer-first positioning) */}
+      <section className="py-16 md:py-20 border-b border-color/40">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2 text-accent-primary text-sm font-semibold tracking-wider uppercase">
+                <Code2 className="w-4 h-4" />
+                <span>Software Engineering &amp; AI</span>
+              </div>
+              <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground">
+                Full-Stack &amp; Applied AI Engineer
+              </h2>
+              <p className="text-lg text-secondary leading-relaxed">
+                Ajithkumar R builds scalable web applications, APIs and AI-powered systems with TypeScript, Next.js, React, Node.js and MongoDB, and designs LLM features and agent workflows with Anthropic&apos;s Claude, bringing a writer&apos;s care for language to how software explains itself.
+              </p>
+              <div className="space-y-3">
+                <div className="p-4 rounded-xl modern-card space-y-1">
+                  <h4 className="font-bold text-foreground flex items-center gap-2">
+                    <Award className="w-4 h-4 text-accent-primary" />
+                    Claude Certified Architect – Foundations (CCA-F)
+                  </h4>
+                  <p className="text-sm text-secondary">
+                    Certified by Anthropic on first attempt. Creator of{' '}
+                    <a href="https://claude.ajithkumarr.com/" target="_blank" rel="noopener noreferrer" className="text-accent-primary font-medium hover:underline">
+                      Claude Cert Prep
+                    </a>, an open scenario-based architecture platform for engineers.
+                  </p>
+                </div>
+                <div className="p-4 rounded-xl modern-card space-y-1">
+                  <h4 className="font-bold text-foreground flex items-center gap-2">
+                    <Award className="w-4 h-4 text-accent-primary" />
+                    GovTechThon First Prize Winner
+                  </h4>
+                  <p className="text-sm text-secondary">
+                    Helped build MakkalNalamBot / SEVAI, India&apos;s first WhatsApp bot for government welfare schemes, and took it from the hackathon prototype to production (reported by The Hindu &amp; The New Indian Express).
+                  </p>
+                </div>
+              </div>
+              <div>
+                <Link
+                  href="/devfolio"
+                  className="modern-btn-secondary inline-flex items-center gap-2 px-6 py-3 rounded-xl hover:-translate-y-1 transition-all"
+                >
+                  Explore Developer Portfolio
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 space-y-4">
+              <div className="modern-card p-6 rounded-2xl space-y-4">
+                <h3 className="font-playfair text-xl font-bold text-foreground">Core Tech Stack</h3>
+                <div className="flex flex-wrap gap-2">
+                  {['React.js', 'Next.js', 'Node.js', 'Express.js', 'MongoDB', 'TypeScript', 'Tailwind CSS', 'REST APIs', 'Claude AI / Anthropic', 'System Architecture', 'Git'].map((tech) => (
+                    <span key={tech} className="px-3 py-1.5 rounded-lg bg-tertiary text-foreground text-xs font-medium border border-color">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <div className="pt-4 border-t border-color/40 text-xs text-secondary leading-relaxed">
+                  Focusing on scalable architectures, intuitive user experience, and meaningful public-interest digital tools.
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -796,74 +838,6 @@ export default function HomePage() {
                 Read All Writings on Quill
                 <ArrowRight className="w-4 h-4" />
               </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 9: Technology & Software Engineering */}
-      <section className="py-16 md:py-20 border-b border-color/40">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 text-accent-primary text-sm font-semibold tracking-wider uppercase">
-                <Code2 className="w-4 h-4" />
-                <span>Software Engineering &amp; AI</span>
-              </div>
-              <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground">
-                Full Stack Developer &amp; Claude Certified Architect
-              </h2>
-              <p className="text-lg text-secondary leading-relaxed">
-                Balancing literary intuition with technical rigour, Ajithkumar R builds scalable web applications, API microservices, and AI-powered systems. Specialising in the MERN stack (MongoDB, Express, React, Node.js), TypeScript, and Next.js.
-              </p>
-              <div className="space-y-3">
-                <div className="p-4 rounded-xl modern-card space-y-1">
-                  <h4 className="font-bold text-foreground flex items-center gap-2">
-                    <Award className="w-4 h-4 text-accent-primary" />
-                    Claude Certified Architect – Foundations (CCA-F)
-                  </h4>
-                  <p className="text-sm text-secondary">
-                    Certified by Anthropic on first attempt. Creator of{' '}
-                    <a href="https://claude.ajithkumarr.com/" target="_blank" rel="noopener noreferrer" className="text-accent-primary font-medium hover:underline">
-                      Claude Cert Prep
-                    </a>, an open scenario-based architecture platform for engineers.
-                  </p>
-                </div>
-                <div className="p-4 rounded-xl modern-card space-y-1">
-                  <h4 className="font-bold text-foreground flex items-center gap-2">
-                    <Award className="w-4 h-4 text-accent-primary" />
-                    GovTechThon First Prize Winner
-                  </h4>
-                  <p className="text-sm text-secondary">
-                    Led development of MakkalNalamBot / SEVAI, a public-interest chatbot helping citizens discover welfare schemes (reported by The Hindu &amp; The New Indian Express).
-                  </p>
-                </div>
-              </div>
-              <div>
-                <Link
-                  href="/devfolio"
-                  className="modern-btn-secondary inline-flex items-center gap-2 px-6 py-3 rounded-xl hover:-translate-y-1 transition-all"
-                >
-                  Explore Developer Portfolio
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 space-y-4">
-              <div className="modern-card p-6 rounded-2xl space-y-4">
-                <h3 className="font-playfair text-xl font-bold text-foreground">Core Tech Stack</h3>
-                <div className="flex flex-wrap gap-2">
-                  {['React.js', 'Next.js', 'Node.js', 'Express.js', 'MongoDB', 'TypeScript', 'Tailwind CSS', 'REST APIs', 'Claude AI / Anthropic', 'System Architecture', 'Git'].map((tech) => (
-                    <span key={tech} className="px-3 py-1.5 rounded-lg bg-tertiary text-foreground text-xs font-medium border border-color">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <div className="pt-4 border-t border-color/40 text-xs text-secondary leading-relaxed">
-                  Focusing on scalable architectures, intuitive user experience, and meaningful public-interest digital tools.
-                </div>
-              </div>
             </div>
           </div>
         </div>

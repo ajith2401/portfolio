@@ -48,12 +48,12 @@ export default function PersonSchema({ includeFullBio = false }) {
       }
     ],
     jobTitle: [
+      'Full-Stack & Applied AI Engineer',
+      'Claude Certified Architect',
       'Tamil Writer & Published Author',
       'Tamil Poet & Lyricist',
       'Screenwriter & Story Writer',
-      'Independent Filmmaker & Director',
-      'Full Stack Developer',
-      'Claude Certified Architect'
+      'Independent Filmmaker & Director'
     ],
     publishingPrinciples: 'https://www.ajithkumarr.com/about',
     workLocation: {
@@ -118,7 +118,7 @@ export default function PersonSchema({ includeFullBio = false }) {
       'Independent Filmmaking & Directorial Concepts',
       'Feminist Poetry & Social Justice Writing',
       'Tamil Song Lyrics & Meter',
-      'Full Stack Web Development (MERN Stack)',
+      'Full-Stack Web Development (Next.js, React, Node.js, MongoDB)',
       'Next.js & React Architecture',
       'Claude AI Architecture & Prompt Engineering',
       'Model Context Protocol (MCP)',

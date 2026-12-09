@@ -49,7 +49,7 @@ export default function DeveloperSchema({ includedSkills = [] }) {
     '@id': 'https://www.ajithkumarr.com/#ajithkumar',
     'name': 'Ajithkumar R',
     'alternateName': ['Ajithkumar', 'Ajith Kumar'],
-    'description': 'Full Stack MERN Developer and Anthropic-certified Claude Architect with expertise in React.js, Next.js, Node.js, Express, MongoDB, and TypeScript. Creator of responsive web applications, automated workflows, and published Tamil writer.',
+    'description': 'Full-stack and applied AI engineer and Anthropic-certified Claude Architect with expertise in React.js, Next.js, Node.js, Express, MongoDB, and TypeScript. Creator of responsive web applications, automated workflows, and published Tamil writer.',
     'image': 'https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741809430/techblog/ujikvc0er4tebs8mps0d.jpg',
     'url': 'https://www.ajithkumarr.com/devfolio',
     'sameAs': [
@@ -63,7 +63,7 @@ export default function DeveloperSchema({ includedSkills = [] }) {
       { '@type': 'Language', 'name': 'English', 'alternateName': 'en' },
       { '@type': 'Language', 'name': 'Tamil', 'alternateName': 'ta' }
     ],
-    'jobTitle': 'Full Stack Developer & AI Solutions Architect',
+    'jobTitle': 'Full-Stack & Applied AI Engineer',
     'alumniOf': {
       '@type': 'CollegeOrUniversity',
       'name': 'Government College of Technology'
@@ -73,7 +73,7 @@ export default function DeveloperSchema({ includedSkills = [] }) {
       'name': 'Full Stack Developer',
       'occupationCategory': 'Software Developer',
       'skills': skills.join(', '),
-      'description': 'MERN Stack developer creating modern web applications with JavaScript, React.js, Node.js, Express.js, and MongoDB'
+      'description': 'Full-stack engineer building web applications and AI-powered tools with TypeScript, Next.js, React, Node.js, MongoDB and Anthropic Claude'
     },
     'hasCredential': [
       {
@@ -119,7 +119,7 @@ export default function DeveloperSchema({ includedSkills = [] }) {
       },
       {
         '@type': 'SoftwareApplication',
-        'name': 'MERN Stack Applications',
+        'name': 'Full-Stack Web Applications',
         'applicationCategory': 'WebApplication',
         'operatingSystem': 'Web Browser',
         'author': {
