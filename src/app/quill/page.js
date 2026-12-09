@@ -1,6 +1,9 @@
 // src/app/quill/page.js - Server Component
 import { Suspense } from 'react';
 import QuillClientPage from './QuillClientPage';
+import { safeJsonLd } from '@/lib/content-contract/structured-data';
+import { encodeSlugForUrl } from '@/lib/content-contract/slug';
+import { buildCollectionJsonLd } from '@/lib/public/collection-jsonld';
 import { listPublishedCards } from '@/lib/public-writings';
 import { normalizeWritingCategory, normalizeWritingSort, parseDay, writingSortSpec } from '@/lib/writing-categories';
 
@@ -9,7 +12,7 @@ export const revalidate = 60;
 
 export const metadata = {
   title: "Tamil Writings, Poems and Stories",
-  description: "Explore the literary works of Ajithkumar R - published Tamil writer with 5 poetry books exploring themes of feminism, social justice, identity, and human emotions through nuanced Tamil poetry.",
+  description: "Read original Tamil poems, short stories, essays and lyrics by Ajithkumar R, author of five published Tamil poetry books.",
   keywords: [
     "Ajithkumar R",
     "Ajithkumar writer", 
@@ -74,6 +77,7 @@ export default async function QuillPage(props) {
   };
 
   let initialFilters = { category: null, search: '', sortBy: 'date', startDate: '', endDate: '' };
+  let isDefaultView = false;
 
   try {
     const page = Math.max(1, Math.min(10000, parseInt(searchParams?.page || '1', 10) || 1));
@@ -118,6 +122,7 @@ export default async function QuillPage(props) {
       preview: c.preview || null
     }));
 
+    isDefaultView = safePage === 1 && !category && !search && sortBy === 'date' && !from && !to;
     initialPagination = {
       total,
       pages: totalPages,
@@ -128,7 +133,22 @@ export default async function QuillPage(props) {
     console.error('Error prefetching quill writings on server:', error);
   }
 
+  // Only the unfiltered first page gets a list: filtered views (noindex/canonical to /quill) would contradict it.
+  const collectionLd = isDefaultView && initialWritings.length
+    ? buildCollectionJsonLd({
+        path: '/quill',
+        name: 'Quill: Tamil poems, stories and essays by Ajithkumar R',
+        description: 'Original Tamil poetry, short stories, essays and lyrics by Ajithkumar R.',
+        about: { '@type': 'Thing', name: 'Tamil literature' },
+        items: initialWritings.filter((w) => w.slug).map((w) => ({ path: `/quill/${encodeSlugForUrl(w.slug)}`, name: w.title })),
+      })
+    : null;
+
   return (
+    <>
+    {collectionLd && (
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(collectionLd) }} />
+    )}
     <Suspense fallback={<QuillLoading />}>
       <QuillClientPage
         initialWritings={initialWritings}
@@ -136,5 +156,6 @@ export default async function QuillPage(props) {
         initialFilters={initialFilters}
       />
     </Suspense>
+    </>
   );
 }

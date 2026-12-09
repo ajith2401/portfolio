@@ -2,6 +2,8 @@
 import DevfolioClient from "./DevfolioClient";
 import { Project } from '@/models/project.model';
 import connectDB from '@/lib/db';
+import { safeJsonLd } from '@/lib/content-contract/structured-data';
+import { buildCollectionJsonLd } from '@/lib/public/collection-jsonld';
 
 // Enhanced metadata for better SEO - targeting developer-focused keywords
 // Rebuilt at most hourly: project writes in the admin do not call on-demand revalidation,
@@ -11,7 +13,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: "Full-Stack & Applied AI Engineering Projects",
-  description: "Explore technical projects and applications by Ajithkumar R built with React.js, Next.js, Node.js, TypeScript, and MongoDB. Full stack developer, Anthropic-certified Claude Architect, and GovTechThon winner.",
+  description: "Full-stack and applied AI projects by Ajithkumar R: Aham on Google Play, Claude Cert Prep, the SEVAI WhatsApp bot and more, built with Next.js and Node.js.",
   keywords: [
     "Ajithkumar R",
     "Ajithkumar developer", 
@@ -94,5 +96,21 @@ export default async function DevfolioPage() {
     console.error('Error prefetching devfolio projects on server:', error);
   }
 
-  return <DevfolioClient initialProjects={safeProjects} />;
+  const collectionLd = safeProjects.length
+    ? buildCollectionJsonLd({
+        path: '/devfolio',
+        name: 'Full-stack and applied AI projects by Ajithkumar R',
+        description: 'Web apps, mobile apps, AI tools and chatbots built by Ajithkumar R.',
+        items: safeProjects.filter((p) => p.slug).map((p) => ({ path: `/devfolio/${encodeURIComponent(p.slug)}`, name: p.title })),
+      })
+    : null;
+
+  return (
+    <>
+      {collectionLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(collectionLd) }} />
+      )}
+      <DevfolioClient initialProjects={safeProjects} />
+    </>
+  );
 }

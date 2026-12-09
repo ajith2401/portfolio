@@ -19,7 +19,7 @@ import { Book } from '@/models';
 import { withBookVisibility } from '@/lib/content-contract/book-visibility.js';
 export const metadata = {
   title: { absolute: "Published Tamil Poetry Books by Ajithkumar R (அஜித்குமார் புத்தகங்கள்)" },
-  description: "Complete literary bibliography and portfolio of five published Tamil poetry books authored by Ajithkumar R, exploring social justice, feminism, identity, and human emotions.",
+  description: "Five published Tamil poetry books by Ajithkumar R exploring social justice, feminism, identity and human emotion, with summaries and publication details.",
   keywords: [
     "Ajith Kumar published books",
     "Ajithkumar books",

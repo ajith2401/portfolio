@@ -55,7 +55,7 @@ export const metadata = {
     default: "Ajithkumar R — Full-Stack & Applied AI Engineer, Tamil Writer & Filmmaker",
     template: "%s | Ajithkumar R"
   },
-  description: "Ajithkumar R is a Bengaluru-based full-stack and applied AI engineer and Anthropic Claude Certified Architect (CCA-F) who builds web apps, APIs and AI-powered tools with Next.js, Node.js and Claude. Also a published Tamil poet (5 books), screenwriter and filmmaker.",
+  description: "Ajithkumar R is a Bengaluru full-stack and applied AI engineer and Claude Certified Architect (CCA-F), and a published Tamil poet, screenwriter and filmmaker.",
   keywords: [
     "Ajithkumar R",
     "Ajithkumar writer",
@@ -101,7 +101,7 @@ export const metadata = {
   },
   openGraph: {
     title: "Ajithkumar R — Full-Stack & Applied AI Engineer, Tamil Writer & Filmmaker",
-    description: "Ajithkumar R is a Bengaluru-based full-stack and applied AI engineer and Anthropic Claude Certified Architect (CCA-F) who builds web apps, APIs and AI-powered tools with Next.js, Node.js and Claude. Also a published Tamil poet (5 books), screenwriter and filmmaker.",
+    description: "Ajithkumar R is a Bengaluru full-stack and applied AI engineer and Claude Certified Architect (CCA-F), and a published Tamil poet, screenwriter and filmmaker.",
     url: "https://www.ajithkumarr.com",
     siteName: "Ajithkumar R",
     images: [

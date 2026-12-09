@@ -162,8 +162,9 @@ const DevfolioClient = ({ initialProjects = [] }) => {
       {/* Hero Section */}
       <div className="w-full py-8 sm:py-12 lg:py-16 px-4 mb-4 sm:mb-6 lg:mb-8">
         <div className="max-w-6xl mx-auto text-center">
+          <p className="font-work-sans text-sm sm:text-base uppercase tracking-widest text-secondary-600 mb-3">DevFolio · Ajithkumar R</p>
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-custom-56 font-dm-sans font-semibold text-foreground mb-3 sm:mb-4 lg:mb-6 px-2 sm:px-4">
-            My <span className="text-primary-500">Creative</span> Universe of{' '}
+            Full-Stack &amp; <span className="text-primary-500">Applied AI</span>{' '}
             <span className="text-primary-500">Projects</span>
           </h1>
           <p className="w-full max-w-[874px] mx-auto px-4 sm:px-6 lg:px-8 
@@ -171,8 +172,8 @@ const DevfolioClient = ({ initialProjects = [] }) => {
              text-base sm:text-lg lg:text-[22px] 
              leading-[20px] sm:leading-[24px] lg:leading-[26px] 
              font-normal text-secondary-600">
-            A showcase of my engineering journey, featuring production applications, 
-            AI systems, and GovTechThon-winning public interest chatbots.
+            Production web and mobile apps, AI tools and public-interest chatbots I have built, including
+            Aham on Google Play, Claude Cert Prep and the GovTechThon-winning SEVAI WhatsApp bot.
           </p>
         </div>
       </div>

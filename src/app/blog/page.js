@@ -5,6 +5,7 @@ import connectDB from '@/lib/db';
 import { TechBlog } from '@/models';
 import TechBlogClient from './TechBlogClient';
 import DeveloperSchema from '@/components/schema/DeveloperSchema';
+import { toSnippet } from '@/lib/public/plain-text';
 import { notFound } from 'next/navigation';
 
 // Enhanced metadata for better SEO
@@ -124,6 +125,7 @@ export default async function TechBlogPage(props) {
     const serializedData = {
       posts: posts.map(post => ({
         ...post,
+        excerpt: toSnippet(post.excerpt, { max: 220, title: post.title }),
         slug: post.slug,
         _id: post._id.toString(),
         createdAt: post.createdAt?.toString(),
@@ -149,15 +151,6 @@ export default async function TechBlogPage(props) {
 
     return (
       <>
-        {/* Main content rendered directly on server for full crawlability */}
-        <TechBlogClient 
-          initialPosts={serializedData.posts}
-          initialPage={page}
-          initialCategory={category || 'all'}
-          initialSearch={search || ''}
-          initialTotalPages={totalPages}
-        />
-
         {/* Developer Schema for technical expertise */}
         <DeveloperSchema 
           includedSkills={[

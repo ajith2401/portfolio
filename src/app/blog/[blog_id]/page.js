@@ -2,6 +2,7 @@ import { isPrerenderSafeSlug } from '@/lib/static-params';
 import { safeJsonLd, buildBreadcrumbJsonLd } from '@/lib/content-contract/structured-data';
 // src/app/blog/[blog_id]/page.js
 import { cache } from 'react';
+import { toSnippet } from '@/lib/public/plain-text';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { TechBlog } from '@/models/techblog.model';
 import connectDB from '@/lib/db';
@@ -88,9 +89,16 @@ export async function generateMetadata(props) {
       ? `https://www.ajithkumarr.com/blog/${encodeURIComponent(techBlog.slug)}`
       : `https://www.ajithkumarr.com/blog/${techBlog._id}`;
     
+    // The CMS stores excerpts as Markdown; search results must get plain text without the repeated title.
+    const description =
+      toSnippet(techBlog.metaDescription || techBlog.excerpt || techBlog.content, { title: techBlog.title }) ||
+      `${techBlog.title}: a technical article by Ajithkumar R`;
+    const socialDescription = (custom) => (custom ? toSnippet(custom) : description);
+
     return {
-      title: techBlog.title,
-      description: techBlog.metaDescription || techBlog.excerpt || `${techBlog.title} - A technical blog post by Ajithkumar R`,
+      // Keep the whole result title near Google's ~60-character display: long titles drop the site suffix.
+      title: techBlog.title.length > 46 ? { absolute: techBlog.title } : techBlog.title,
+      description,
       keywords: techBlog.tags ? techBlog.tags.join(', ') : 'web development, programming, technology',
       authors: [{ name: techBlog.author?.name || 'Ajithkumar R' }],
       creator: techBlog.author?.name || 'Ajithkumar R',
@@ -100,7 +108,7 @@ export async function generateMetadata(props) {
         : { index: true, follow: true },
       openGraph: {
         title: techBlog.seo?.ogTitle || techBlog.title,
-        description: techBlog.seo?.ogDescription || techBlog.metaDescription || techBlog.excerpt,
+        description: socialDescription(techBlog.seo?.ogDescription),
         url: canonicalUrl,
         siteName: 'Ajithkumar R',
         type: 'article',
@@ -119,7 +127,7 @@ export async function generateMetadata(props) {
       twitter: {
         card: 'summary_large_image',
         title: techBlog.seo?.twitterTitle || techBlog.title,
-        description: techBlog.seo?.twitterDescription || techBlog.metaDescription || techBlog.excerpt,
+        description: socialDescription(techBlog.seo?.twitterDescription),
         creator: '@ajithkumarr',
         images: [techBlog.images?.large || techBlog.images?.medium || 'https://www.ajithkumarr.com/twitter-image.jpg']
       },
@@ -153,7 +161,7 @@ function generateStructuredData(techBlog) {
     '@id': `${canonicalUrl}#blogpost`,
     url: canonicalUrl,
     headline: techBlog.title,
-    description: techBlog.metaDescription || techBlog.excerpt,
+    description: toSnippet(techBlog.metaDescription || techBlog.excerpt || techBlog.content, { max: 300, title: techBlog.title }),
     image: techBlog.images?.large || techBlog.images?.medium || 'https://www.ajithkumarr.com/opengraph-image.jpg',
     author: {
       '@type': 'Person',

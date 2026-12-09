@@ -222,9 +222,10 @@ export default function TechBlogClient({
     <div className="min-h-screen">
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto text-center mb-16">
+          <p className="font-work-sans text-sm sm:text-base uppercase tracking-widest text-secondary-600 mb-3">Tech Blog · Ajithkumar R</p>
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-custom-56 font-dm-sans font-semibold text-foreground mb-3 sm:mb-4 lg:mb-6 px-2 sm:px-4">
-            A <span className="text-primary-500">Technical</span> Journey Through{' '}
-            <span className="text-primary-500">Code</span>
+            <span className="text-primary-500">React</span>, Next.js &amp; Node.js{' '}
+            <span className="text-primary-500">Engineering</span> Articles
           </h1>
           <p className="w-full max-w-[874px] mx-auto px-4 sm:px-6 lg:px-8 
             text-center font-work-sans 

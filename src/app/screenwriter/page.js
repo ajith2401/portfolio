@@ -16,7 +16,7 @@ import {
 
 export const metadata = {
   title: { absolute: "Ajithkumar R — Tamil Screenwriter & Story Writer (அஜித்குமார் திரைக்கதை எழுத்தாளர்)" },
-  description: "Official screenwriting portfolio of Ajithkumar R. Developing original character-driven Tamil screenplays, story treatments, and dialogues rooted in social realism and authentic narrative conflict.",
+  description: "Ajithkumar R writes original, character-driven Tamil screenplays, story treatments and dialogue rooted in social realism. Explore his screenwriting work.",
   keywords: [
     "Ajith screenwriter",
     "Ajith Kumar screenwriter",
@@ -37,7 +37,7 @@ export const metadata = {
   },
   openGraph: {
     title: "Ajithkumar R — Tamil Screenwriter & Story Writer",
-    description: "Official screenwriting portfolio of Ajithkumar R. Developing original character-driven Tamil screenplays, story treatments, and dialogues rooted in social realism.",
+    description: "Ajithkumar R writes original, character-driven Tamil screenplays, story treatments and dialogue rooted in social realism. Explore his screenwriting work.",
     url: "https://www.ajithkumarr.com/screenwriter",
     type: "profile",
     images: [

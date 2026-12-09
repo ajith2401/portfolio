@@ -6,7 +6,7 @@ import { PROFILE_FAQ, EXPERIENCE, formatMonth, faqPageJsonLd } from '@/lib/publi
 export const metadata = {
   title: { absolute: 'About Ajithkumar R — Full-Stack & Applied AI Engineer, Tamil Writer & Filmmaker' },
   description:
-    'Biography of Ajithkumar R — full-stack and applied AI engineer and Claude Certified Architect (CCA-F) in Bengaluru, India, and a published Tamil author of 5 poetry books, screenwriter and filmmaker.',
+    'Ajithkumar R: Software Engineer at Accel4, full-stack and applied AI engineer, Claude Certified Architect (CCA-F) and published Tamil poet in Bengaluru.',
   keywords: [
     'About Ajithkumar R',
     'Ajithkumar writer biography',
@@ -22,9 +22,14 @@ export const metadata = {
   openGraph: {
     title: 'About Ajithkumar R — Full-Stack & Applied AI Engineer, Tamil Writer & Filmmaker',
     description:
-      'Biography of Ajithkumar R — full-stack and applied AI engineer and Claude Certified Architect (CCA-F) in Bengaluru, India, and a published Tamil author of 5 poetry books, screenwriter and filmmaker.',
+      'Ajithkumar R: Software Engineer at Accel4, full-stack and applied AI engineer, Claude Certified Architect (CCA-F) and published Tamil poet in Bengaluru.',
     url: 'https://www.ajithkumarr.com/about',
-    type: 'profile'
+    type: 'profile',
+    images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630, alt: 'Ajithkumar R' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/twitter-image.jpg'],
   },
 };
 

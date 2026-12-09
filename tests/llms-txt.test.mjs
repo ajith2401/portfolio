@@ -41,3 +41,17 @@ test('experience: LinkedIn roles, current role first, years counted like LinkedI
   assert.ok(txt.includes('- Software Engineer, Accel4 Inc (Full-time, Jun 2025 – Present, Remote)'));
   assert.ok(txt.includes('- Tech Intern, Government of Tamil Nadu (Internship, Mar 2022 – Aug 2022'));
 });
+
+test('collection JSON-LD lists the visible items in order with absolute URLs', async () => {
+  const { buildCollectionJsonLd } = await import('../src/lib/public/collection-jsonld.js');
+  const ld = buildCollectionJsonLd({
+    path: '/quill', name: 'Quill', description: 'd',
+    items: [{ path: '/quill/%E0%AE%95', name: 'க' }, { path: '/quill/b', name: 'B' }],
+  });
+  assert.equal(ld['@type'], 'CollectionPage');
+  assert.equal(ld.mainEntity.numberOfItems, 2);
+  assert.deepEqual(ld.mainEntity.itemListElement.map((x) => [x.position, x.url]), [
+    [1, 'https://www.ajithkumarr.com/quill/%E0%AE%95'],
+    [2, 'https://www.ajithkumarr.com/quill/b'],
+  ]);
+});

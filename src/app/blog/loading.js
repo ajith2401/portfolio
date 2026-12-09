@@ -4,9 +4,10 @@ export default function BlogLoading() {
     <div className="min-h-screen">
       <div className="container mx-auto px-4 py-8">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold mb-4">
-            Technical Blog - Loading...
-          </h1>
+          {/* Not an <h1>: this fallback streams into the HTML ahead of the real page heading. */}
+          <p className="text-4xl font-bold mb-4" aria-busy="true">
+            Loading the tech blog…
+          </p>
           <p className="text-xl text-gray-600">
             React, Next.js, Node.js & Product Engineering
           </p>

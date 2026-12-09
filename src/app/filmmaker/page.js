@@ -17,7 +17,7 @@ import {
 
 export const metadata = {
   title: { absolute: "Ajithkumar R — Independent Filmmaker & Director (அஜித்குமார் இயக்குநர்)" },
-  description: "Official filmmaking portfolio of Ajithkumar R. Exploring independent visual cinema, directorial concepts, short-film development, and narrative realism in Tamil storytelling.",
+  description: "Ajithkumar R develops independent Tamil films and short-film concepts rooted in narrative realism. Explore his directorial vision and projects.",
   keywords: [
     "Ajith director",
     "Ajith Kumar director",
