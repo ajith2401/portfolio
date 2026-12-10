@@ -167,7 +167,7 @@ export default function HomePage() {
 
                 <Link
                   href="/devfolio"
-                  className="modern-card min-h-[48px] justify-center px-3 sm:px-5 py-3 rounded-xl hover:-translate-y-1 transition-all text-foreground text-sm sm:text-base font-medium inline-flex items-center gap-2 whitespace-nowrap"
+                  className="modern-card min-h-[48px] justify-center !px-3 sm:!px-5 !py-3 rounded-xl hover:-translate-y-1 transition-all text-foreground text-sm sm:text-base font-medium inline-flex items-center gap-2 whitespace-nowrap"
                 >
                   <Code2 className="w-4 h-4 shrink-0 text-accent-primary" aria-hidden="true" />
                   Engineering Projects
@@ -175,7 +175,7 @@ export default function HomePage() {
 
                 <Link
                   href="/writer"
-                  className="modern-card min-h-[48px] justify-center px-3 sm:px-5 py-3 rounded-xl hover:-translate-y-1 transition-all text-foreground text-sm sm:text-base font-medium inline-flex items-center gap-2 whitespace-nowrap"
+                  className="modern-card min-h-[48px] justify-center !px-3 sm:!px-5 !py-3 rounded-xl hover:-translate-y-1 transition-all text-foreground text-sm sm:text-base font-medium inline-flex items-center gap-2 whitespace-nowrap"
                 >
                   <PenTool className="w-4 h-4 shrink-0 text-accent-primary" aria-hidden="true" />
                   Writer Profile
@@ -186,7 +186,7 @@ export default function HomePage() {
                     href="https://github.com/ajith2401"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="modern-card p-3 rounded-xl hover:-translate-y-1 transition-all hover:bg-card"
+                    className="modern-card !p-3 min-h-[48px] min-w-[48px] inline-flex items-center justify-center rounded-xl hover:-translate-y-1 transition-all hover:bg-card"
                     aria-label="Ajithkumar on GitHub"
                   >
                     <Github className="w-5 h-5" aria-hidden="true" />
@@ -195,14 +195,14 @@ export default function HomePage() {
                     href="https://www.linkedin.com/in/ajithkumar-r-a6531a232/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="modern-card p-3 rounded-xl hover:-translate-y-1 transition-all hover:bg-card"
+                    className="modern-card !p-3 min-h-[48px] min-w-[48px] inline-flex items-center justify-center rounded-xl hover:-translate-y-1 transition-all hover:bg-card"
                     aria-label="Ajithkumar on LinkedIn"
                   >
                     <Linkedin className="w-5 h-5" aria-hidden="true" />
                   </a>
                   <button
                     onClick={openContactForm}
-                    className="modern-card p-3 rounded-xl hover:-translate-y-1 transition-all hover:bg-card"
+                    className="modern-card !p-3 min-h-[48px] min-w-[48px] inline-flex items-center justify-center rounded-xl hover:-translate-y-1 transition-all hover:bg-card"
                     aria-label="Email Ajithkumar"
                   >
                     <Mail className="w-5 h-5" aria-hidden="true" />
@@ -564,9 +564,14 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Phones: a swipeable row (5 stacked covers were ~3,000px of scrolling); sm+: grid. */}
+          <div
+            className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3"
+            aria-label="Published books"
+            role="list"
+          >
             {publishedBooks.map((book) => (
-              <article key={book.slug} className="modern-card rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-card-hover transition-all group">
+              <article key={book.slug} role="listitem" className="modern-card w-[78%] shrink-0 snap-start sm:w-auto rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-card-hover transition-all group">
                 <div>
                   <div className="relative w-full aspect-[3/4] bg-tertiary overflow-hidden">
                     <Image
