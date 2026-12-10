@@ -35,7 +35,7 @@ export default function AboutClient() {
         </h1>
         <div className="w-16 h-1 bg-accent-primary mb-8 rounded-full" />
         <p className="text-xl md:text-2xl text-foreground font-medium leading-relaxed mb-6">
-          I&apos;m Ajithkumar R — a Tamil writer, published author of five poetry books, screenwriter, independent filmmaker, and Full Stack Developer based in Bengaluru, Karnataka, India.
+          I&apos;m Ajithkumar R — a full-stack and applied AI engineer, a published Tamil poet with five books, a screenwriter and an independent filmmaker, based in Bengaluru, Karnataka, India.
         </p>
         <p className="text-base md:text-lg text-secondary leading-relaxed mb-6">
           My work spans software engineering, applied AI, and Tamil literature. I build digital products and intelligent tools to solve practical problems, while writing poetry, stories, screenplays, essays, and lyrics that explore human experiences and social realities. These pursuits may appear different, but they share a common thread: curiosity about people, a desire to question assumptions, and an interest in turning ideas into something meaningful.
@@ -43,7 +43,7 @@ export default function AboutClient() {
 
         {/* Entity Disambiguation Box */}
         <div className="p-4 rounded-xl bg-tertiary/60 border border-color text-xs text-secondary leading-relaxed">
-          <strong className="text-foreground">Personal Entity Disambiguation:</strong> Ajithkumar R is an independent Indian author, poet, screenwriter, and software engineer based in Bengaluru. He is distinct from Tamil cinema actor Ajith Kumar (Thala) and Malayalam film editor and director B. Ajithkumar.
+          <strong className="text-foreground">Not to be confused with:</strong> Ajithkumar R is an independent Indian author, poet, screenwriter, and software engineer based in Bengaluru. He is distinct from Tamil cinema actor Ajith Kumar (Thala) and Malayalam film editor and director B. Ajithkumar.
         </div>
       </section>
 

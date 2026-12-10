@@ -30,14 +30,14 @@ const Footer = () => {
           <div className="space-y-4">
             <h3 className="font-great-vibes text-logo text-foreground">Ajith Kumar</h3>
             <p className="text-body-sm text-secondary-600 dark:text-secondary-400">
-              Tamil writer, published author of 5 poetry books, screenwriter, independent filmmaker, and Full Stack Developer based in Bengaluru, Karnataka, India.
+              Full-stack and applied AI engineer, published Tamil poet (5 books), screenwriter and independent filmmaker, based in Bengaluru, Karnataka, India.
             </p>
           </div>
 
           {/* Quick Links */}
           <div className="space-y-4">
             <h4 className="font-playfair text-h4 text-foreground">Quick Links</h4>
-            <ul className="space-y-1.5 text-xs">
+            <ul className="grid grid-cols-2 gap-x-4 text-xs md:block md:space-y-1.5">
               {[
                 { name: 'Writer Portfolio', href: '/writer' },
                 { name: 'Screenwriter', href: '/screenwriter' },
@@ -51,7 +51,7 @@ const Footer = () => {
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="text-body-sm text-secondary-600 dark:text-secondary-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                    className="inline-flex min-h-[44px] items-center md:min-h-0 text-body-sm text-secondary-600 dark:text-secondary-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                   >
                     {item.name}
                   </Link>
@@ -61,7 +61,7 @@ const Footer = () => {
               <li>
                 <button
                   onClick={handleSubscribe}
-                  className="text-body-sm text-secondary-600 dark:text-secondary-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                  className="inline-flex min-h-[44px] items-center md:min-h-0 text-body-sm text-secondary-600 dark:text-secondary-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                 >
                   Subscribe
                 </button>
@@ -74,7 +74,7 @@ const Footer = () => {
             <h4 className="font-playfair text-h4 text-foreground">Contact</h4>
             <ul className="space-y-2">
               <li className="text-body-sm text-secondary-600 dark:text-secondary-400">
-                Bangalore, Karnataka, India
+                Bengaluru, Karnataka, India
               </li>
               <li>
                 <button
@@ -125,7 +125,7 @@ const Footer = () => {
         {/* Copyright */}
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-body-sm text-secondary-600 dark:text-secondary-400">
-            © {currentYear} Ajith Kumar. All rights reserved.
+            © {currentYear} Ajithkumar R. All rights reserved.
           </p>
     
           <div className="flex items-center gap-4 flex-wrap justify-center">

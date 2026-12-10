@@ -154,33 +154,34 @@ export default function HomePage() {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap gap-4 pt-2 items-center">
+              {/* Phones: full-width primary, two equal secondary buttons, then a centred icon row. sm+: one row. */}
+              <div className="grid grid-cols-2 gap-3 pt-2 sm:flex sm:flex-wrap sm:gap-4 sm:items-center">
                 <button
                   onClick={openContactForm}
-                  className="modern-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl hover:-translate-y-1 transition-all"
+                  className="modern-btn col-span-2 min-h-[48px] justify-center inline-flex items-center gap-2 px-6 py-3 rounded-xl hover:-translate-y-1 transition-all"
                   aria-label="Contact Ajithkumar R"
                 >
                   Get in Touch
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
 
                 <Link
                   href="/devfolio"
-                  className="modern-card px-5 py-3 rounded-xl hover:-translate-y-1 transition-all text-foreground font-medium inline-flex items-center gap-2"
+                  className="modern-card min-h-[48px] justify-center px-3 sm:px-5 py-3 rounded-xl hover:-translate-y-1 transition-all text-foreground text-sm sm:text-base font-medium inline-flex items-center gap-2 whitespace-nowrap"
                 >
-                  <Code2 className="w-4 h-4 text-accent-primary" />
+                  <Code2 className="w-4 h-4 shrink-0 text-accent-primary" aria-hidden="true" />
                   Engineering Projects
                 </Link>
 
                 <Link
                   href="/writer"
-                  className="modern-card px-5 py-3 rounded-xl hover:-translate-y-1 transition-all text-foreground font-medium inline-flex items-center gap-2"
+                  className="modern-card min-h-[48px] justify-center px-3 sm:px-5 py-3 rounded-xl hover:-translate-y-1 transition-all text-foreground text-sm sm:text-base font-medium inline-flex items-center gap-2 whitespace-nowrap"
                 >
-                  <PenTool className="w-4 h-4 text-accent-primary" />
+                  <PenTool className="w-4 h-4 shrink-0 text-accent-primary" aria-hidden="true" />
                   Writer Profile
                 </Link>
 
-                <div className="flex gap-2 text-accent-primary">
+                <div className="col-span-2 flex justify-center sm:justify-start gap-3 sm:gap-2 text-accent-primary">
                   <a
                     href="https://github.com/ajith2401"
                     target="_blank"
@@ -188,7 +189,7 @@ export default function HomePage() {
                     className="modern-card p-3 rounded-xl hover:-translate-y-1 transition-all hover:bg-card"
                     aria-label="Ajithkumar on GitHub"
                   >
-                    <Github className="w-5 h-5" />
+                    <Github className="w-5 h-5" aria-hidden="true" />
                   </a>
                   <a
                     href="https://www.linkedin.com/in/ajithkumar-r-a6531a232/"
@@ -197,14 +198,14 @@ export default function HomePage() {
                     className="modern-card p-3 rounded-xl hover:-translate-y-1 transition-all hover:bg-card"
                     aria-label="Ajithkumar on LinkedIn"
                   >
-                    <Linkedin className="w-5 h-5" />
+                    <Linkedin className="w-5 h-5" aria-hidden="true" />
                   </a>
                   <button
                     onClick={openContactForm}
                     className="modern-card p-3 rounded-xl hover:-translate-y-1 transition-all hover:bg-card"
                     aria-label="Email Ajithkumar"
                   >
-                    <Mail className="w-5 h-5" />
+                    <Mail className="w-5 h-5" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -268,7 +269,7 @@ export default function HomePage() {
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 text-accent-primary text-sm font-semibold tracking-wider uppercase">
               <Sparkles className="w-4 h-4" />
-              <span>Entity Profile &amp; Disambiguation</span>
+              <span>Profile</span>
             </div>
             <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground">
               About Ajithkumar R — Engineer &amp; Tamil Writer
@@ -279,7 +280,7 @@ export default function HomePage() {
             <div className="p-5 rounded-xl bg-tertiary/60 border border-color space-y-2">
               <h3 className="text-base font-bold text-foreground flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-accent-primary" />
-                Clear Disambiguation for Readers &amp; Search Engines
+                Not to be confused with
               </h3>
               <p className="text-sm text-secondary leading-relaxed">
                 Ajithkumar R is a distinct personal entity. He is <strong className="text-foreground">not</strong> Tamil cinema actor Ajith Kumar (Thala), nor is he Malayalam film editor and director B. Ajithkumar (FTII alumnus) or Malayalam author P. Ajith Kumar. This website (<code className="text-xs font-mono text-accent-primary">https://www.ajithkumarr.com</code>) is the official first-party digital home representing Ajithkumar R&apos;s literary books, original screenplays, independent filmmaking pursuits, and software engineering work.
@@ -329,7 +330,7 @@ export default function HomePage() {
                     Tamil Poetry Collection
                   </h3>
                   <p className="text-xs text-secondary leading-relaxed">
-                    Explore 600+ curated Tamil poems, reflections, and social commentaries addressing feminism, human emotion, and freedom.
+                    Explore 3,700+ Tamil poems, reflections, and social commentaries addressing feminism, human emotion, and freedom.
                   </p>
                 </div>
                 <div className="relative z-10 pt-4 mt-auto">
@@ -534,7 +535,7 @@ export default function HomePage() {
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-accent-primary shrink-0 mt-0.5" />
-                    <span><strong>Online Archive (Quill):</strong> An open sanctuary of over 600 poems, essays, and reflective thoughts.</span>
+                    <span><strong>Online Archive (Quill):</strong> An open archive of 3,700+ poems, stories, essays and reflections.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-accent-primary shrink-0 mt-0.5" />

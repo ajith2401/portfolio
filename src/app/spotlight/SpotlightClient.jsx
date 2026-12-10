@@ -132,6 +132,7 @@ const SpotlightClient = ({ initialBooks = [], musicVideos = [] }) => {
                   src={video.thumbnail || '/placeholder.jpg'}
                   alt={video.title || 'Music video thumbnail'}
                   fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
                   onError={(e) => {
                     console.error(`Failed to load image: ${video.thumbnail}`);

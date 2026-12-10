@@ -130,7 +130,7 @@ export default function WriterPage() {
     },
     {
       question: "Where can I read Ajithkumar R's Tamil writings online?",
-      answer: "You can read over 600 poems, philosophical articles, and short writings directly on his official website's Quill section at https://www.ajithkumarr.com/quill."
+      answer: "You can read 3,700+ poems, philosophical articles, and short writings directly on his official website's Quill section at https://www.ajithkumarr.com/quill."
     }
   ];
 
@@ -183,7 +183,7 @@ export default function WriterPage() {
               5 Published Collections
             </span>
             <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
-              Over 600 Digital Poems &amp; Essays
+              3,700+ Poems, Stories &amp; Essays
             </span>
             <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
               Tamil Song Lyrics
@@ -296,7 +296,7 @@ export default function WriterPage() {
             <div className="space-y-2 max-w-xl">
               <span className="text-xs font-semibold uppercase tracking-wider text-accent-primary">Digital Literary Archive</span>
               <h2 className="font-playfair text-2xl font-bold text-foreground">
-                Explore Over 600+ Writings on Quill
+                Explore 3,700+ Writings on Quill
               </h2>
               <p className="text-sm text-secondary leading-relaxed">
                 Dive into an extensive searchable archive of original Tamil poetry, aphorisms, essays, and creative notes written across over a decade.

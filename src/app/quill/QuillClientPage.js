@@ -13,6 +13,7 @@ import {
   writingCategoryLabel,
 } from "@/lib/writing-categories";
 import PoemPreview from "./PoemPreview";
+import { toPlainText } from '@/lib/public/plain-text';
 
 const SORT_OPTIONS = [
   { value: "date", label: "Newest" },
@@ -520,7 +521,7 @@ const QuillClientPage = ({
                         <PoemPreview preview={writing.preview} />
                       ) : writing.excerpt || writing.body ? (
                         <p className="text-secondary-600 text-sm line-clamp-3 break-words">
-                          {writing.excerpt || writing.body}
+                          {toPlainText(writing.excerpt || writing.body)}
                         </p>
                       ) : null}
 

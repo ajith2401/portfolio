@@ -113,6 +113,9 @@ const BackgroundVectors = () => {
           <div className="morph-blob-light" style={{top: '40%', left: '60%', width: '180px', height: '120px'}} />
         </>
       )}
+      {/* Decorative motion layers (particles, shooting stars, clouds) are desktop/tablet only: on phones they sit
+          under the text, and they are skipped entirely for people who ask for reduced motion. */}
+      <div className="hidden md:block motion-reduce:hidden">
       {/* Floating particles */}
       {(isDark ? [...Array(18)] : [...Array(28)]).map((_, i) => (
         <div key={i} className={isDark ? 'particle' : 'particle-light'} style={{
@@ -169,6 +172,7 @@ const BackgroundVectors = () => {
             </svg>
           </div>
         ))}
+      </div>
       </div>
     </div>
   );
