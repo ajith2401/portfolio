@@ -1,6 +1,9 @@
 import { safeJsonLd } from '@/lib/content-contract/structured-data';
 // src/app/writer/page.js
 import React from 'react';
+import { countPublishedWritings, listPublishedCards } from '@/lib/public-writings';
+import { encodeSlugForUrl } from '@/lib/content-contract/slug';
+import { formatArchiveCount } from '@/lib/public/archive-count';
 import Link from 'next/link';
 import Image from 'next/image';
 import { 
@@ -65,7 +68,18 @@ export const metadata = {
   }
 };
 
-export default function WriterPage() {
+export const revalidate = 3600;
+
+export default async function WriterPage() {
+  const archiveCount = formatArchiveCount(await countPublishedWritings());
+  // Let visitors read the poetry, not only descriptions of it: featured poems first, then the latest.
+  let featuredPoems = [];
+  try {
+    const { cards } = await listPublishedCards({ category: 'poem', sort: { featured: -1, publishedAt: -1 }, limit: 6 });
+    featuredPoems = cards.filter((c) => c.slug && c.preview?.lines?.length);
+  } catch {
+    featuredPoems = [];
+  }
   const publishedBooks = [
     {
       titleTamil: 'ஆண்டெனா மீதமர்ந்த காக்கை',
@@ -125,12 +139,8 @@ export default function WriterPage() {
       answer: "Ajithkumar R has published five Tamil poetry collections: அன்புடையவளுக்கும் அன்புக்குரியவளுக்கும் (2017), சிப்பிக்குள் சிந்தா மழை (2018), ஒரு பைத்தியக்காரனின் டைரிக் குறிப்புகள் (2019), முற்றிய பிரியத்தின் வற்றாத துளி (2020), and ஆண்டெனா மீதமர்ந்த காக்கை (2021)."
     },
     {
-      question: "Is Ajithkumar R the writer related to actor Ajith Kumar?",
-      answer: "No. Ajithkumar R is an independent Tamil author, poet, screenwriter, and software engineer based in Bengaluru. He is entirely distinct from Tamil cinema actor Ajith Kumar and Malayalam film director B. Ajithkumar."
-    },
-    {
       question: "Where can I read Ajithkumar R's Tamil writings online?",
-      answer: "You can read 3,700+ poems, philosophical articles, and short writings directly on his official website's Quill section at https://www.ajithkumarr.com/quill."
+      answer: `You can read ${archiveCount} poems, stories, essays and short writings directly on his official website's Quill section at https://www.ajithkumarr.com/quill.`
     }
   ];
 
@@ -183,7 +193,7 @@ export default function WriterPage() {
               5 Published Collections
             </span>
             <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
-              3,700+ Poems, Stories &amp; Essays
+              {archiveCount} Poems, Stories &amp; Essays
             </span>
             <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
               Tamil Song Lyrics
@@ -290,13 +300,45 @@ export default function WriterPage() {
           </div>
         </section>
 
+        {featuredPoems.length > 0 && (
+          <section className="mb-16 border-t border-color/40 pt-10" aria-labelledby="featured-poems-heading">
+            <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
+              <h2 id="featured-poems-heading" className="font-playfair text-2xl md:text-3xl font-bold text-foreground">
+                Read a Few Poems
+              </h2>
+              <Link href="/quill?category=poem" className="text-sm font-medium text-foreground hover:underline underline-offset-4">
+                All poems on Quill →
+              </Link>
+            </div>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {featuredPoems.map((poem) => (
+                <li key={poem.id}>
+                  <Link
+                    href={`/quill/${encodeSlugForUrl(poem.slug)}`}
+                    className="modern-card !p-5 rounded-xl flex h-full flex-col hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
+                  >
+                    <h3 lang="ta" className="font-semibold text-foreground leading-snug">{poem.title}</h3>
+                    <div lang="ta" className="mt-3 flex-1 border-l-2 border-color pl-3 text-sm leading-7 text-secondary">
+                      {poem.preview.lines.map((line, i) => (
+                        <p key={i}>{line}</p>
+                      ))}
+                      {poem.preview.more && <p aria-hidden="true">…</p>}
+                    </div>
+                    <span className="mt-4 text-xs font-semibold text-foreground">Read the poem →</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* Section: Quill Archive Integration */}
         <section className="mb-16 border-t border-color/40 pt-10">
           <div className="p-8 rounded-2xl bg-tertiary/40 border border-color flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div className="space-y-2 max-w-xl">
               <span className="text-xs font-semibold uppercase tracking-wider text-accent-primary">Digital Literary Archive</span>
               <h2 className="font-playfair text-2xl font-bold text-foreground">
-                Explore 3,700+ Writings on Quill
+                Explore {archiveCount} Writings on Quill
               </h2>
               <p className="text-sm text-secondary leading-relaxed">
                 Dive into an extensive searchable archive of original Tamil poetry, aphorisms, essays, and creative notes written across over a decade.

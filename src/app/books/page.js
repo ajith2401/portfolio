@@ -1,6 +1,8 @@
 import { safeJsonLd } from '@/lib/content-contract/structured-data';
 // src/app/books/page.js
 import React from 'react';
+import { countPublishedWritings } from '@/lib/public-writings';
+import { formatArchiveCount } from '@/lib/public/archive-count';
 import Link from 'next/link';
 import Image from 'next/image';
 import { 
@@ -67,6 +69,7 @@ export const revalidate = 3600; // 1 hour
 export default async function BooksPage() {
   await connectDB();
   const dbBooks = await Book.find(withBookVisibility({})).sort({ publishYear: -1 }).lean();
+  const archiveCount = formatArchiveCount(await countPublishedWritings());
 
   const books = [
     {
@@ -341,7 +344,7 @@ export default async function BooksPage() {
               <BookOpen className="w-5 h-5 text-accent-primary" />
               <h3 className="font-playfair text-xl font-bold text-foreground">The Quill Archive</h3>
               <p className="text-sm text-secondary leading-relaxed">
-                Search and read 3,700+ digital poems, aphorisms, and philosophical writeups written by Ajithkumar R.
+                Search and read {archiveCount} digital poems, aphorisms, and philosophical writeups written by Ajithkumar R.
               </p>
               <Link href="/quill" className="text-accent-primary text-xs font-semibold hover:underline inline-flex items-center gap-1">
                 Read on Quill <ArrowRight className="w-3.5 h-3.5" />

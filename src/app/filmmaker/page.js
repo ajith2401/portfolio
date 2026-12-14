@@ -98,10 +98,6 @@ export default function FilmmakerPage() {
       answer: "Ajithkumar R is in active development with independent filmmaking projects and short films. Rather than claiming fictional commercial credits, he transparently presents original treatments, short film scripts, and visual poetry projects currently in development and pre-production."
     },
     {
-      question: "Is Ajithkumar R the filmmaker related to actor Ajith Kumar or director B. Ajithkumar?",
-      answer: "No. Ajithkumar R is an independent creative individual based in Bengaluru. He is distinct from Tamil actor Ajith Kumar (and the commercial directors who direct his films) and distinct from Malayalam film editor and director B. Ajithkumar."
-    },
-    {
       question: "How can cinematographers, crew, and producers collaborate with Ajithkumar R?",
       answer: "Passionate collaborators, cinematographers, sound designers, and independent producers can reach out through the contact form on his website."
     }

@@ -1,5 +1,4 @@
 // src/app/quill/page.js - Server Component
-import { Suspense } from 'react';
 import QuillClientPage from './QuillClientPage';
 import { safeJsonLd } from '@/lib/content-contract/structured-data';
 import { encodeSlugForUrl } from '@/lib/content-contract/slug';
@@ -54,18 +53,6 @@ export const metadata = {
     creator: "@ajithkumarr"
   }
 };
-
-// Loading component for Suspense
-function QuillLoading() {
-  return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="text-center">
-        <h2 className="text-2xl font-bold mb-4 text-primary">Loading Writings...</h2>
-        <p className="text-secondary">Please wait while we fetch the content.</p>
-      </div>
-    </div>
-  );
-}
 
 // Main QuillPage component (server component)
 export default async function QuillPage(props) {
@@ -152,13 +139,13 @@ export default async function QuillPage(props) {
     {collectionLd && (
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(collectionLd) }} />
     )}
-    <Suspense fallback={<QuillLoading />}>
-      <QuillClientPage
-        initialWritings={initialWritings}
-        initialPagination={initialPagination}
-        initialFilters={initialFilters}
-      />
-    </Suspense>
+    {/* No Suspense fallback: the data is fetched above, so the archive ships in the initial HTML
+        instead of behind a "Loading…" placeholder that text-only crawlers and AI readers stop at. */}
+    <QuillClientPage
+      initialWritings={initialWritings}
+      initialPagination={initialPagination}
+      initialFilters={initialFilters}
+    />
     </>
   );
 }

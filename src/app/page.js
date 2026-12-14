@@ -2,6 +2,8 @@ import HomeClient from './home/HomeClient';
 import PersonSchema from '@/components/schema/PersonSchema';
 import DeveloperSchema from '@/components/schema/DeveloperSchema';
 import TechnicalKeywords from '@/components/SEO/TechnicalKeywords';
+import { countPublishedWritings } from '@/lib/public-writings';
+import { formatArchiveCount } from '@/lib/public/archive-count';
 
 export const metadata = {
   alternates: {
@@ -10,7 +12,10 @@ export const metadata = {
 };
 
 // JSON-LD is rendered here, on the server: <script> tags inside a client component trigger a React error.
-export default function Page() {
+export const revalidate = 3600;
+
+export default async function Page() {
+  const archiveCount = formatArchiveCount(await countPublishedWritings());
   return (
     <>
       {/* Entity Schemas */}
@@ -29,7 +34,7 @@ export default function Page() {
       ]} />
       <TechnicalKeywords />
 
-      <HomeClient />
+      <HomeClient archiveCount={archiveCount} />
     </>
   );
 }

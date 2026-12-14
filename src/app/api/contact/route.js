@@ -17,6 +17,14 @@ function escapeHtml(str) {
     .replace(/'/g, '&#039;');
 }
 
+// Enquiry routing. Unknown values fall back to General; labels are constants, never user input.
+const ENQUIRY_TOPICS = Object.freeze({
+  engineering: 'Engineering',
+  literary: 'Literary',
+  film: 'Film',
+  general: 'General',
+});
+
 export async function POST(request) {
   // Rate limit: 5 requests per minute per IP
   const ip = getClientIP(request);
@@ -34,6 +42,7 @@ export async function POST(request) {
   try {
     const body = await request.json();
     const { name, email, subject, message } = body;
+    const topicLabel = Object.hasOwn(ENQUIRY_TOPICS, body?.topic) ? ENQUIRY_TOPICS[body.topic] : ENQUIRY_TOPICS.general;
 
     // Validate required fields
     if (!name || !email || !subject || !message) {
@@ -61,7 +70,7 @@ export async function POST(request) {
       from: 'Contact Form <contact@ajithkumarr.com>',
       to: recipient,
       replyTo: email,
-      subject: `Contact Form: ${safeSubject}`,
+      subject: `[${topicLabel}] ${safeSubject}`,
       html: `
         <!DOCTYPE html>
         <html>
@@ -81,6 +90,7 @@ export async function POST(request) {
             <div class="header"><h2>New Contact Form Submission</h2></div>
             <div class="field"><span class="label">Name:</span> ${safeName}</div>
             <div class="field"><span class="label">Email:</span> <a href="mailto:${safeEmail}">${safeEmail}</a></div>
+            <div class="field"><span class="label">Topic:</span> ${topicLabel}</div>
             <div class="field"><span class="label">Subject:</span> ${safeSubject}</div>
             <div class="field"><span class="label">Message:</span></div>
             <div class="message-box">${safeMessage}</div>

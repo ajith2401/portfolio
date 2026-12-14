@@ -70,7 +70,7 @@ export default function DeveloperSchema({ includedSkills = [] }) {
     },
     'hasOccupation': {
       '@type': 'Occupation',
-      'name': 'Full Stack Developer',
+      'name': 'Full-Stack & Applied AI Engineer',
       'occupationCategory': 'Software Developer',
       'skills': skills.join(', '),
       'description': 'Full-stack engineer building web applications and AI-powered tools with TypeScript, Next.js, React, Node.js, MongoDB and Anthropic Claude'

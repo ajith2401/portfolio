@@ -36,35 +36,29 @@ export const metadata = {
     canonical: "https://www.ajithkumarr.com/devfolio",
   },
   openGraph: {
-    title: "Ajithkumar R | Full Stack Developer & AI Architect",
+    title: "Ajithkumar R | Full-Stack & Applied AI Engineer",
     description: "Explore technical projects showcasing expertise in React.js, Next.js, Node.js, TypeScript, Express.js, MongoDB, and AI system architecture.",
     images: [
       {
         url: 'https://www.ajithkumarr.com/opengraph-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Ajithkumar R - Full Stack Developer Portfolio'
+        alt: 'Ajithkumar R - Full-Stack & Applied AI Engineering Portfolio'
       }
     ],
     type: 'website',
     url: 'https://www.ajithkumarr.com/devfolio',
-    siteName: 'Ajithkumar R - Full Stack Developer'
+    siteName: 'Ajithkumar R'
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Ajithkumar R | Full Stack Developer & AI Architect",
+    title: "Ajithkumar R | Full-Stack & Applied AI Engineer",
     description: "Explore technical projects showcasing expertise in React.js, Next.js, Node.js, TypeScript, Express.js, MongoDB, and AI system architecture.",
     images: ['https://www.ajithkumarr.com/twitter-image.jpg'],
     creator: '@ajithkumarr'
   }
 };
 
-// Loading component for Suspense
-function DevfolioLoading() {
-  return <div className="min-h-screen flex items-center justify-center">
-    <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-500"></div>
-  </div>
-}
 
 // Server component with enhanced SEO
 export default async function DevfolioPage() {

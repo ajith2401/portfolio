@@ -98,10 +98,6 @@ export default function ScreenwriterPage() {
       answer: "His screenwriting focuses primarily on social dramas, relationship and family conflicts, psychological character studies, and rural-urban realistic narratives set in contemporary Tamil Nadu."
     },
     {
-      question: "Is Ajithkumar R the screenwriter related to Tamil cinema actor Ajith Kumar?",
-      answer: "No. Ajithkumar R is an independent Tamil author, screenwriter, and filmmaker based in Bengaluru. He is distinct from Tamil cinema actor Ajith Kumar and Malayalam screenwriter/director B. Ajithkumar."
-    },
-    {
       question: "How can directors or producers collaborate with Ajithkumar R for scripts?",
       answer: "Producers, independent filmmakers, and directors interested in reviewing script treatments, character bibles, or collaborating on original Tamil screenplays can connect via the contact form on his official website."
     }

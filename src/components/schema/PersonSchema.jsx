@@ -22,9 +22,9 @@ export default function PersonSchema({ includeFullBio = false }) {
       'Tamil Screenwriter Ajithkumar'
     ],
     disambiguatingDescription:
-      'Ajithkumar R is a Bengaluru-based Tamil writer, published author of 5 poetry books, screenwriter, independent filmmaker, and Full Stack software engineer. He is distinct from Tamil cinema actor Ajith Kumar and Malayalam film editor/director B. Ajithkumar.',
+      'Ajithkumar R is a Bengaluru-based full-stack and applied AI engineer, a published Tamil poet (5 books), a screenwriter and an independent filmmaker. He is distinct from Tamil cinema actor Ajith Kumar and Malayalam film editor/director B. Ajithkumar.',
     description:
-      'Ajithkumar R is a Tamil writer, published author of five poetry books, screenwriter, independent filmmaker, and Full Stack Developer based in Bengaluru, Karnataka, India.',
+      'Ajithkumar R is a full-stack and applied AI engineer, a published Tamil poet with five books, a screenwriter and an independent filmmaker, based in Bengaluru, Karnataka, India.',
     image: 'https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741809430/techblog/ujikvc0er4tebs8mps0d.jpg',
     url: 'https://www.ajithkumarr.com',
     sameAs: [
@@ -107,7 +107,7 @@ export default function PersonSchema({ includeFullBio = false }) {
       },
       {
         '@type': 'Occupation',
-        name: 'Full Stack Developer & AI Engineer',
+        name: 'Full-Stack & Applied AI Engineer',
         occupationCategory: '15-1254.00 - Web Developers',
         skills: 'MERN Stack, React.js, Next.js, Node.js, Express.js, MongoDB, TypeScript, REST APIs, AI Systems'
       }

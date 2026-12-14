@@ -242,20 +242,6 @@ const Navbar = () => {
                 </button>
               </li>
               
-              {/* Add Subscribe button */}
-              <li>
-                <button 
-                  onClick={handleSubscribe}
-                  className={`
-                    px-3.5 py-1.5 rounded-full transition-all duration-300 text-xs font-medium
-                    border border-primary-400 text-primary-600
-                    hover:bg-primary-50 dark:hover:bg-primary-900/30
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2
-                  `}
-                >
-                  Subscribe
-                </button>
-              </li>
             </ul>
           </div>
           
@@ -321,19 +307,6 @@ const Navbar = () => {
                 </button>
               </li>
               
-              {/* Add Subscribe button for mobile menu */}
-              <li>
-                <button 
-                  onClick={handleSubscribe}
-                  className={`
-                    w-full px-6 py-2 mt-2 rounded-full transition-all duration-300
-                    border border-primary-400 text-primary-600
-                    hover:bg-primary-50 dark:hover:bg-primary-900/30
-                  `}
-                >
-                  Subscribe to Updates
-                </button>
-              </li>
             </ul>
           </div>
         )}

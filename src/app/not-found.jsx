@@ -178,7 +178,7 @@ export default function NotFound() {
         {/* SEO-friendly footer */}
         <div className="mt-12 text-xs text-gray-500 dark:text-gray-400">
           <p>
-            Ajithkumar - Tamil Writer, Poet & Full Stack Developer | 
+            Ajithkumar - Full-Stack & Applied AI Engineer · Tamil Poet & Writer | 
             React.js, Next.js, Node.js, MongoDB | 
             Published Tamil Poetry Books
           </p>

@@ -69,3 +69,13 @@ export async function relatedCards(writing, limit = 3) {
   }
   return toCardsWithPreview(docs);
 }
+
+// Published-writing total for the archive-size copy; null when the DB is unreachable (callers fall back).
+export async function countPublishedWritings() {
+  try {
+    await connectDB();
+    return await Writing.countDocuments({ status: 'published' });
+  } catch {
+    return null;
+  }
+}

@@ -4,6 +4,14 @@ import { useState, useContext, useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { ThemeContext } from '../theme/themeProvider';
 
+// Mirrors ENQUIRY_TOPICS in src/app/api/contact/route.js (the server re-validates).
+const ENQUIRY_TOPICS = [
+  { value: 'engineering', label: 'Engineering / hiring' },
+  { value: 'literary', label: 'Literary / publishing' },
+  { value: 'film', label: 'Film / screenplay' },
+  { value: 'general', label: 'Something else' },
+];
+
 const ContactForm = ({ isOpen, onClose }) => {
   const { theme } = useContext(ThemeContext);
   const isDark = theme === 'dark';
@@ -74,6 +82,7 @@ const ContactForm = ({ isOpen, onClose }) => {
   }, [isOpen, onClose]);
   
   const [formData, setFormData] = useState({
+    topic: 'general',
     name: '',
     email: '',
     subject: '',
@@ -132,6 +141,7 @@ const ContactForm = ({ isOpen, onClose }) => {
         setSubmitStatus('success');
         // Reset form
         setFormData({
+          topic: 'general',
           name: '',
           email: '',
           subject: '',
@@ -180,6 +190,30 @@ const ContactForm = ({ isOpen, onClose }) => {
         </h2>
         
         <form onSubmit={handleSubmit} className="space-y-4">
+          <fieldset>
+            <legend className="block text-sm font-medium mb-2 text-secondary">What is this about?</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {ENQUIRY_TOPICS.map((t) => (
+                <label
+                  key={t.value}
+                  className={`flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent-primary ${
+                    formData.topic === t.value ? 'border-[var(--text-primary)] bg-tertiary font-medium' : 'border-color'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="topic"
+                    value={t.value}
+                    checked={formData.topic === t.value}
+                    onChange={handleChange}
+                    className="accent-current"
+                  />
+                  {t.label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
           <div>
             <label
               htmlFor="name"
@@ -196,6 +230,7 @@ const ContactForm = ({ isOpen, onClose }) => {
               onChange={handleChange}
               className={`modern-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary ${errors.name ? 'border-error' : ''}`}
               placeholder="Your name"
+              autoComplete="name"
               maxLength={100}
             />
             {errors.name && <p className="mt-1 text-sm text-error">{errors.name}</p>}
@@ -216,6 +251,8 @@ const ContactForm = ({ isOpen, onClose }) => {
               onChange={handleChange}
               className={`modern-input ${errors.email ? 'border-error' : ''}`}
               placeholder="your.email@example.com"
+              autoComplete="email"
+              spellCheck={false}
             />
             {errors.email && <p className="mt-1 text-sm text-error">{errors.email}</p>}
           </div>

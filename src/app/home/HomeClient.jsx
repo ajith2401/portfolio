@@ -26,7 +26,7 @@ import dynamic from 'next/dynamic';
 // The contact modal's code is fetched the first time someone opens it, not on every home-page load.
 const ContactForm = dynamic(() => import('@/components/ui/ContactForm'), { ssr: false });
 
-export default function HomePage() {
+export default function HomePage({ archiveCount = '3,700+' }) {
   const [isContactFormOpen, setIsContactFormOpen] = useState(false);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
 
@@ -216,7 +216,7 @@ export default function HomePage() {
                   Full-Stack &amp; Applied AI Engineer
                 </span>
                 <span className="px-3 py-1.5 rounded-lg bg-tertiary text-foreground border border-color">
-                  Anthropic Claude Certified Architect (CCA-F)
+                  Claude Certified Architect – Foundations (CCA-F)
                 </span>
                 <span className="px-3 py-1.5 rounded-lg bg-tertiary text-foreground border border-color">
                   5 Published Poetry Books
@@ -275,17 +275,8 @@ export default function HomePage() {
               About Ajithkumar R — Engineer &amp; Tamil Writer
             </h2>
             <p className="text-lg text-secondary leading-relaxed">
-              Ajithkumar R is a full-stack and applied AI engineer based in Bengaluru, Karnataka, India, and an Anthropic Claude Certified Architect (CCA-F). He builds web applications, APIs and AI-powered tools, and helped build the GovTechThon-winning MakkalNalamBot / SEVAI welfare-scheme chatbot. He is also a published Tamil poet with five books, whose poetry explores social justice, feminism, human vulnerability and the contradictions of everyday life, and he writes screenplays and develops independent films.
+              Ajithkumar R is a full-stack and applied AI engineer based in Bengaluru, Karnataka, India, and an Anthropic Claude Certified Architect – Foundations (CCA-F). He builds web applications, APIs and AI-powered tools, and helped build the GovTechThon-winning MakkalNalamBot / SEVAI welfare-scheme chatbot. He is also a published Tamil poet with five books, whose poetry explores social justice, feminism, human vulnerability and the contradictions of everyday life, and he writes screenplays and develops independent films.
             </p>
-            <div className="p-5 rounded-xl bg-tertiary/60 border border-color space-y-2">
-              <h3 className="text-base font-bold text-foreground flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-accent-primary" />
-                Not to be confused with
-              </h3>
-              <p className="text-sm text-secondary leading-relaxed">
-                Ajithkumar R is a distinct personal entity. He is <strong className="text-foreground">not</strong> Tamil cinema actor Ajith Kumar (Thala), nor is he Malayalam film editor and director B. Ajithkumar (FTII alumnus) or Malayalam author P. Ajith Kumar. This website (<code className="text-xs font-mono text-accent-primary">https://www.ajithkumarr.com</code>) is the official first-party digital home representing Ajithkumar R&apos;s literary books, original screenplays, independent filmmaking pursuits, and software engineering work.
-              </p>
-            </div>
             <div className="flex gap-4 pt-2">
               <Link 
                 href="/about" 
@@ -300,119 +291,73 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 2.5: Featured Portfolios & Works (Quick Link Previews) */}
-      <section id="featured-portfolios" className="py-14 border-b border-color/40 bg-background/50">
+      <section id="featured-portfolios" aria-labelledby="two-tracks-heading" className="py-14 border-b border-color/40 bg-background/50">
         <div className="container mx-auto px-4 max-w-6xl">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
-            <div>
-              <div className="inline-flex items-center gap-2 text-accent-primary text-xs font-semibold tracking-wider uppercase mb-2">
-                <BookOpen className="w-4 h-4" />
-                <span>Core Portfolios &amp; Hubs</span>
-              </div>
-              <h2 className="font-playfair text-2xl md:text-3xl font-bold text-foreground">
-                Featured Works &amp; Creative Portfolios
-              </h2>
-            </div>
-            <p className="text-sm text-secondary max-w-md">
-              Quick access to published literature, technical software engineering projects, screenwriting drafts, and long-form writings.
-            </p>
+          <div className="mb-8 max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-secondary">Two ways in</p>
+            <h2 id="two-tracks-heading" className="mt-2 font-playfair text-2xl md:text-3xl font-bold text-foreground text-balance">
+              Building useful technology. Telling human stories.
+            </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Card 1: Quill */}
-            <Link href="/quill" className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary rounded-2xl">
-              <div className="modern-card p-6 rounded-2xl h-full flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover border border-color/60 hover:border-accent-primary/50 relative overflow-hidden bg-card/60">
-                <div className="absolute inset-0 bg-gradient-to-br from-accent-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"></div>
-                <div className="relative z-10 space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-accent-primary/10 text-accent-primary flex items-center justify-center font-bold">
-                    <PenTool className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-lg font-bold text-foreground group-hover:text-accent-primary transition-colors">
-                    Tamil Poetry Collection
-                  </h3>
-                  <p className="text-xs text-secondary leading-relaxed">
-                    Explore 3,700+ Tamil poems, reflections, and social commentaries addressing feminism, human emotion, and freedom.
-                  </p>
-                </div>
-                <div className="relative z-10 pt-4 mt-auto">
-                  <span className="inline-flex items-center text-accent-primary text-xs font-semibold tracking-wide group-hover:translate-x-1 transition-transform">
-                    Browse Quill Writings
-                    <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+          <div className="grid gap-5 md:grid-cols-2">
+            {[
+              {
+                key: 'tech',
+                icon: Code2,
+                title: 'Technology & AI',
+                body: 'Full-stack products, LLM features built with Claude, and public-interest technology such as the award-winning SEVAI welfare chatbot.',
+                cta: { href: '/devfolio', label: 'Explore engineering work' },
+                links: [
+                  { href: '/devfolio', label: 'DevFolio', hint: 'Projects & case studies' },
+                  { href: '/blog', label: 'Blog', hint: 'Technical writing' },
+                  { href: '/about', label: 'About', hint: 'Experience & CCA-F certification' },
+                ],
+              },
+              {
+                key: 'arts',
+                icon: PenTool,
+                title: 'Writing & Cinema',
+                body: `Five published Tamil poetry books, ${archiveCount} poems, stories and essays on Quill, original screenplays and independent film.`,
+                cta: { href: '/writer', label: 'Explore writing & cinema' },
+                links: [
+                  { href: '/quill', label: 'Quill', hint: 'Read the archive' },
+                  { href: '/books', label: 'Books', hint: 'Five published collections' },
+                  { href: '/screenwriter', label: 'Screenwriter', hint: 'Treatments in development' },
+                  { href: '/filmmaker', label: 'Filmmaker', hint: 'Directorial work' },
+                ],
+              },
+            ].map(({ key, icon: Icon, title, body, cta, links }) => (
+              <article key={key} className="modern-card !p-6 md:!p-8 rounded-2xl flex flex-col">
+                <div className="flex items-center gap-3">
+                  <span className="p-2.5 rounded-xl bg-tertiary text-accent-primary" aria-hidden="true">
+                    <Icon className="w-5 h-5" />
                   </span>
+                  <h3 className="font-playfair text-xl md:text-2xl font-bold text-foreground">{title}</h3>
                 </div>
-              </div>
-            </Link>
-
-            {/* Card 2: Books / Spotlight */}
-            <Link href="/books" className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary rounded-2xl">
-              <div className="modern-card p-6 rounded-2xl h-full flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover border border-color/60 hover:border-accent-primary/50 relative overflow-hidden bg-card/60">
-                <div className="absolute inset-0 bg-gradient-to-br from-accent-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"></div>
-                <div className="relative z-10 space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-accent-primary/10 text-accent-primary flex items-center justify-center font-bold">
-                    <BookOpen className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-lg font-bold text-foreground group-hover:text-accent-primary transition-colors">
-                    Published Books
-                  </h3>
-                  <p className="text-xs text-secondary leading-relaxed">
-                    5 published Tamil poetry volumes in print, exploring urban existence, tender intimacy, grief, and societal reflections.
-                  </p>
-                </div>
-                <div className="relative z-10 pt-4 mt-auto">
-                  <span className="inline-flex items-center text-accent-primary text-xs font-semibold tracking-wide group-hover:translate-x-1 transition-transform">
-                    View Published Books
-                    <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-                  </span>
-                </div>
-              </div>
-            </Link>
-
-            {/* Card 3: Devfolio */}
-            <Link href="/devfolio" className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary rounded-2xl">
-              <div className="modern-card p-6 rounded-2xl h-full flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover border border-color/60 hover:border-accent-primary/50 relative overflow-hidden bg-card/60">
-                <div className="absolute inset-0 bg-gradient-to-br from-accent-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"></div>
-                <div className="relative z-10 space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-accent-primary/10 text-accent-primary flex items-center justify-center font-bold">
-                    <Code2 className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-lg font-bold text-foreground group-hover:text-accent-primary transition-colors">
-                    Developer Portfolio
-                  </h3>
-                  <p className="text-xs text-secondary leading-relaxed">
-                    Full-stack and applied AI projects: Next.js products, APIs, mobile apps and Claude-powered tools.
-                  </p>
-                </div>
-                <div className="relative z-10 pt-4 mt-auto">
-                  <span className="inline-flex items-center text-accent-primary text-xs font-semibold tracking-wide group-hover:translate-x-1 transition-transform">
-                    Explore DevFolio Projects
-                    <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-                  </span>
-                </div>
-              </div>
-            </Link>
-
-            {/* Card 4: Screenwriter & Filmmaker */}
-            <Link href="/screenwriter" className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary rounded-2xl">
-              <div className="modern-card p-6 rounded-2xl h-full flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover border border-color/60 hover:border-accent-primary/50 relative overflow-hidden bg-card/60">
-                <div className="absolute inset-0 bg-gradient-to-br from-accent-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"></div>
-                <div className="relative z-10 space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-accent-primary/10 text-accent-primary flex items-center justify-center font-bold">
-                    <Film className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-lg font-bold text-foreground group-hover:text-accent-primary transition-colors">
-                    Screenplay &amp; Cinema
-                  </h3>
-                  <p className="text-xs text-secondary leading-relaxed">
-                    Narrative film screenplays, character-driven scripts, directorial treatments, and visual storytelling craft.
-                  </p>
-                </div>
-                <div className="relative z-10 pt-4 mt-auto">
-                  <span className="inline-flex items-center text-accent-primary text-xs font-semibold tracking-wide group-hover:translate-x-1 transition-transform">
-                    Explore Screenplays &amp; Films
-                    <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-                  </span>
-                </div>
-              </div>
-            </Link>
+                <p className="mt-4 text-sm md:text-base text-secondary leading-relaxed">{body}</p>
+                <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {links.map((l) => (
+                    <li key={l.href}>
+                      <Link
+                        href={l.href}
+                        className="flex min-h-[48px] flex-col justify-center rounded-lg border border-color px-3 py-2 hover:bg-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
+                      >
+                        <span className="text-sm font-medium text-foreground">{l.label}</span>
+                        <span className="text-xs text-secondary">{l.hint}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={cta.href}
+                  className="mt-6 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-foreground hover:underline underline-offset-4"
+                >
+                  {cta.label}
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -504,7 +449,7 @@ export default function HomePage() {
                 <div className="p-4 rounded-xl modern-card space-y-2">
                   <h4 className="font-bold text-foreground">Poetry &amp; Social Realism</h4>
                   <p className="text-sm text-secondary">
-                    Over five collections of modern verse addressing societal hypocrisies, human relationships, and emotional honesty.
+                    Five published collections of modern verse addressing societal hypocrisies, human relationships, and emotional honesty.
                   </p>
                 </div>
                 <div className="p-4 rounded-xl modern-card space-y-2">
@@ -535,7 +480,7 @@ export default function HomePage() {
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-accent-primary shrink-0 mt-0.5" />
-                    <span><strong>Online Archive (Quill):</strong> An open archive of 3,700+ poems, stories, essays and reflections.</span>
+                    <span><strong>Online Archive (Quill):</strong> An open archive of {archiveCount} poems, stories, essays and reflections.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-accent-primary shrink-0 mt-0.5" />
