@@ -101,7 +101,7 @@ export default async function BooksPage() {
       transliteration: 'Oru Paithiyakaaranin Diary Kurippukal',
       year: '2019',
       publisher: 'நாடோடி பதிப்பகம்',
-      cover: 'https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741197445/books/zfs94uaxu2wcfq9w5yha.jpg',
+      cover: 'https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741197380/books/lvghl4zaseludx7zt5dk.jpg',
       slug: 'ஒரு-பைத்தியக்காரனின்-டைரிக்-குறிப்புகள்',
       pageCount: 110,
       price: 100,
@@ -112,7 +112,7 @@ export default async function BooksPage() {
       transliteration: 'Chippikkul Sinthaa Mazhai',
       year: '2018',
       publisher: 'கரங்கள் பதிப்பகம்',
-      cover: 'https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741197444/books/ev4w0dydp8e9k65m54r0.jpg',
+      cover: 'https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741197363/books/qdfklipjfjayf8qmscrr.jpg',
       slug: 'சிப்பிக்குள்-சிந்தா-மழை',
       pageCount: 100,
       price: 100,
@@ -130,6 +130,18 @@ export default async function BooksPage() {
       description: 'Debut poetry collection exploring interpersonal affections, heartfelt dedications, and the beginnings of a passionate literary exploration in Tamil verse.'
     }
   ];
+
+  // The admin's cover wins over the hardcoded one (hardcoded Cloudinary uploads have been deleted before).
+  const dbCovers = new Map();
+  for (const b of dbBooks) {
+    const url = typeof b.coverImage === 'string' && b.coverImage.startsWith('https://') ? b.coverImage : null;
+    if (!url) continue;
+    if (b.slug) dbCovers.set(b.slug, url);
+    if (b.title) dbCovers.set(b.title, url);
+  }
+  for (const book of books) {
+    book.cover = dbCovers.get(book.slug) || dbCovers.get(book.titleTamil) || book.cover;
+  }
 
   const bookListSchema = {
     "@context": "https://schema.org",

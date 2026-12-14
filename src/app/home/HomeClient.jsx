@@ -103,7 +103,7 @@ export default function HomePage({ archiveCount = '3,700+' }) {
       transliteration: 'Oru Paithiyakaaranin Diary Kurippukal',
       year: '2019',
       publisher: 'நாடோடி பதிப்பகம்',
-      cover: 'https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741197445/books/zfs94uaxu2wcfq9w5yha.jpg',
+      cover: 'https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741197380/books/lvghl4zaseludx7zt5dk.jpg',
       slug: 'ஒரு-பைத்தியக்காரனின்-டைரிக்-குறிப்புகள்',
       description: 'Introspective diary-verse examining nonconformist thinking, societal hypocrisy, and the search for authentic inner truth.'
     },
@@ -112,7 +112,7 @@ export default function HomePage({ archiveCount = '3,700+' }) {
       transliteration: 'Chippikkul Sinthaa Mazhai',
       year: '2018',
       publisher: 'கரங்கள் பதிப்பகம்',
-      cover: 'https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741197444/books/ev4w0dydp8e9k65m54r0.jpg',
+      cover: 'https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741197363/books/qdfklipjfjayf8qmscrr.jpg',
       slug: 'சிப்பிக்குள்-சிந்தா-மழை',
       description: 'Verses reflecting on quiet introspections, nature, emotional resilience, and the inner sanctum of the human soul.'
     },
