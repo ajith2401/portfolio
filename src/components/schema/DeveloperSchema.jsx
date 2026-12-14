@@ -57,7 +57,8 @@ export default function DeveloperSchema({ includedSkills = [] }) {
       'https://www.linkedin.com/in/ajithkumar-r-a6531a232/',
       'https://www.credly.com/users/ajithkumar-r',
       'https://claude.ajithkumarr.com',
-      'https://www.instagram.com/artiphilon'
+      'https://www.instagram.com/artiphilon',
+      'https://x.com/naadodi_08'
     ],
     'knowsLanguage': [
       { '@type': 'Language', 'name': 'English', 'alternateName': 'en' },

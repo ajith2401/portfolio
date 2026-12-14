@@ -95,7 +95,7 @@ const Footer = () => {
                 { name: 'GitHub', url: 'https://github.com/ajith2401' },
                 { name: 'LinkedIn', url: 'https://www.linkedin.com/in/ajithkumar-r-a6531a232/' },
                 { name: 'Instagram', url: 'https://www.instagram.com/artiphilon' },
-                { name: 'Twitter', url: 'https://twitter.com/ajithkumarr' }
+                { name: 'Twitter', url: 'https://x.com/naadodi_08' }
               ].map((social) => (
                 <a
                   key={social.name}

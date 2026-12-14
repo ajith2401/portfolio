@@ -60,7 +60,7 @@ export const metadata = {
     title: "Published Tamil Poetry Books by Ajithkumar R",
     description: "Bibliography of five published Tamil poetry collections authored by Ajithkumar R.",
     images: ["https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741197446/books/syxyyt3giwcoeq5m1wds.jpg"],
-    creator: "@ajithkumarr"
+    creator: "@naadodi_08"
   }
 };
 

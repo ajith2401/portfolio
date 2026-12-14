@@ -55,7 +55,7 @@ export const metadata = {
     title: "Tech Blog — React, Next.js, Node.js & Product Engineering",
     description: "Learn modern web development with React.js, Next.js, Node.js tutorials and best practices.",
     images: ['https://www.ajithkumarr.com/twitter-image.jpg'],
-    creator: '@ajithkumarr'
+    creator: '@naadodi_08'
   },
   alternates: {
     canonical: 'https://www.ajithkumarr.com/blog',

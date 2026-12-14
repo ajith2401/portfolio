@@ -128,7 +128,7 @@ export async function generateMetadata(props) {
         card: 'summary_large_image',
         title: techBlog.seo?.twitterTitle || techBlog.title,
         description: socialDescription(techBlog.seo?.twitterDescription),
-        creator: '@ajithkumarr',
+        creator: '@naadodi_08',
         images: [techBlog.images?.large || techBlog.images?.medium || 'https://www.ajithkumarr.com/twitter-image.jpg']
       },
       alternates: {

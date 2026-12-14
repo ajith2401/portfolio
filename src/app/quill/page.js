@@ -50,7 +50,7 @@ export const metadata = {
     title: "Tamil Writings, Poems and Stories",
     description: "Explore the literary works of Ajithkumar R - published Tamil writer with 5 poetry books exploring themes of feminism, social justice, and human emotions.",
     images: ["https://www.ajithkumarr.com/twitter-image.jpg"],
-    creator: "@ajithkumarr"
+    creator: "@naadodi_08"
   }
 };
 

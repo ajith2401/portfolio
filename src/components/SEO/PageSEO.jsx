@@ -61,7 +61,7 @@ export default function PageSEO({
         "url": `${baseUrl}/about`,
         "image": `${baseUrl}/images/ajithkumar-portrait.jpg`,
         "sameAs": [
-          "https://twitter.com/ajithkumarr",
+          "https://x.com/naadodi_08",
           "https://github.com/ajith2401",
           "https://www.goodreads.com/author/show/ajithkumarr"
         ],
@@ -243,8 +243,8 @@ export default function PageSEO({
 
       {/* Twitter Card Meta Tags */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:site" content="@ajithkumarr" />
-      <meta name="twitter:creator" content="@ajithkumarr" />
+      <meta name="twitter:site" content="@naadodi_08" />
+      <meta name="twitter:creator" content="@naadodi_08" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={optimizedDescription} />
       <meta name="twitter:image" content={`${baseUrl}${ogImage}`} />

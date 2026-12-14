@@ -55,7 +55,7 @@ export const metadata = {
     title: "Ajithkumar R | Full-Stack & Applied AI Engineer",
     description: "Explore technical projects showcasing expertise in React.js, Next.js, Node.js, TypeScript, Express.js, MongoDB, and AI system architecture.",
     images: ['https://www.ajithkumarr.com/twitter-image.jpg'],
-    creator: '@ajithkumarr'
+    creator: '@naadodi_08'
   }
 };
 

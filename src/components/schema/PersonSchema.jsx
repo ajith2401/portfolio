@@ -33,6 +33,7 @@ export default function PersonSchema({ includeFullBio = false }) {
       'https://www.credly.com/org/anthropic/badge/claude-certified-architect-foundations',
       'https://claude.ajithkumarr.com/',
       'https://www.instagram.com/artiphilon',
+      'https://x.com/naadodi_08',
       'https://www.amazon.in/Antenna-Meedhamarndha-Kakkai-Vaanawill/dp/B0DCZVKSFZ'
     ],
     knowsLanguage: [

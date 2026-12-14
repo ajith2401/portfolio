@@ -32,7 +32,7 @@ export const metadata = {
     title: "Tamil Poetry Books | Ajithkumar R",
     description: "Discover five published Tamil poetry books by Ajithkumar R spanning themes of feminism, social justice, and contemporary human emotions.",
     images: ['https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741197427/books/aznatozjb3eaqfavh3nb.jpg'],
-    creator: '@ajithkumarr'
+    creator: '@naadodi_08'
   }
 };
 

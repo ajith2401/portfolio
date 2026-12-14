@@ -56,7 +56,7 @@ export const metadata = {
     title: "Ajithkumar R — Independent Filmmaker & Director",
     description: "Directorial vision and independent filmmaking development by Ajithkumar R.",
     images: ["https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741809430/techblog/ujikvc0er4tebs8mps0d.jpg"],
-    creator: "@ajithkumarr"
+    creator: "@naadodi_08"
   }
 };
 

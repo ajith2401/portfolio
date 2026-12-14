@@ -64,7 +64,7 @@ export const metadata = {
     title: "Ajithkumar R — Tamil Writer & Published Poet",
     description: "Official author page of Ajithkumar R — Published Tamil author of five poetry collections.",
     images: ["https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741809430/techblog/ujikvc0er4tebs8mps0d.jpg"],
-    creator: "@ajithkumarr"
+    creator: "@naadodi_08"
   }
 };
 
