@@ -1332,3 +1332,76 @@ pre {
   padding: 1rem;
   border-radius: 8px;
 }
+
+/* =============================================================================
+   HOME HERO PORTRAIT
+   The real photograph; motion is CSS-only (slow Ken Burns + ambient light) and never alters the face.
+   ============================================================================= */
+.hero-portrait {
+  --hero-glow: rgba(37, 64, 143, 0.28);
+  --hero-frame-border: rgba(0, 0, 0, 0.08);
+  isolation: isolate;
+}
+
+[data-theme="dark"] .hero-portrait {
+  --hero-glow: rgba(52, 88, 196, 0.62);
+  --hero-frame-border: rgba(255, 255, 255, 0.1);
+}
+
+.hero-portrait-glow {
+  position: absolute;
+  inset: -16% -20%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--hero-glow), transparent 80%);
+  filter: blur(32px);
+  pointer-events: none;
+}
+
+.hero-portrait-frame {
+  border: 1px solid var(--hero-frame-border);
+  background: #0b0d14; /* matches the photo's backdrop while it loads */
+  box-shadow:
+    0 30px 60px -30px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-kenburns {
+    animation: hero-kenburns 26s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .hero-portrait-glow {
+    animation: hero-glow 14s ease-in-out infinite;
+  }
+
+  /* Restrained tilt for mouse users only; touch devices never get a stuck hover state. */
+  @media (hover: hover) and (pointer: fine) {
+    .hero-portrait:hover .hero-portrait-frame {
+      transform: perspective(1200px) rotateX(1.2deg) rotateY(-1.8deg);
+    }
+  }
+}
+
+@keyframes hero-kenburns {
+  from {
+    transform: scale(1.005) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.02) translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes hero-glow {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { 
@@ -15,7 +15,6 @@ import {
   Code2, 
   Award, 
   ExternalLink, 
-  ChevronDown, 
   Sparkles,
   MapPin,
   CheckCircle2,
@@ -28,55 +27,12 @@ const ContactForm = dynamic(() => import('@/components/ui/ContactForm'), { ssr: 
 
 export default function HomePage({ archiveCount = '3,700+' }) {
   const [isContactFormOpen, setIsContactFormOpen] = useState(false);
-  const [isImageLoaded, setIsImageLoaded] = useState(false);
 
   const [contactFormMounted, setContactFormMounted] = useState(false);
   const openContactForm = () => {
     setContactFormMounted(true);
     setIsContactFormOpen(true);
   };
-
-  const scrollToContent = () => {
-    const section = document.getElementById('about-entity-section');
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      const container = document.querySelector('.profile-image-container');
-      if (!container) return;
-
-      const { left, top, width, height } = container.getBoundingClientRect();
-      const x = e.clientX - left;
-      const y = e.clientY - top;
-      
-      const rotateX = ((y - height / 2) / height) * 5;
-      const rotateY = ((x - width / 2) / width) * -5;
-      
-      container.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    };
-
-    const handleMouseLeave = () => {
-      const container = document.querySelector('.profile-image-container');
-      if (!container) return;
-      container.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
-    };
-
-    document.addEventListener('mousemove', handleMouseMove);
-    const container = document.querySelector('.profile-image-container');
-    if (container) {
-      container.addEventListener('mouseleave', handleMouseLeave);
-    }
-
-    return () => {
-      document.removeEventListener('mousemove', handleMouseMove);
-      if (container) {
-        container.removeEventListener('mouseleave', handleMouseLeave);
-      }
-    };
-  }, []);
 
   const publishedBooks = [
     {
@@ -129,137 +85,98 @@ export default function HomePage({ archiveCount = '3,700+' }) {
 
   return (
     <>
-      {/* SECTION 1: Introduction / Hero (Personal Identity) */}
-      <header className="min-h-[calc(100vh-80px)] flex flex-col justify-between py-8 md:py-12 border-b border-color/40">
-        <div className="container mx-auto px-4 flex-grow flex items-center">
-          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
-            
-            {/* Left Content */}
-            <div className="lg:col-span-7 space-y-6">
-              
-              {/* Disambiguation Pill */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tertiary border border-color text-xs md:text-sm text-secondary font-medium">
-                <MapPin className="w-3.5 h-3.5 text-accent-primary" />
-                <span>Ajithkumar R · Bengaluru, Karnataka, India</span>
+      {/* SECTION 1: Hero. The real photograph, animated only with CSS (Ken Burns + ambient light);
+          the face itself is never altered. Motion stops under prefers-reduced-motion. */}
+      <header className="relative overflow-hidden border-b border-color/40">
+        <div className="container mx-auto px-4 py-12 md:py-16 lg:py-20 lg:min-h-[calc(100svh-80px)] flex items-center">
+          <div className="grid w-full items-center gap-10 md:grid-cols-12 md:gap-x-8 md:gap-y-0 lg:gap-x-10 xl:gap-x-16">
+
+            {/* Phones: text → portrait → proof points. md+: text and proof points left, portrait right. */}
+            <div className="md:col-span-7 md:row-start-1 md:self-end">
+              <p className="inline-flex items-center gap-2 rounded-full border border-color bg-tertiary px-3.5 py-1.5 text-xs md:text-sm font-medium text-secondary">
+                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                Bengaluru, India
+              </p>
+
+              {/* One H1 that carries both the entity (name + role, for search) and the display line. */}
+              <h1 className="mt-6">
+                <span className="block text-sm md:text-base font-semibold tracking-wide text-secondary">
+                  Ajithkumar R — Full-Stack &amp; Applied AI Engineer
+                </span>
+                {/* Each sentence on its own line; sizes keep a sentence on one line from lg up. */}
+                <span className="mt-4 block font-playfair font-bold text-foreground leading-[1.12] text-[2.05rem] sm:text-[2.6rem] md:text-[2.15rem] lg:text-[2.6rem] xl:text-[3.3rem] 2xl:text-[3.9rem]">
+                  <span className="block">I build with logic.</span>
+                  <span className="block text-secondary">I write with feeling.</span>
+                  <span className="block">I make films with silence.</span>
+                </span>
+              </h1>
+
+              <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-secondary text-pretty">
+                I&apos;m Ajithkumar R — a Full-Stack &amp; Applied AI Engineer, a Tamil poet with five published books, and an independent filmmaker.
+              </p>
+
+              <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3">
+                <a
+                  href="#featured-portfolios"
+                  className="modern-btn inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-6 py-3 font-medium"
+                >
+                  Explore My Work
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <nav aria-label="Jump to a body of work" className="flex items-center gap-1 text-sm">
+                  {[
+                    { href: '/devfolio', label: 'Engineering' },
+                    { href: '/writer', label: 'Writing' },
+                    { href: '/filmmaker', label: 'Film' },
+                  ].map((l, i) => (
+                    <React.Fragment key={l.href}>
+                      {i > 0 && <span aria-hidden="true" className="text-[var(--text-muted)]">·</span>}
+                      <Link
+                        href={l.href}
+                        className="inline-flex min-h-[44px] items-center px-2 font-medium text-foreground underline-offset-4 decoration-[var(--border-color)] underline hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary rounded"
+                      >
+                        {l.label}
+                      </Link>
+                    </React.Fragment>
+                  ))}
+                </nav>
               </div>
 
-              {/* H1 Heading */}
-              <div className="space-y-3">
-                <h1 className="font-playfair text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.15]">
-                  Ajithkumar R — <span className="text-accent-primary">Full-Stack &amp; Applied AI Engineer</span>
-                </h1>
-                <p className="text-base sm:text-lg md:text-xl text-secondary font-medium leading-relaxed">
-                  Software Engineer at Accel4 Inc. I build production web applications and AI-powered systems with Next.js, React, Node.js, TypeScript and MongoDB, and design LLM features with Anthropic&apos;s Claude (Claude Certified Architect – Foundations). I am also a published Tamil poet with five books, a screenwriter and an independent filmmaker.
-                </p>
-              </div>
+            </div>
 
-              {/* Action Buttons */}
-              {/* Phones: full-width primary, two equal secondary buttons, then a centred icon row. sm+: one row. */}
-              <div className="grid grid-cols-2 gap-3 pt-2 sm:flex sm:flex-wrap sm:gap-4 sm:items-center">
-                <button
-                  onClick={openContactForm}
-                  className="modern-btn col-span-2 min-h-[48px] justify-center inline-flex items-center gap-2 px-6 py-3 rounded-xl hover:-translate-y-1 transition-all"
-                  aria-label="Contact Ajithkumar R"
-                >
-                  Get in Touch
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-
-                <Link
-                  href="/devfolio"
-                  className="modern-card min-h-[48px] justify-center !px-3 sm:!px-5 !py-3 rounded-xl hover:-translate-y-1 transition-all text-foreground text-sm sm:text-base font-medium inline-flex items-center gap-2 whitespace-nowrap"
-                >
-                  <Code2 className="w-4 h-4 shrink-0 text-accent-primary" aria-hidden="true" />
-                  Engineering Projects
-                </Link>
-
-                <Link
-                  href="/writer"
-                  className="modern-card min-h-[48px] justify-center !px-3 sm:!px-5 !py-3 rounded-xl hover:-translate-y-1 transition-all text-foreground text-sm sm:text-base font-medium inline-flex items-center gap-2 whitespace-nowrap"
-                >
-                  <PenTool className="w-4 h-4 shrink-0 text-accent-primary" aria-hidden="true" />
-                  Writer Profile
-                </Link>
-
-                <div className="col-span-2 flex justify-center sm:justify-start gap-3 sm:gap-2 text-accent-primary">
-                  <a
-                    href="https://github.com/ajith2401"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="modern-card !p-3 min-h-[48px] min-w-[48px] inline-flex items-center justify-center rounded-xl hover:-translate-y-1 transition-all hover:bg-card"
-                    aria-label="Ajithkumar on GitHub"
-                  >
-                    <Github className="w-5 h-5" aria-hidden="true" />
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/ajithkumar-r-a6531a232/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="modern-card !p-3 min-h-[48px] min-w-[48px] inline-flex items-center justify-center rounded-xl hover:-translate-y-1 transition-all hover:bg-card"
-                    aria-label="Ajithkumar on LinkedIn"
-                  >
-                    <Linkedin className="w-5 h-5" aria-hidden="true" />
-                  </a>
-                  <button
-                    onClick={openContactForm}
-                    className="modern-card !p-3 min-h-[48px] min-w-[48px] inline-flex items-center justify-center rounded-xl hover:-translate-y-1 transition-all hover:bg-card"
-                    aria-label="Email Ajithkumar"
-                  >
-                    <Mail className="w-5 h-5" aria-hidden="true" />
-                  </button>
+            <div className="md:col-span-5 md:row-span-2 md:row-start-1 md:col-start-8 flex justify-center md:justify-end">
+              <figure className="hero-portrait relative w-[min(78vw,340px)] sm:w-[360px] md:w-full md:max-w-[420px]">
+                <div className="hero-portrait-glow" aria-hidden="true" />
+                <div className="hero-portrait-frame relative aspect-[5/6] overflow-hidden rounded-[1.75rem]">
+                  <div className="hero-kenburns absolute inset-0">
+                    <Image
+                      src="https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741809430/techblog/ujikvc0er4tebs8mps0d.jpg"
+                      alt="Portrait of Ajithkumar R in a denim shirt against a dark background"
+                      fill
+                      sizes="(min-width: 1024px) 420px, (min-width: 768px) 40vw, (min-width: 640px) 360px, 78vw"
+                      className="object-cover"
+                      style={{ objectPosition: '52% 35%' }}
+                      priority
+                    />
+                  </div>
                 </div>
-              </div>
-
-              {/* Core Credentials Badges */}
-              <div className="pt-4 flex flex-wrap gap-2 text-xs">
-                <span className="px-3 py-1.5 rounded-lg bg-tertiary text-foreground border border-color">
-                  Full-Stack &amp; Applied AI Engineer
-                </span>
-                <span className="px-3 py-1.5 rounded-lg bg-tertiary text-foreground border border-color">
-                  Claude Certified Architect – Foundations (CCA-F)
-                </span>
-                <span className="px-3 py-1.5 rounded-lg bg-tertiary text-foreground border border-color">
-                  5 Published Poetry Books
-                </span>
-                <span className="px-3 py-1.5 rounded-lg bg-tertiary text-foreground border border-color">
-                  Original Screenplays in Development
-                </span>
-                <span className="px-3 py-1.5 rounded-lg bg-tertiary text-foreground border border-color">
-                  Independent Film Vision
-                </span>
-              </div>
+              </figure>
             </div>
 
-            {/* Right Profile Image */}
-            <div className="lg:col-span-5 flex justify-center items-center">
-              <div 
-                className="profile-image-container relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 overflow-hidden rounded-2xl border-4 border-card shadow-2xl transition-transform duration-300"
-                style={{ transform: 'perspective(1000px)' }}
-              >
-                <Image 
-                  src="https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741809430/techblog/ujikvc0er4tebs8mps0d.jpg"
-                  alt="Ajithkumar R — Full-Stack and Applied AI Engineer, Tamil writer and filmmaker"
-                  fill
-                  sizes="(max-width: 768px) 256px, 320px"
-                  className="object-cover"
-                  onLoad={() => setIsImageLoaded(true)}
-                  priority
-                />
-              </div>
-            </div>
+              {/* Three proof points instead of five overlapping badges. */}
+              <ul className="grid max-w-xl grid-cols-3 border-t border-color pt-5 text-left md:col-span-7 md:col-start-1 md:row-start-2 md:mt-10 md:self-start">
+                {[
+                  { k: '5', v: 'Published Tamil poetry books' },
+                  { k: 'AI', v: 'Applied AI & software engineering' },
+                  { k: 'Film', v: 'Independent filmmaking' },
+                ].map((p, i) => (
+                  <li key={p.k} className={i > 0 ? 'border-l border-color pl-4' : 'pr-4'}>
+                    <span className="block font-playfair text-2xl md:text-3xl font-bold text-foreground">{p.k}</span>
+                    <span className="mt-1 block text-xs md:text-sm leading-snug text-secondary">{p.v}</span>
+                  </li>
+                ))}
+              </ul>
           </div>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div className="w-full flex justify-center pt-8">
-          <button
-            onClick={scrollToContent}
-            className="flex flex-col items-center text-secondary hover:text-accent-primary transition-colors"
-            aria-label="Scroll to explore all sections"
-          >
-            <span className="text-xs uppercase tracking-wider font-medium mb-1">Explore Identity &amp; Work</span>
-            <ChevronDown className="w-4 h-4 animate-bounce text-accent-primary" />
-          </button>
         </div>
       </header>
 
