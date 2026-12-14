@@ -240,7 +240,7 @@ export default function RootLayout({ children }) {
                 "https://www.linkedin.com/in/ajithkumar-r-a6531a232/",
                 "https://www.credly.com/org/anthropic/badge/claude-certified-architect-foundations",
                 "https://claude.ajithkumarr.com/",
-                "https://www.instagram.com/ajithkumarr",
+                "https://www.instagram.com/artiphilon",
                 "https://www.amazon.in/Antenna-Meedhamarndha-Kakkai-Vaanawill/dp/B0DCZVKSFZ"
               ],
               "jobTitle": [
