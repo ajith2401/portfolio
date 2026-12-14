@@ -5,6 +5,7 @@ import ProjectDetailClient from './ProjectDetailClient';
 import mongoose from 'mongoose';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { cache } from 'react';
+import { toSnippet } from '@/lib/public/plain-text';
 
 const lookupProject = cache(async (id) => {
   await connectDB();
@@ -41,9 +42,11 @@ export async function generateMetadata(props) {
     const { project, accessType } = result;
     
     // Clean up the text for description
-    const description = project.shortDescription || (project.longDescription 
-      ? project.longDescription.substring(0, 160).replace(/<[^>]*>?/gm, '').trim()
-      : 'Project details');
+    // metaDescription (≤160) when the admin set one; otherwise a word-boundary snippet so Google doesn't truncate.
+    const description =
+      (project.metaDescription && project.metaDescription.trim()) ||
+      toSnippet(project.shortDescription || project.longDescription || '', { title: project.title }) ||
+      'Project details';
     
     // Safely handle dates
     let publishedTime, modifiedTime;

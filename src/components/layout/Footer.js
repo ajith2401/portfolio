@@ -28,7 +28,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           {/* Brand Section */}
           <div className="space-y-4">
-            <h3 className="font-great-vibes text-logo text-foreground">Ajith Kumar</h3>
+            <p className="font-great-vibes text-logo text-foreground">Ajith Kumar</p>
             <p className="text-body-sm text-secondary-600 dark:text-secondary-400">
               Full-stack and applied AI engineer, published Tamil poet (5 books), screenwriter and independent filmmaker, based in Bengaluru, Karnataka, India.
             </p>
@@ -36,7 +36,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h4 className="font-playfair text-h4 text-foreground">Quick Links</h4>
+            <h2 className="font-playfair text-h4 text-foreground">Quick Links</h2>
             <ul className="grid grid-cols-2 gap-x-4 text-xs md:block md:space-y-1.5">
               {[
                 { name: 'Writer Portfolio', href: '/writer' },
@@ -71,7 +71,7 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div className="space-y-4">
-            <h4 className="font-playfair text-h4 text-foreground">Contact</h4>
+            <h2 className="font-playfair text-h4 text-foreground">Contact</h2>
             <ul className="space-y-2">
               <li className="text-body-sm text-secondary-600 dark:text-secondary-400">
                 Bengaluru, Karnataka, India
@@ -89,7 +89,7 @@ const Footer = () => {
 
           {/* Social Links */}
           <div className="space-y-4">
-            <h4 className="font-playfair text-h4 text-foreground">Connect</h4>
+            <h2 className="font-playfair text-h4 text-foreground">Connect</h2>
             <div className="flex flex-wrap gap-4">
               {[
                 { name: 'GitHub', url: 'https://github.com/ajith2401' },

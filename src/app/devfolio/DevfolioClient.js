@@ -202,7 +202,7 @@ const DevfolioClient = ({ initialProjects = [] }) => {
               type="search"
               aria-label="Search projects"
               placeholder="Search projects..."
-              className="glass-input w-full pl-10 pr-4 py-2 rounded-md"
+              className="glass-input w-full !pl-10 !pr-4 !py-2 rounded-md"
               value={searchQuery}
               onChange={handleSearchChange}
             />
@@ -268,9 +268,9 @@ const DevfolioClient = ({ initialProjects = [] }) => {
                           <span className="text-sm text-secondary-500">{project.achievement}</span>
                         )}
                       </div>
-                      <h3 className="font-work-sans text-lg font-medium text-foreground group-hover:text-primary-500 transition-colors">
+                      <h2 className="font-work-sans text-lg font-medium text-foreground group-hover:text-primary-500 transition-colors">
                         {project.title}
-                      </h3>
+                      </h2>
                       {project.subtitle && (
                         <p className="text-secondary-600 text-sm mt-1">{project.subtitle}</p>
                       )}

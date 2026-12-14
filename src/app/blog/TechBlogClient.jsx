@@ -69,9 +69,9 @@ const TechBlogCard = ({ post, idx }) => {
                 {post.category}
               </span>
             </div>
-            <h3 className="font-work-sans text-lg font-medium text-primary group-hover:text-accent-primary transition-colors">
+            <h2 className="font-work-sans text-lg font-medium text-primary group-hover:text-accent-primary transition-colors">
               {post.title}
-            </h3>
+            </h2>
             {post.subtitle && (
               <p className="text-secondary text-sm mt-1">{post.subtitle}</p>
             )}
@@ -258,14 +258,14 @@ export default function TechBlogClient({
               ))}
             </div>
             <div className="relative w-full md:w-64">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted w-4 h-4" aria-hidden="true" />
+              <Search className="pointer-events-none absolute z-10 left-3 top-1/2 transform -translate-y-1/2 text-muted w-4 h-4" aria-hidden="true" />
               <input
                 type="search"
                 aria-label="Search posts"
                 placeholder="Search posts…"
                 value={searchQuery}
                 onChange={handleSearchChange}
-                className="modern-input w-full pl-10 pr-4 py-2 rounded-xl text-sm"
+                className="modern-input w-full !pl-10 !pr-4 !py-2 rounded-xl text-sm"
               />
             </div>
           </div>
@@ -287,7 +287,7 @@ export default function TechBlogClient({
         {/* Empty State */}
         {!busy && posts.length === 0 && (
           <div className="text-center py-16">
-            <h3 className="text-xl font-semibold mb-2">No posts found</h3>
+            <h2 className="text-xl font-semibold mb-2">No posts found</h2>
             <p className="text-gray-600">
               Try adjusting your search or filter to find what you&apos;re looking for.
             </p>

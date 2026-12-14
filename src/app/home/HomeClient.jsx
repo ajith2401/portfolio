@@ -296,10 +296,10 @@ export default function HomePage({ archiveCount = '3,700+' }) {
               </p>
               <div className="space-y-3">
                 <div className="p-4 rounded-xl modern-card space-y-1">
-                  <h4 className="font-bold text-foreground flex items-center gap-2">
+                  <h3 className="font-bold text-foreground flex items-center gap-2">
                     <Award className="w-4 h-4 text-accent-primary" />
                     Claude Certified Architect – Foundations (CCA-F)
-                  </h4>
+                  </h3>
                   <p className="text-sm text-secondary">
                     Certified by Anthropic on first attempt. Creator of{' '}
                     <a href="https://claude.ajithkumarr.com/" target="_blank" rel="noopener noreferrer" className="text-accent-primary font-medium hover:underline">
@@ -308,10 +308,10 @@ export default function HomePage({ archiveCount = '3,700+' }) {
                   </p>
                 </div>
                 <div className="p-4 rounded-xl modern-card space-y-1">
-                  <h4 className="font-bold text-foreground flex items-center gap-2">
+                  <h3 className="font-bold text-foreground flex items-center gap-2">
                     <Award className="w-4 h-4 text-accent-primary" />
                     GovTechThon First Prize Winner
-                  </h4>
+                  </h3>
                   <p className="text-sm text-secondary">
                     Helped build MakkalNalamBot / SEVAI, India&apos;s first WhatsApp bot for government welfare schemes, and took it from the hackathon prototype to production (reported by The Hindu &amp; The New Indian Express).
                   </p>
@@ -364,13 +364,13 @@ export default function HomePage({ archiveCount = '3,700+' }) {
               </p>
               <div className="grid sm:grid-cols-2 gap-4 pt-2">
                 <div className="p-4 rounded-xl modern-card space-y-2">
-                  <h4 className="font-bold text-foreground">Poetry &amp; Social Realism</h4>
+                  <h3 className="font-bold text-foreground">Poetry &amp; Social Realism</h3>
                   <p className="text-sm text-secondary">
                     Five published collections of modern verse addressing societal hypocrisies, human relationships, and emotional honesty.
                   </p>
                 </div>
                 <div className="p-4 rounded-xl modern-card space-y-2">
-                  <h4 className="font-bold text-foreground">Essays &amp; Short Stories</h4>
+                  <h3 className="font-bold text-foreground">Essays &amp; Short Stories</h3>
                   <p className="text-sm text-secondary">
                     Reflective prose and narratives exploring contemporary Tamil life, identity, and personal philosophies.
                   </p>
@@ -587,18 +587,18 @@ export default function HomePage({ archiveCount = '3,700+' }) {
 
             <div className="lg:col-span-5 space-y-4">
               <div className="modern-card p-6 rounded-2xl space-y-4">
-                <h4 className="font-playfair text-xl font-bold text-foreground">Directorial Pillars</h4>
+                <h3 className="font-playfair text-xl font-bold text-foreground">Directorial Pillars</h3>
                 <div className="space-y-3 text-sm text-secondary">
                   <div>
-                    <h5 className="font-bold text-foreground">1. Visual Poetics</h5>
+                    <h4 className="font-bold text-foreground">1. Visual Poetics</h4>
                     <p>Using imagery, spatial framing, and lighting to echo the emotional state of characters.</p>
                   </div>
                   <div>
-                    <h5 className="font-bold text-foreground">2. Authentic Dialogue</h5>
+                    <h4 className="font-bold text-foreground">2. Authentic Dialogue</h4>
                     <p>Rooted in real Tamil dialects and cultural nuances, avoiding synthetic exposition.</p>
                   </div>
                   <div>
-                    <h5 className="font-bold text-foreground">3. Social Sensitivity</h5>
+                    <h4 className="font-bold text-foreground">3. Social Sensitivity</h4>
                     <p>Treating complex human experiences and marginal voices with dignity and depth.</p>
                   </div>
                 </div>

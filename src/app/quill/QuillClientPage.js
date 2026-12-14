@@ -307,7 +307,7 @@ const QuillClientPage = ({
               Search writings
             </label>
             <Search
-              className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none"
+              className="w-4 h-4 absolute z-10 left-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -317,7 +317,7 @@ const QuillClientPage = ({
               enterKeyHint="search"
               autoComplete="off"
               placeholder="Search titles and text…"
-              className="modern-input w-full md:w-72 pl-10 pr-9 py-2 rounded-xl min-h-11"
+              className="modern-input w-full md:w-72 !pl-10 !pr-9 !py-2 rounded-xl min-h-11 [&::-webkit-search-cancel-button]:appearance-none"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
             />
