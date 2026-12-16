@@ -471,8 +471,8 @@ const QuillClientPage = ({
                       imgClassName="object-cover transition-transform duration-300 group-hover:scale-105"
                     >
                       {year && (
-                        <div className="absolute top-4 right-4 bg-background/80 backdrop-blur-sm px-3 py-1 rounded-full">
-                          <span className="text-sm font-work-sans text-foreground tabular-nums">
+                        <div className="ink-year">
+                          <span>
                             {year}
                           </span>
                         </div>

@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { projectLinks, projectStack } from "@/lib/ink/project-fields";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -98,8 +99,7 @@ export default function ProjectDetailClient({ project, projectId }) {
             )}
 
             <div className="flex flex-wrap gap-2 my-4">
-              {project.stack &&
-                project.stack.map((tech) => (
+              {projectStack(project).map((tech) => (
                   <span
                     key={tech}
                     className="ink-tag"
@@ -110,9 +110,9 @@ export default function ProjectDetailClient({ project, projectId }) {
             </div>
             <div className="my-6">
               <div className="flex flex-wrap gap-4 mb-4">
-                {safeExternalHref(project.links?.github) && (
+                {safeExternalHref(projectLinks(project).github) && (
                   <a
-                    href={safeExternalHref(project.links?.github)}
+                    href={safeExternalHref(projectLinks(project).github)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="ink-btn"
@@ -121,9 +121,9 @@ export default function ProjectDetailClient({ project, projectId }) {
                     <span>View Code</span>
                   </a>
                 )}
-                {safeExternalHref(project.links?.live) && (
+                {safeExternalHref(projectLinks(project).live) && (
                   <a
-                    href={safeExternalHref(project.links?.live)}
+                    href={safeExternalHref(projectLinks(project).live)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="ink-btn ink-btn-solid"
@@ -132,10 +132,10 @@ export default function ProjectDetailClient({ project, projectId }) {
                     <span>Live Demo</span>
                   </a>
                 )}
-                {safeExternalHref(project.links?.demo) &&
-                  !safeExternalHref(project.links?.live) && (
+                {safeExternalHref(projectLinks(project).demo) &&
+                  !safeExternalHref(projectLinks(project).live) && (
                     <a
-                      href={safeExternalHref(project.links?.demo)}
+                      href={safeExternalHref(projectLinks(project).demo)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="ink-btn ink-btn-solid"
@@ -280,8 +280,7 @@ export default function ProjectDetailClient({ project, projectId }) {
                     </p>
 
                     <div className="flex flex-wrap gap-2 mt-2">
-                      {Array.isArray(relatedProject?.stack) &&
-                        relatedProject.stack.slice(0, 3).map((tech) => (
+                      {projectStack(relatedProject, 3).map((tech) => (
                           <span
                             key={tech}
                             className="px-2 py-1 text-xs bg-secondary-100 text-secondary-600 rounded-md"

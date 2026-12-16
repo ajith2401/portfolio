@@ -275,7 +275,7 @@ export default async function WriterPage() {
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover"
                     />
-                    <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-background/80 text-xs font-semibold text-foreground">
+                    <span className="ink-year">
                       {book.year}
                     </span>
                   </div>

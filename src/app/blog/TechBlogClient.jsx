@@ -48,8 +48,8 @@ const TechBlogCard = ({ post, idx }) => {
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
           {(post.publishedAt || post.createdAt) && (
-            <div className="absolute top-4 right-4 bg-card/80 backdrop-blur-sm px-3 py-1 rounded-full">
-              <span className="text-sm font-work-sans text-primary">
+            <div className="ink-year">
+              <span>
                 {(() => {
                   try {
                     const date = new Date(post.publishedAt || post.createdAt);

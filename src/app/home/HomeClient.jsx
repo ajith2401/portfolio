@@ -16,24 +16,28 @@ const PROJECTS = [
     slug: "sevai-bot-government-schemes-virtual-assistant",
     title: "SEVAI / MakkalNalamBot",
     note: "GovTechThon, first prize",
+    stack: ["Python", "Flask", "React", "MongoDB"],
     body: "A WhatsApp assistant that helps people find the Tamil Nadu welfare schemes they qualify for. I led its development from hackathon prototype to a working service.",
   },
   {
     slug: "claude-cert-prep",
     title: "Claude Cert Prep",
     note: "Live at claude.ajithkumarr.com",
+    stack: ["Next.js", "TypeScript", "Claude API", "MongoDB"],
     body: "A free learning platform for developers preparing for Anthropic's Claude certifications, built around scenario-based practice.",
   },
   {
     slug: "aham-daily-ritual-for-couples",
     title: "Aham",
     note: "Android app",
+    stack: ["MongoDB Atlas", "Firebase Cloud Messaging", "Cloudinary"],
     body: "A privacy-first app for couples: one thoughtful question a day, answered privately and revealed together.",
   },
   {
     slug: "kural-bot-tamil-literature-assistant",
     title: "Kural Bot",
     note: "Tamil and AI",
+    stack: ["Node.js", "Python", "Telegram API"],
     body: "A chatbot for exploring the Thirukkural's 1,330 couplets, with an explanation for each.",
   },
 ];
@@ -105,7 +109,8 @@ export default function HomePage({ archiveCount = "3,700+" }) {
             </span>
           </h1>
           <p className="ink-hero-intro">
-            I work on applied AI and full-stack products. I started as a Tamil
+            I work on applied AI and full-stack products, mostly in Next.js,
+            React, Node.js and Python. I started as a Tamil
             writer, with five books of poems so far, and I&rsquo;m now writing
             and directing my first short film.
           </p>
@@ -175,7 +180,7 @@ export default function HomePage({ archiveCount = "3,700+" }) {
                   What I do now: applied AI and full-stack engineering
                 </small>
               </span>
-              <span className="ink-toc-c">6 projects</span>
+              <span className="ink-toc-c">{PROJECTS.length} featured</span>
             </a>
           </li>
           <li>
@@ -224,7 +229,14 @@ export default function HomePage({ archiveCount = "3,700+" }) {
                   {p.title}
                   <small>{p.note}</small>
                 </h3>
-                <p>{p.body}</p>
+                <div>
+                  <p>{p.body}</p>
+                  <ul className="ink-stack" aria-label="Built with">
+                    {p.stack.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </div>
               </Link>
             </li>
           ))}

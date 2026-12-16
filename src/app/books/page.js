@@ -259,7 +259,7 @@ export default async function BooksPage() {
                     sizes="(max-width: 640px) 100vw, 192px"
                     className="object-cover"
                   />
-                  <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-background/80 text-xs font-bold text-foreground">
+                  <span className="ink-year">
                     {book.year}
                   </span>
                 </div>
@@ -348,7 +348,7 @@ export default async function BooksPage() {
               <p className="text-sm text-secondary leading-relaxed">
                 Read about Ajithkumar R&apos;s literary background, thematic pillars, essays, and writing philosophy.
               </p>
-              <Link href="/writer" className="text-accent-primary text-xs font-semibold hover:underline inline-flex items-center gap-1">
+              <Link href="/writer" className="text-accent-primary text-sm font-semibold hover:underline inline-flex min-h-[44px] items-center gap-1">
                 Author Profile <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -359,7 +359,7 @@ export default async function BooksPage() {
               <p className="text-sm text-secondary leading-relaxed">
                 Search and read {archiveCount} digital poems, aphorisms, and philosophical writeups written by Ajithkumar R.
               </p>
-              <Link href="/quill" className="text-accent-primary text-xs font-semibold hover:underline inline-flex items-center gap-1">
+              <Link href="/quill" className="text-accent-primary text-sm font-semibold hover:underline inline-flex min-h-[44px] items-center gap-1">
                 Read on Quill <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -370,7 +370,7 @@ export default async function BooksPage() {
               <p className="text-sm text-secondary leading-relaxed">
                 Explore how literary depth informs Ajithkumar R&apos;s original screenplays and independent filmmaking pursuits.
               </p>
-              <Link href="/screenwriter" className="text-accent-primary text-xs font-semibold hover:underline inline-flex items-center gap-1">
+              <Link href="/screenwriter" className="text-accent-primary text-sm font-semibold hover:underline inline-flex min-h-[44px] items-center gap-1">
                 Screenplay Work <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

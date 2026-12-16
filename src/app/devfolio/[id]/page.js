@@ -1,5 +1,6 @@
 // src/app/devfolio/[id]/page.js
 import { Project } from '@/models/project.model';
+import { projectLinks } from '@/lib/ink/project-fields';
 import connectDB from '@/lib/db';
 import ProjectDetailClient from './ProjectDetailClient';
 import mongoose from 'mongoose';
@@ -150,11 +151,8 @@ export default async function ProjectDetailPage(props) {
     stats: project.stats && typeof project.stats === 'object' ? {
       ...project.stats
     } : {},
-    links: project.links && typeof project.links === 'object' ? {
-      github: project.links.github || '',
-      live: project.links.live || '',
-      demo: project.links.demo || '',
-    } : {},
+    // Older documents keep their links at the top level (liveUrl, github, demoUrl).
+    links: projectLinks(project),
     features: Array.isArray(project.features) ? project.features : [],
     challenges: Array.isArray(project.challenges) ? project.challenges : [],
     // Convert dates to strings to avoid serialization issues

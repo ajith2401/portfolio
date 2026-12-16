@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { projectLinks, projectStack } from "@/lib/ink/project-fields";
 import Image from 'next/image';
 import Link from 'next/link';
 import InkPageHeader from '@/components/ink/InkPageHeader';
@@ -229,8 +230,8 @@ const DevfolioClient = ({ initialProjects = [] }) => {
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
                     {(project.publishedAt || project.createdAt) && (
-                      <div className="absolute top-4 right-4 bg-background/80 backdrop-blur-sm px-3 py-1 rounded-full">
-                        <span className="text-sm font-work-sans text-foreground">
+                      <div className="ink-year">
+                        <span>
                           {(() => {
                             try {
                               const date = new Date(project.publishedAt || project.createdAt);
@@ -267,10 +268,10 @@ const DevfolioClient = ({ initialProjects = [] }) => {
                     </p>
               
                     <div className="flex flex-wrap gap-2">
-                      {project.stack && project.stack.map((tech) => (
+                      {projectStack(project, 4).map((tech) => (
                         <span 
                           key={tech}
-                          className="px-2 py-1 text-xs bg-secondary-100 text-secondary-600 rounded-md"
+                          className="ink-tag"
                         >
                           {tech}
                         </span>
@@ -291,9 +292,9 @@ const DevfolioClient = ({ initialProjects = [] }) => {
                 
                 <div className="flex justify-between items-center px-6 pb-6">
                   <div className="flex gap-4">
-                    {safeExternalHref(project.links?.github) && (
+                    {safeExternalHref(projectLinks(project).github) && (
                       <a
-                        href={safeExternalHref(project.links?.github)}
+                        href={safeExternalHref(projectLinks(project).github)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-2 text-secondary-600 hover:text-primary-500 transition-colors"
@@ -303,9 +304,9 @@ const DevfolioClient = ({ initialProjects = [] }) => {
                         <span className="text-sm">Code</span>
                       </a>
                     )}
-                    {(safeExternalHref(project.links?.live) || safeExternalHref(project.links?.demo)) && (
+                    {(safeExternalHref(projectLinks(project).live) || safeExternalHref(projectLinks(project).demo)) && (
                       <a
-                        href={safeExternalHref(project.links?.live) || safeExternalHref(project.links?.demo)}
+                        href={safeExternalHref(projectLinks(project).live) || safeExternalHref(projectLinks(project).demo)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-2 text-secondary-600 hover:text-primary-500 transition-colors"

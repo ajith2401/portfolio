@@ -48,7 +48,25 @@ export default function AboutClient() {
       </section>
 
       {/* Software Engineering & Applied AI */}
-      <section className="mb-14 md:mb-16 border-t border-color/40 pt-10">
+      <nav aria-label="On this page" className="mb-12">
+        <h2 className="mb-3 !text-[0.9375rem] italic text-[var(--text-muted)]">On this page</h2>
+        <ul className="ink-jump">
+          {[
+            ["#engineering", "Engineering"],
+            ["#ai", "AI and certification"],
+            ["#public-interest", "Public-interest tech"],
+            ["#writing", "Writing"],
+            ["#film", "Film"],
+            ["#contact", "Get in touch"],
+          ].map(([href, label]) => (
+            <li key={href}>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <section id="engineering" className="mb-14 md:mb-16 scroll-mt-24 border-t border-color/40 pt-10">
         <div className="flex items-center gap-3 mb-4">
           <Code2 className="w-6 h-6 text-accent-primary" />
           <h2 className="text-2xl md:text-3xl font-playfair font-bold text-foreground">
@@ -81,7 +99,7 @@ export default function AboutClient() {
       </section>
 
       {/* AI Architecture & Claude Certification */}
-      <section className="mb-14 md:mb-16 border-t border-color/40 pt-10">
+      <section id="ai" className="mb-14 md:mb-16 scroll-mt-24 border-t border-color/40 pt-10">
         <div className="flex items-center gap-3 mb-4">
           <Sparkles className="w-6 h-6 text-accent-primary" />
           <h2 className="text-2xl md:text-3xl font-playfair font-bold text-foreground">
@@ -132,7 +150,7 @@ export default function AboutClient() {
       </section>
 
       {/* Public-Interest Technology */}
-      <section className="mb-14 md:mb-16 border-t border-color/40 pt-10">
+      <section id="public-interest" className="mb-14 md:mb-16 scroll-mt-24 border-t border-color/40 pt-10">
         <div className="flex items-center gap-3 mb-4">
           <Users className="w-6 h-6 text-accent-primary" />
           <h2 className="text-2xl md:text-3xl font-playfair font-bold text-foreground">
@@ -180,7 +198,7 @@ export default function AboutClient() {
       </section>
 
       {/* Tamil Writer, Poet & Lyricist */}
-      <section className="mb-14 md:mb-16 border-t border-color/40 pt-10">
+      <section id="writing" className="mb-14 md:mb-16 scroll-mt-24 border-t border-color/40 pt-10">
         <div className="flex items-center gap-3 mb-4">
           <BookOpen className="w-6 h-6 text-accent-primary" />
           <h2 className="text-2xl md:text-3xl font-playfair font-bold text-foreground">
@@ -219,7 +237,7 @@ export default function AboutClient() {
       </section>
 
       {/* Screenwriting & Filmmaking Exploration */}
-      <section className="mb-14 md:mb-16 border-t border-color/40 pt-10">
+      <section id="film" className="mb-14 md:mb-16 scroll-mt-24 border-t border-color/40 pt-10">
         <div className="flex items-center gap-3 mb-4">
           <Film className="w-6 h-6 text-accent-primary" />
           <h2 className="text-2xl md:text-3xl font-playfair font-bold text-foreground">
@@ -255,7 +273,7 @@ export default function AboutClient() {
       </section>
 
       {/* One Curiosity, Different Forms */}
-      <section className="mb-14 md:mb-16 border-t border-color/40 pt-10">
+      <section id="curiosity" className="mb-14 md:mb-16 scroll-mt-24 border-t border-color/40 pt-10">
         <h2 className="text-2xl md:text-3xl font-playfair font-bold text-foreground mb-4">
           One Curiosity, Different Forms
         </h2>
@@ -274,7 +292,7 @@ export default function AboutClient() {
       </section>
 
       {/* Get in Touch CTA */}
-      <section className="border-t border-color/40 pt-10">
+      <section id="contact" className="scroll-mt-24 border-t border-color/40 pt-10">
         <h2 className="text-2xl md:text-3xl font-playfair font-bold text-foreground mb-4">
           Get in Touch
         </h2>

@@ -1176,7 +1176,7 @@ pre {
 /* Footer colophon: deep ink in both themes */
 .ink-colophon { --colophon-muted: #b4bce0; background: #0f1a52; color: #dce1f5; margin-top: 6rem; }
 [data-theme="dark"] .ink-colophon { background: #070c22; border-top: 1px solid var(--border-color); }
-.ink-colophon-link { display: inline-flex; align-items: center; min-height: 40px; color: #fff; font-size: 1.0625rem; text-decoration: none; }
+.ink-colophon-link { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-size: 1.0625rem; text-decoration: none; }
 .ink-colophon-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .ink-colophon-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
@@ -1371,3 +1371,51 @@ pre {
   .ink-book-cover, .ink-btn { transition: none; }
   .ink-book:hover .ink-book-cover { transform: none; }
 }
+
+/* ---------- Mobile pass (Dec 2026) ---------- */
+
+/* Year badge on card thumbnails: a solid paper chip so it stays readable on light and dark images. */
+.ink-year { position: absolute; top: 0.75rem; right: 0.75rem; padding: 0.2rem 0.6rem; background: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--border-color); font-size: 0.8125rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+
+/* Breadcrumb links: a 44px hit area without moving the layout. */
+nav[aria-label="Breadcrumb"] a { display: inline-block; padding: 0.75rem 0.3rem; margin: -0.75rem -0.3rem; }
+
+/* What each featured project is built with. */
+.ink-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; margin: 0.9rem 0 0; padding: 0; }
+.ink-stack li { padding: 0.2rem 0.55rem; border: 1px solid var(--border-color); font-size: 0.8125rem; line-height: 1.3; color: var(--text-secondary); }
+
+@media (max-width: 767px) {
+  /* Hero: headline first, then the CTAs, then a compact portrait-and-credentials strip. */
+  .ink-hero { padding: 2rem 0 2.5rem; }
+  .ink-hero-name { margin-bottom: 1rem; }
+  .ink-hero-lines { font-size: clamp(2rem, 8.8vw, 2.5rem); }
+  .ink-hero-lines > span:nth-child(2), .ink-hero-lines > span:nth-child(3) { padding-left: 0; }
+  .ink-hero-intro { font-size: 1.0625rem; margin-top: 1.25rem; }
+  .ink-hero-ctas { margin-top: 1.5rem; }
+  .ink-hero-margin { order: 0; grid-template-columns: 4.75rem minmax(0, 1fr); align-items: center; gap: 1rem; margin-top: 2rem; padding: 1.5rem 0 0; border-top: 1px solid var(--border-color); }
+  .ink-creds { gap: 0.4rem; font-size: 0.875rem; }
+  .ink-creds dt { font-size: 0.75rem; }
+
+  /* Contents: one row of three section links instead of a second, full-height list. */
+  .ink-contents { padding: 0 0 0.5rem; border-top: 0; }
+  .ink-contents-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ink-toc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  .ink-toc li, .ink-toc li:last-child { border: 0; }
+  .ink-toc a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; min-height: 3.75rem; padding: 0.5rem 0.25rem; border: 1px solid var(--border-color); text-align: center; }
+  .ink-toc a:active { background: var(--bg-tertiary); }
+  .ink-toc .ink-numeral, .ink-toc-t small, .ink-toc-c { display: none; }
+  .ink-toc-t { font-size: 1.125rem; }
+  .ink-toc-t [lang="ta"] { display: block; margin: 0.1rem 0 0; font-size: 0.75rem; }
+
+  /* Index rows: tighter, and the stack sits right under the description. */
+  .ink-index-link { padding: 1.4rem 0; }
+  .ink-index-link h3 { font-size: 1.375rem; }
+  .ink-index-link p { font-size: 1rem; }
+  .ink-part-foot .ink-btn { flex: 1 1 100%; }
+}
+
+/* In-page jump links (About). */
+.ink-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.ink-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.9rem; border: 1px solid var(--border-color); color: var(--text-primary); font-size: 0.9375rem; text-decoration: none; }
+.ink-jump a:hover { background: var(--bg-tertiary); }
+.ink-jump a:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }

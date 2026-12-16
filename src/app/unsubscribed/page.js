@@ -40,7 +40,7 @@ export default function UnsubscribedPage() {
           <div className="pt-2">
             <Link 
               href="/"
-              className="inline-flex items-center justify-center px-6 py-2 rounded-none border border-color text-foreground hover:bg-background/50 transition-colors"
+              className="inline-flex items-center justify-center px-6 py-2 rounded-none border border-color text-foreground hover:bg-[var(--bg-tertiary)] transition-colors"
             >
               Return to Home
             </Link>
