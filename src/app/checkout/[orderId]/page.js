@@ -172,7 +172,7 @@ export default function CheckoutPage() {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center py-20">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[var(--text-primary)]"></div>
       </div>
     );
   }
@@ -181,7 +181,7 @@ export default function CheckoutPage() {
     return (
       <div className="max-w-3xl mx-auto px-4 py-10 text-center">
         <h1 className="text-2xl font-bold text-red-600">Error</h1>
-        <p className="mt-2 text-gray-600">{orderError?.message || 'Order not found'}</p>
+        <p className="mt-2 text-[var(--text-secondary)]">{orderError?.message || 'Order not found'}</p>
         <Button className="mt-4" onClick={() => router.push('/photography')}>
           Back to Services
         </Button>
@@ -215,7 +215,7 @@ export default function CheckoutPage() {
         </Alert>
       )}
       
-      <div className="bg-white shadow-md rounded-lg overflow-hidden mb-6">
+      <div className="bg-[var(--bg-secondary)] shadow-none border border-color rounded-lg overflow-hidden mb-6">
         <div className="p-6 border-b">
           <h2 className="text-lg font-semibold">Order Summary</h2>
         </div>
@@ -224,12 +224,12 @@ export default function CheckoutPage() {
           <div className="flex flex-col md:flex-row md:items-center mb-6">
             <div className="flex-1">
               <h3 className="font-semibold text-lg">{order.serviceSnapshot.name}</h3>
-              <p className="text-gray-600">{order.serviceSnapshot.category}</p>
+              <p className="text-[var(--text-secondary)]">{order.serviceSnapshot.category}</p>
               
               {order.serviceSnapshot.options && order.serviceSnapshot.options.length > 0 && (
                 <div className="mt-2">
                   <p className="text-sm font-medium">Selected Options:</p>
-                  <ul className="text-sm text-gray-600">
+                  <ul className="text-sm text-[var(--text-secondary)]">
                     {order.serviceSnapshot.options.map((option, idx) => (
                       <li key={idx}>{option.name}: {option.value}</li>
                     ))}
@@ -247,22 +247,22 @@ export default function CheckoutPage() {
             <h3 className="font-semibold mb-2">Booking Details</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <p className="text-sm text-gray-500">Date</p>
+                <p className="text-sm text-[var(--text-secondary)]">Date</p>
                 <p>{formatDate(order.bookingDetails.date)}</p>
               </div>
               <div>
-                <p className="text-sm text-gray-500">Time</p>
+                <p className="text-sm text-[var(--text-secondary)]">Time</p>
                 <p>{formatTime(order.bookingDetails.time)}</p>
               </div>
               {order.bookingDetails.location && (
                 <div className="md:col-span-2">
-                  <p className="text-sm text-gray-500">Location</p>
+                  <p className="text-sm text-[var(--text-secondary)]">Location</p>
                   <p>{order.bookingDetails.location}</p>
                 </div>
               )}
               {order.bookingDetails.notes && (
                 <div className="md:col-span-2">
-                  <p className="text-sm text-gray-500">Special Requests</p>
+                  <p className="text-sm text-[var(--text-secondary)]">Special Requests</p>
                   <p>{order.bookingDetails.notes}</p>
                 </div>
               )}
@@ -273,15 +273,15 @@ export default function CheckoutPage() {
             <h3 className="font-semibold mb-2">Contact Information</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <p className="text-sm text-gray-500">Name</p>
+                <p className="text-sm text-[var(--text-secondary)]">Name</p>
                 <p>{order.customer.name}</p>
               </div>
               <div>
-                <p className="text-sm text-gray-500">Email</p>
+                <p className="text-sm text-[var(--text-secondary)]">Email</p>
                 <p>{order.customer.email}</p>
               </div>
               <div>
-                <p className="text-sm text-gray-500">Phone</p>
+                <p className="text-sm text-[var(--text-secondary)]">Phone</p>
                 <p>{order.customer.phone}</p>
               </div>
             </div>
@@ -298,7 +298,7 @@ export default function CheckoutPage() {
           >
             {paymentProcessing || isCreatingRazorpayOrder ? 'Processing...' : 'Pay Now - ₹' + order.payment.amount}
           </Button>
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-[var(--text-secondary)]">
             You&apos;ll be redirected to Razorpay to complete your payment
           </p>
         </div>

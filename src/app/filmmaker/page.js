@@ -15,6 +15,7 @@ import {
   PlayCircle
 } from 'lucide-react';
 import SectionBreadcrumb from '@/components/schema/SectionBreadcrumb';
+import InkFilmFrame from '@/components/ink/InkFilmFrame';
 
 export const metadata = {
   title: { absolute: "Ajithkumar R — Independent Filmmaker & Director (அஜித்குமார் இயக்குநர்)" },
@@ -68,7 +69,9 @@ export default function FilmmakerPage() {
       role: "Writer & Director",
       synopsis: "A quiet psychological portrait of an ageing electronics mechanic observing the changing life of an urban neighbourhood from his rooftop. Exploring silence, detachment, and emotional observation.",
       status: "Pre-Production · Location Scouting & Casting Phase",
-      medium: "Digital Cinema / Natural Light Aesthetic"
+      medium: "Digital Cinema / Natural Light Aesthetic",
+      still: "https://res.cloudinary.com/dk5p5vrwa/image/upload/youtube_songs/db4kyg5msvxiy4enkvjq.png",
+      stillAlt: "Frame from my lyric video: two people at a seaside railing, with Tamil lyrics as subtitles"
     },
     {
       title: "The Burden of Silence (மௌனத்தின் பாரம்)",
@@ -76,7 +79,9 @@ export default function FilmmakerPage() {
       role: "Screenwriter & Co-Director in Development",
       synopsis: "A multi-generational domestic drama exploring how emotional debt and unspoken grievances shape relationships across decades in southern Tamil Nadu.",
       status: "Directorial Treatment & Visual Style Guide Ready",
-      medium: "Feature Independent Cinema"
+      medium: "Feature Independent Cinema",
+      still: "https://res.cloudinary.com/dk5p5vrwa/image/upload/youtube_songs/i9ad7cd6o4aiwhfjqohf.png",
+      stillAlt: "Frame from my lyric video: a woman tending goats, with Tamil lyrics as subtitles"
     },
     {
       title: "Visual Poetry & Lyric Compositions",
@@ -84,7 +89,9 @@ export default function FilmmakerPage() {
       role: "Lyricist & Conceptual Director",
       synopsis: "Original Tamil compositions combining poetic lyrical meter with evocative visual framing (e.g. நாளும் புதிது, தாலாட்டு, அன்பின் கீர்த்தனை).",
       status: "Musical Tracks Available · Visual Adaptations in Production",
-      medium: "Cinematic Visuals & Acoustic Soundscapes"
+      medium: "Cinematic Visuals & Acoustic Soundscapes",
+      still: "https://res.cloudinary.com/dk5p5vrwa/image/upload/youtube_songs/ht8d48m8ugzorirnz7ab.png",
+      stillAlt: "Frame from my lyric video: a setting sun behind leaves, with Tamil lyrics as subtitles"
     }
   ];
 
@@ -117,7 +124,7 @@ export default function FilmmakerPage() {
   };
 
   return (
-    <main className="min-h-screen py-12 md:py-16">
+    <main className="ink-inner min-h-screen py-12 md:py-16">
       <SectionBreadcrumb path="/filmmaker" name="Filmmaker" />
       <script
         type="application/ld+json"
@@ -211,7 +218,14 @@ export default function FilmmakerPage() {
 
           <div className="space-y-6">
             {filmPursuits.map((item, idx) => (
-              <article key={idx} className="modern-card p-6 md:p-8 rounded-2xl space-y-4">
+              <article key={idx} className="modern-card !p-0 overflow-hidden">
+                <InkFilmFrame
+                  src={item.still}
+                  alt={item.stillAlt}
+                  credit="Mood frame from one of my lyric videos; the subtitles are my lyrics"
+                  priority={idx === 0}
+                />
+                <div className="p-6 md:p-8 space-y-4">
                 <div className="flex flex-wrap justify-between items-start gap-2">
                   <div>
                     <span className="px-3 py-1 rounded-full text-xs font-semibold bg-accent-primary/10 text-accent-primary">
@@ -239,6 +253,7 @@ export default function FilmmakerPage() {
                     <span className="text-secondary-400 uppercase tracking-wider font-semibold block mb-1">Current Status</span>
                     <span className="text-foreground font-medium">{item.status}</span>
                   </div>
+                </div>
                 </div>
               </article>
             ))}

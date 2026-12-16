@@ -449,7 +449,7 @@ const verifyPhoneOtp = async () => {
   if (isLoading) {
     return (
       <div className="flex justify-center items-center py-20">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[var(--text-primary)]"></div>
       </div>
     );
   }
@@ -458,7 +458,7 @@ const verifyPhoneOtp = async () => {
     return (
       <div className="max-w-3xl mx-auto px-4 py-10 text-center">
         <h1 className="text-2xl font-bold text-red-600">Error</h1>
-        <p className="mt-2 text-gray-600">{serviceError?.message || 'Service not found'}</p>
+        <p className="mt-2 text-[var(--text-secondary)]">{serviceError?.message || 'Service not found'}</p>
         <Button className="mt-4" onClick={() => router.push('/photography')}>
           Back to Services
         </Button>
@@ -481,8 +481,8 @@ const verifyPhoneOtp = async () => {
                 className="object-cover" 
               />
             ) : (
-              <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-                <span className="text-gray-400">No image available</span>
+              <div className="w-full h-full bg-[var(--bg-tertiary)] flex items-center justify-center">
+                <span className="text-[var(--text-muted)]">No image available</span>
               </div>
             )}
           </div>
@@ -494,7 +494,7 @@ const verifyPhoneOtp = async () => {
                 <button 
                   onClick={() => setActiveImage(service.images.thumbnail)}
                   className={`relative h-20 w-20 rounded-md overflow-hidden border-2 ${
-                    activeImage === service.images.thumbnail ? 'border-indigo-600' : 'border-transparent'
+                    activeImage === service.images.thumbnail ? 'border-[var(--text-primary)]' : 'border-transparent'
                   }`}
                 >
                   <Image 
@@ -511,7 +511,7 @@ const verifyPhoneOtp = async () => {
                   key={index}
                   onClick={() => setActiveImage(image)}
                   className={`relative h-20 w-20 rounded-md overflow-hidden border-2 ${
-                    activeImage === image ? 'border-indigo-600' : 'border-transparent'
+                    activeImage === image ? 'border-[var(--text-primary)]' : 'border-transparent'
                   }`}
                 >
                   <Image src={image} alt={`Gallery ${index + 1}`} fill className="object-cover" />
@@ -524,7 +524,7 @@ const verifyPhoneOtp = async () => {
         {/* Right column: Details */}
         <div className="space-y-6">
           <div>
-            <span className="inline-block px-3 py-1 text-xs font-medium text-indigo-800 bg-indigo-100 rounded-full">
+            <span className="inline-block px-3 py-1 text-xs font-medium text-primary bg-[var(--bg-tertiary)] rounded-full">
               {service.category.charAt(0).toUpperCase() + service.category.slice(1)}
             </span>
             <h1 className="mt-2 text-3xl font-bold">{service.name}</h1>
@@ -532,26 +532,26 @@ const verifyPhoneOtp = async () => {
             <div className="mt-4 flex items-baseline gap-2">
               {service.discountPrice ? (
                 <>
-                  <span className="text-3xl font-bold text-indigo-600">₹{service.discountPrice}</span>
-                  <span className="text-xl text-gray-500 line-through">₹{service.price}</span>
+                  <span className="text-3xl font-bold text-primary">₹{service.discountPrice}</span>
+                  <span className="text-xl text-[var(--text-secondary)] line-through">₹{service.price}</span>
                 </>
               ) : (
-                <span className="text-3xl font-bold text-indigo-600">₹{service.price}</span>
+                <span className="text-3xl font-bold text-primary">₹{service.price}</span>
               )}
             </div>
           </div>
           
           <div className="border-t border-b py-4">
             <h2 className="text-lg font-semibold mb-2">Service Details</h2>
-            <p className="text-gray-700">{service.description}</p>
+            <p className="text-primary">{service.description}</p>
             
             <div className="mt-4 grid grid-cols-2 gap-4">
               <div>
-                <span className="text-sm text-gray-500">Duration</span>
+                <span className="text-sm text-[var(--text-secondary)]">Duration</span>
                 <p className="font-medium">{service.duration}</p>
               </div>
               <div>
-                <span className="text-sm text-gray-400">Location</span>
+                <span className="text-sm text-[var(--text-muted)]">Location</span>
                 <p className="font-medium">
                   {service.location.split('-').map(word => 
                     word.charAt(0).toUpperCase() + word.slice(1)
@@ -600,25 +600,25 @@ const verifyPhoneOtp = async () => {
         <div className="relative mb-6">
           <div className="flex justify-between">
             <div className="flex flex-col items-center">
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${currentStep >= 1 ? 'bg-primary text-white' : 'bg-gray-200 text-gray-600'}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${currentStep >= 1 ? 'bg-[var(--text-primary)] text-[var(--bg-primary)]' : 'bg-[var(--bg-tertiary)] text-[var(--text-secondary)]'}`}>
                 1
               </div>
               <span className="mt-1 text-xs font-medium">Contact</span>
             </div>
             <div className="flex flex-col items-center">
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${currentStep >= 2 ? 'bg-primary text-white' : 'bg-gray-200 text-gray-600'}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${currentStep >= 2 ? 'bg-[var(--text-primary)] text-[var(--bg-primary)]' : 'bg-[var(--bg-tertiary)] text-[var(--text-secondary)]'}`}>
                 2
               </div>
               <span className="mt-1 text-xs font-medium">Details</span>
             </div>
             <div className="flex flex-col items-center">
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${currentStep >= 3 ? 'bg-primary text-white' : 'bg-gray-200 text-gray-600'}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${currentStep >= 3 ? 'bg-[var(--text-primary)] text-[var(--bg-primary)]' : 'bg-[var(--bg-tertiary)] text-[var(--text-secondary)]'}`}>
                 3
               </div>
               <span className="mt-1 text-xs font-medium">Review</span>
             </div>
           </div>
-          <div className="absolute top-4 left-0 right-0 h-1 bg-gray-200 -z-10">
+          <div className="absolute top-4 left-0 right-0 h-1 bg-[var(--bg-tertiary)] -z-10">
             <div 
               className="h-full bg-primary transition-all duration-300" 
               style={{ width: currentStep === 1 ? '0%' : currentStep === 2 ? '50%' : '100%' }}
@@ -641,18 +641,18 @@ const verifyPhoneOtp = async () => {
           {/* Step 1: Contact Information */}
           {currentStep === 1 && (
             <div className="space-y-4 animate-fade-in">
-              <h3 className="font-medium text-gray-800">Contact Information</h3>
+              <h3 className="font-medium text-primary">Contact Information</h3>
               
               {/* Name Input */}
               <div>
-                <label className="block text-sm font-medium mb-1 text-gray-700">
+                <label className="block text-sm font-medium mb-1 text-primary">
                   Full Name
                 </label>
                 <Input
                   name="name"
                   value={bookingForm.name}
                   onChange={handleInputChange}
-                  className={`${formErrors.name ? 'border-red-500' : 'border-gray-300'} focus:ring-primary focus:border-primary`}
+                  className={`${formErrors.name ? 'border-red-500' : 'border-color'} focus:ring-primary focus:border-primary`}
                   placeholder="Enter your full name"
                 />
                 {formErrors.name && (
@@ -662,7 +662,7 @@ const verifyPhoneOtp = async () => {
               
               {/* Email with OTP Verification */}
               <div>
-                <label className="block text-sm font-medium mb-1 text-gray-700">
+                <label className="block text-sm font-medium mb-1 text-primary">
                   Email
                 </label>
                 <div className="flex gap-2">
@@ -671,7 +671,7 @@ const verifyPhoneOtp = async () => {
                     name="email"
                     value={bookingForm.email}
                     onChange={handleInputChange}
-                    className={`${formErrors.email ? 'border-red-500' : 'border-gray-300'} flex-1 focus:ring-primary focus:border-primary`}
+                    className={`${formErrors.email ? 'border-red-500' : 'border-color'} flex-1 focus:ring-primary focus:border-primary`}
                     placeholder="Enter your email"
                     disabled={emailVerified}
                   />
@@ -703,7 +703,7 @@ const verifyPhoneOtp = async () => {
                         maxLength={6}
                         value={emailOtp}
                         onChange={(e) => setEmailOtp(e.target.value)}
-                        className="border-gray-300 focus:ring-primary focus:border-primary"
+                        className="border-color focus:ring-primary focus:border-primary"
                       />
                       <Button 
                         type="button" 
@@ -712,7 +712,7 @@ const verifyPhoneOtp = async () => {
                         Submit
                       </Button>
                     </div>
-                    <p className="mt-1 text-xs text-gray-500">
+                    <p className="mt-1 text-xs text-[var(--text-secondary)]">
                       Verification code sent to your email. Please check your inbox.
                     </p>
                   </div>
@@ -721,14 +721,14 @@ const verifyPhoneOtp = async () => {
               
               {/* Phone with Firebase OTP Verification */}
               <div>
-                <label className="block text-sm font-medium mb-1 text-gray-700">
+                <label className="block text-sm font-medium mb-1 text-primary">
                   Phone Number
                 </label>
                 <Input
                   name="phone"
                   value={bookingForm.phone}
                   onChange={handleInputChange}
-                  className={`${formErrors.phone ? 'border-red-500' : 'border-gray-300'} mb-2 focus:ring-primary focus:border-primary`}
+                  className={`${formErrors.phone ? 'border-red-500' : 'border-color'} mb-2 focus:ring-primary focus:border-primary`}
                   placeholder="Enter your 10-digit phone number"
                   maxLength={10}
                   disabled={phoneVerified}
@@ -757,7 +757,7 @@ const verifyPhoneOtp = async () => {
                         });
                       }}
                     />
-                    <p className="mt-1 text-xs text-gray-500">
+                    <p className="mt-1 text-xs text-[var(--text-secondary)]">
                       You&apos;ll receive a verification code via SMS
                     </p>
                   </div>
@@ -779,12 +779,12 @@ const verifyPhoneOtp = async () => {
           {/* Step 2: Booking Details */}
           {currentStep === 2 && (
             <div className="space-y-4 animate-fade-in">
-              <h3 className="font-medium text-gray-800">Booking Details</h3>
+              <h3 className="font-medium text-primary">Booking Details</h3>
               
               {/* Date and Time */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium mb-1 text-gray-700">Date</label>
+                  <label className="block text-sm font-medium mb-1 text-primary">Date</label>
                   <div className="relative">
                     <Input
                       type="date"
@@ -792,9 +792,9 @@ const verifyPhoneOtp = async () => {
                       value={bookingForm.date}
                       onChange={handleInputChange}
                       min={new Date().toISOString().split('T')[0]}
-                      className={`${formErrors.date ? 'border-red-500' : 'border-gray-300'} pr-10 focus:ring-primary focus:border-primary`}
+                      className={`${formErrors.date ? 'border-red-500' : 'border-color'} pr-10 focus:ring-primary focus:border-primary`}
                     />
-                    <svg xmlns="http://www.w3.org/2000/svg" className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-[var(--text-muted)] pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
                   </div>
@@ -804,20 +804,20 @@ const verifyPhoneOtp = async () => {
                 </div>
                 
                 <div>
-                  <label className="block text-sm font-medium mb-1 text-gray-700">Time</label>
+                  <label className="block text-sm font-medium mb-1 text-primary">Time</label>
                   <div className="relative">
                     <select 
                       name="time"
                       value={bookingForm.time}
                       onChange={handleInputChange}
-                      className={`w-full h-10 px-3 py-2 rounded-md border ${formErrors.time ? 'border-red-500' : 'border-gray-300'} focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary`}
+                      className={`w-full h-10 px-3 py-2 rounded-md border ${formErrors.time ? 'border-red-500' : 'border-color'} focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary`}
                     >
                       <option value="">Select a time</option>
                       {timeSlots.map(slot => (
                         <option key={slot} value={slot}>{slot}</option>
                       ))}
                     </select>
-                    <svg xmlns="http://www.w3.org/2000/svg" className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-[var(--text-muted)] pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                   </div>
@@ -829,14 +829,14 @@ const verifyPhoneOtp = async () => {
               
               {/* Location */}
               <div>
-                <label className="block text-sm font-medium mb-1 text-gray-700">
+                <label className="block text-sm font-medium mb-1 text-primary">
                   Location
                 </label>
                 <Input
                   name="location"
                   value={bookingForm.location}
                   onChange={handleInputChange}
-                  className={`${formErrors.location ? 'border-red-500' : 'border-gray-300'} focus:ring-primary focus:border-primary`}
+                  className={`${formErrors.location ? 'border-red-500' : 'border-color'} focus:ring-primary focus:border-primary`}
                   placeholder="Enter the event location"
                 />
                 {formErrors.location && (
@@ -847,14 +847,14 @@ const verifyPhoneOtp = async () => {
               {/* Options selection */}
               {service.options && service.options.length > 0 && (
                 <div>
-                  <h3 className="font-medium mb-2 text-gray-800">Options</h3>
+                  <h3 className="font-medium mb-2 text-primary">Options</h3>
                   {service.options.map((option, idx) => (
                     <div key={idx} className="mb-3">
-                      <label className="block text-sm font-medium mb-1 text-gray-700">{option.name}</label>
+                      <label className="block text-sm font-medium mb-1 text-primary">{option.name}</label>
                       <select
                         value={bookingForm.selectedOptions[option.name] || ''}
                         onChange={(e) => handleOptionChange(option.name, e.target.value)}
-                        className="w-full h-10 px-3 py-2 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+                        className="w-full h-10 px-3 py-2 rounded-md border border-color focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
                       >
                         {option.values.map((value, vidx) => (
                           <option key={vidx} value={value}>
@@ -869,7 +869,7 @@ const verifyPhoneOtp = async () => {
               
               {/* Special Requests */}
               <div>
-                <label className="block text-sm font-medium mb-1 text-gray-700">
+                <label className="block text-sm font-medium mb-1 text-primary">
                   Special Requests (Optional)
                 </label>
                 <textarea
@@ -877,7 +877,7 @@ const verifyPhoneOtp = async () => {
                   value={bookingForm.notes}
                   onChange={handleInputChange}
                   rows={3}
-                  className="w-full rounded-md border border-gray-300 focus:ring-primary focus:border-primary p-2 text-foreground"
+                  className="w-full rounded-md border border-color focus:ring-primary focus:border-primary p-2 text-foreground"
                   placeholder="Any specific requirements or notes"
                 />
               </div>
@@ -887,9 +887,9 @@ const verifyPhoneOtp = async () => {
           {/* Step 3: Review Booking */}
           {currentStep === 3 && (
             <div className="space-y-4 animate-fade-in">
-              <h3 className="font-medium text-gray-800">Review Your Booking</h3>
+              <h3 className="font-medium text-primary">Review Your Booking</h3>
               
-              <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
+              <div className="bg-[var(--bg-tertiary)] rounded-lg p-4 border border-color">
                 {/* Service Details */}
                 <div className="flex items-center gap-3 pb-3 border-b">
                   {service.images?.thumbnail && (
@@ -905,7 +905,7 @@ const verifyPhoneOtp = async () => {
                   
                   <div>
                     <h4 className="font-medium">{service.name}</h4>
-                    <p className="text-sm text-gray-500">{service.category}</p>
+                    <p className="text-sm text-[var(--text-secondary)]">{service.category}</p>
                   </div>
                 </div>
                 
@@ -914,15 +914,15 @@ const verifyPhoneOtp = async () => {
                   <h4 className="text-sm font-medium mb-2">Customer Information</h4>
                   <div className="grid grid-cols-2 gap-2 text-sm">
                     <div>
-                      <span className="text-gray-500">Name:</span>
+                      <span className="text-[var(--text-secondary)]">Name:</span>
                       <p>{bookingForm.name}</p>
                     </div>
                     <div>
-                      <span className="text-gray-500">Email:</span>
+                      <span className="text-[var(--text-secondary)]">Email:</span>
                       <p>{bookingForm.email} ✓</p>
                     </div>
                     <div>
-                      <span className="text-gray-500">Phone:</span>
+                      <span className="text-[var(--text-secondary)]">Phone:</span>
                       <p>{bookingForm.phone} ✓</p>
                     </div>
                   </div>
@@ -933,20 +933,20 @@ const verifyPhoneOtp = async () => {
                   <h4 className="text-sm font-medium mb-2">Appointment Details</h4>
                   <div className="grid grid-cols-2 gap-2 text-sm">
                     <div>
-                      <span className="text-gray-500">Date:</span>
+                      <span className="text-[var(--text-secondary)]">Date:</span>
                       <p>{new Date(bookingForm.date).toLocaleDateString()}</p>
                     </div>
                     <div>
-                      <span className="text-gray-500">Time:</span>
+                      <span className="text-[var(--text-secondary)]">Time:</span>
                       <p>{bookingForm.time}</p>
                     </div>
                     <div className="col-span-2">
-                      <span className="text-gray-500">Location:</span>
+                      <span className="text-[var(--text-secondary)]">Location:</span>
                       <p>{bookingForm.location}</p>
                     </div>
                     {bookingForm.notes && (
                       <div className="col-span-2">
-                        <span className="text-gray-500">Special Requests:</span>
+                        <span className="text-[var(--text-secondary)]">Special Requests:</span>
                         <p>{bookingForm.notes}</p>
                       </div>
                     )}
@@ -960,7 +960,7 @@ const verifyPhoneOtp = async () => {
                     <div className="space-y-1 text-sm">
                       {Object.entries(bookingForm.selectedOptions).map(([name, value]) => (
                         <div key={name} className="flex justify-between">
-                          <span className="text-gray-500">{name}:</span>
+                          <span className="text-[var(--text-secondary)]">{name}:</span>
                           <span>{value}</span>
                         </div>
                       ))}
@@ -974,7 +974,7 @@ const verifyPhoneOtp = async () => {
                     <span className="font-medium">Total Price:</span>
                     <span className="text-xl font-bold text-primary">₹{totalPrice}</span>
                   </div>
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-xs text-[var(--text-secondary)] mt-1">
                     You&apos;ll be directed to payment after confirming this booking
                   </p>
                 </div>
@@ -983,7 +983,7 @@ const verifyPhoneOtp = async () => {
           )}
           
           {/* Form Navigation */}
-          <div className="flex justify-between pt-4 border-t border-gray-200">
+          <div className="flex justify-between pt-4 border-t border-color">
             {currentStep > 1 ? (
               <Button 
                 type="button" 

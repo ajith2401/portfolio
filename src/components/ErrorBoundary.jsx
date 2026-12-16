@@ -109,18 +109,18 @@ class ErrorBoundary extends React.Component {
             </div>
 
             {/* Error Message */}
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
+            <h2 className="text-2xl font-bold text-primary mb-3">
               {errorType.title}
             </h2>
             
-            <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+            <p className="text-[var(--text-secondary)] mb-6 leading-relaxed">
               {errorType.message}
             </p>
 
             {/* Error ID for support */}
             {this.state.errorId && (
-              <div className="bg-gray-100 dark:bg-gray-800 rounded-lg p-3 mb-6">
-                <p className="text-xs text-gray-500 dark:text-gray-400">
+              <div className="bg-[var(--bg-tertiary)] rounded-lg p-3 mb-6">
+                <p className="text-xs text-[var(--text-secondary)]">
                   Error ID: <code className="font-mono">{this.state.errorId}</code>
                 </p>
               </div>
@@ -130,7 +130,7 @@ class ErrorBoundary extends React.Component {
             <div className="space-y-3">
               <button
                 onClick={this.handleRetry}
-                className="w-full flex items-center justify-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium"
+                className="w-full flex items-center justify-center gap-2 bg-[var(--text-primary)] text-[var(--bg-primary)] px-6 py-3 rounded-lg hover:bg-[var(--text-primary)] transition-colors font-medium"
               >
                 <RefreshCw className="w-4 h-4" />
                 Try Again
@@ -138,7 +138,7 @@ class ErrorBoundary extends React.Component {
 
               <button
                 onClick={this.handleReload}
-                className="w-full flex items-center justify-center gap-2 bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 transition-colors font-medium"
+                className="w-full flex items-center justify-center gap-2 modern-btn-secondary px-6 py-3 transition-colors font-medium"
               >
                 <RefreshCw className="w-4 h-4" />
                 Reload Page
@@ -146,7 +146,7 @@ class ErrorBoundary extends React.Component {
 
               <Link
                 href="/"
-                className="w-full flex items-center justify-center gap-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors font-medium"
+                className="w-full flex items-center justify-center gap-2 border border-color text-primary px-6 py-3 rounded-lg hover:bg-[var(--bg-tertiary)] transition-colors font-medium"
               >
                 <Home className="w-4 h-4" />
                 Return Home
@@ -154,13 +154,13 @@ class ErrorBoundary extends React.Component {
             </div>
 
             {/* Support Link */}
-            <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
+            <div className="mt-6 pt-6 border-t border-color">
+              <p className="text-sm text-[var(--text-secondary)] mb-3">
                 Still having trouble?
               </p>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors text-sm"
+                className="inline-flex items-center gap-2 text-primary hover:underline transition-colors text-sm"
               >
                 <MessageCircle className="w-4 h-4" />
                 Contact Support
@@ -170,7 +170,7 @@ class ErrorBoundary extends React.Component {
             {/* Development Error Details */}
             {process.env.NODE_ENV === 'development' && this.state.error && (
               <details className="mt-6 text-left">
-                <summary className="text-sm text-gray-500 cursor-pointer hover:text-gray-700 transition-colors">
+                <summary className="text-sm text-[var(--text-secondary)] cursor-pointer hover:text-primary transition-colors">
                   Development Error Details
                 </summary>
                 <div className="mt-3 p-4 bg-red-50 dark:bg-red-900/10 rounded-lg text-xs">

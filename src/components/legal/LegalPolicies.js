@@ -11,39 +11,39 @@ export const LegalPoliciesLayout = ({ children, title, backUrl = null }) => {
     const router = useRouter();
   
     return (
-      <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+      <div className="ink-wrap ink-legal pb-8 pt-6">
         <div className="mb-6">
           <button 
             onClick={() => backUrl ? router.push(backUrl) : router.back()}
-            className="text-gray-600 hover:text-gray-900 flex items-center"
+            className="ink-back"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5 mr-1">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
             </svg>
             Back
           </button>
         </div>
         
-        <h1 className="text-3xl font-bold mb-8 text-gray-900">{title}</h1>
-        <div className="prose prose-lg max-w-none">
+        <h1 className="ink-ph-title mb-10">{title}</h1>
+        <div className="ink-legal-body">
           {children}
         </div>
         
-        <div className="mt-12 pt-8 border-t border-gray-200">
-          <p className="text-sm text-gray-500">
+        <div className="mt-12 pt-8 border-t border-color">
+          <p className="text-sm italic text-[var(--text-muted)]">
             Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
           </p>
           <div className="mt-4 flex flex-wrap gap-4">
-            <Link href="/privacy-policy" className="text-sm text-gray-500 hover:text-gray-900">
+            <Link href="/privacy-policy" className="text-[0.9375rem] text-[var(--text-secondary)] underline-offset-4 hover:text-primary hover:underline">
               Privacy Policy
             </Link>
-            <Link href="/terms-conditions" className="text-sm text-gray-500 hover:text-gray-900">
+            <Link href="/terms-conditions" className="text-[0.9375rem] text-[var(--text-secondary)] underline-offset-4 hover:text-primary hover:underline">
               Terms & Conditions
             </Link>
-            <Link href="/cancellation-refund" className="text-sm text-gray-500 hover:text-gray-900">
+            <Link href="/cancellation-refund" className="text-[0.9375rem] text-[var(--text-secondary)] underline-offset-4 hover:text-primary hover:underline">
               Cancellation & Refund
             </Link>
-            <Link href="/shipping-delivery" className="text-sm text-gray-500 hover:text-gray-900">
+            <Link href="/shipping-delivery" className="text-[0.9375rem] text-[var(--text-secondary)] underline-offset-4 hover:text-primary hover:underline">
               Shipping & Delivery
             </Link>
           </div>

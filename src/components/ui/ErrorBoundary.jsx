@@ -30,7 +30,7 @@ class ErrorBoundary extends React.Component {
             </p>
             <button 
               onClick={() => window.location.reload()}
-              className="mt-4 px-4 py-2 bg-primary-500 text-white rounded"
+              className="mt-4 px-4 py-2 bg-primary-500 text-[var(--bg-primary)] rounded"
             >
               Reload Page
             </button>

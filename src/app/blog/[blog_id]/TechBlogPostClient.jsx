@@ -64,11 +64,11 @@ export default function TechBlogPostClient({ blog, blogId }) {
   
   return (
     <div className="min-h-screen text-foreground">
-      <div className="container mx-auto px-4 md:px-6 lg:px-8">
+      <div className="ink-wrap">
         {/* Back Button */}
         <div className="py-4 sm:py-6 md:py-8">
-          <Link href="/blog" className="inline-flex items-center text-xs sm:text-sm hover:text-primary">
-            <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+          <Link href="/blog" className="ink-back">
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             Back
           </Link>
         </div>
@@ -82,7 +82,7 @@ export default function TechBlogPostClient({ blog, blogId }) {
         </div>
         
         {/* Content Section */}
-        <div className="w-full max-w-[1064px] mx-auto mb-16 md:mb-36 px-4 sm:px-6 relative">
+        <div className="w-full mb-16 relative">
           {/* Keep your MarkdownRenderer component */}
           {blogPost.contentFormat === 'tiptap' && blogPost.doc ? (
             <div className="writing-content"><StructuredContent doc={blogPost.doc} /></div>
@@ -93,10 +93,10 @@ export default function TechBlogPostClient({ blog, blogId }) {
         
         {/* Tags */}
         {blogPost.tags && blogPost.tags.length > 0 && (
-          <div className="max-w-[1064px] mx-auto mb-8">
+          <div className="mb-8">
             <div className="flex flex-wrap gap-2">
               {blogPost.tags.map((tag, index) => (
-                <span key={index} className="px-3 py-1.5 bg-[rgba(140,140,140,0.1)] rounded-full text-sm text-gray-400 font-work-sans">
+                <span key={index} className="ink-tag">
                   {tag}
                 </span>
               ))}
@@ -104,15 +104,15 @@ export default function TechBlogPostClient({ blog, blogId }) {
           </div>
         )}
         
-        <div className="w-full border-b border-dashed border-[#949494] opacity-50 my-8 md:my-12" />
+        <div className="w-full border-b border-color my-12 md:my-16" />
         
         {/* Comments Section */}
-        <section className="mb-8 md:mb-14 mt-16 md:mt-36">
+        <section className="mb-8 md:mb-14 mt-12">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-0 mb-6 sm:mb-8">
-            <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold">Reader Comments</h2>
+            <h2 className="ink-section-h !mb-0">Reader Comments</h2>
             <div className="flex gap-2">
-              <button className="p-1.5 sm:p-2 rounded-full border border-gray-700">&larr;</button>
-              <button className="p-1.5 sm:p-2 rounded-full border border-gray-700">&rarr;</button>
+              <button className="p-1.5 sm:p-2 rounded-full border border-color">&larr;</button>
+              <button className="p-1.5 sm:p-2 rounded-full border border-color">&rarr;</button>
             </div>
           </div>
           
@@ -126,7 +126,7 @@ export default function TechBlogPostClient({ blog, blogId }) {
                 date={formatDate(comment.createdAt)}
               />
             )) : (
-              <p className="text-gray-500">No comments yet.</p>
+              <p className="text-[var(--text-muted)]">No comments yet.</p>
             )}
           </div>
         </section>
@@ -134,12 +134,12 @@ export default function TechBlogPostClient({ blog, blogId }) {
         {/* Rating Form */}
         <RatingForm contentType="TechBlog" contentId={blogId} />
         
-        <div className="w-full border-b border-dashed border-[#949494] opacity-50 my-8 md:my-12" />
+        <div className="w-full border-b border-color my-12 md:my-16" />
         
         {/* Related Posts */}
         {relatedPosts && relatedPosts.length > 0 && (
-          <section className="mb-8 md:mb-16 mt-16 md:mt-28">
-            <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-6 sm:mb-8">You Might Also Like</h2>
+          <section className="mb-8 md:mb-16 mt-12">
+            <h2 className="ink-section-h">You Might Also Like</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
               {relatedPosts.map((post) => (
                 <Link 
@@ -174,17 +174,17 @@ export default function TechBlogPostClient({ blog, blogId }) {
 
                     <div className="flex justify-between items-center mt-auto">
                       <div className="flex items-center justify-center px-2 py-1.5 bg-[rgba(140,140,140,0.1)] rounded transition-colors duration-300 group-hover:bg-[rgba(140,140,140,0.2)]">
-                        <span className="font-work-sans text-xs font-medium leading-[14px] text-gray-400">
+                        <span className="font-work-sans text-xs font-medium leading-[14px] text-[var(--text-muted)]">
                           {(post.category ? post.category.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ') : 'Uncategorized')}
                         </span>
                       </div>
 
-                      <span className="font-work-sans text-xs font-medium leading-[14px] text-gray-400">
+                      <span className="font-work-sans text-xs font-medium leading-[14px] text-[var(--text-muted)]">
                         {formatDate(post.publishedAt || post.createdAt)}
                       </span>
                     </div>
 
-                    <div className="w-full border-b border-dashed border-[#949494] opacity-25" />
+                    <div className="w-full border-b border-color" />
                   </div>
                 </Link>
               ))}

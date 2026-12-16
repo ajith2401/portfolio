@@ -20,6 +20,7 @@ import { Book } from '@/models';
 
 import { withBookVisibility } from '@/lib/content-contract/book-visibility.js';
 import SectionBreadcrumb from '@/components/schema/SectionBreadcrumb';
+import { frontCover } from '@/lib/ink/book-cover';
 export const metadata = {
   title: { absolute: "Published Tamil Poetry Books by Ajithkumar R (அஜித்குமார் புத்தகங்கள்)" },
   description: "Five published Tamil poetry books by Ajithkumar R exploring social justice, feminism, identity and human emotion, with summaries and publication details.",
@@ -198,7 +199,7 @@ export default async function BooksPage() {
   };
 
   return (
-    <main className="min-h-screen py-12 md:py-16">
+    <main className="ink-inner min-h-screen py-12 md:py-16">
       <SectionBreadcrumb path="/books" name="Books" />
       <script
         type="application/ld+json"
@@ -250,9 +251,9 @@ export default async function BooksPage() {
           <div className="space-y-8">
             {books.map((book) => (
               <article key={book.slug} className="modern-card p-6 md:p-8 rounded-2xl flex flex-col md:flex-row gap-6 md:gap-8 items-start">
-                <div className="relative w-full sm:w-48 aspect-[3/4] shrink-0 rounded-xl overflow-hidden bg-tertiary shadow-md mx-auto sm:mx-0">
+                <div className="relative w-36 sm:w-48 aspect-[3/4] shrink-0 overflow-hidden bg-tertiary">
                   <Image
-                    src={book.cover}
+                    src={frontCover(book.cover)}
                     alt={`${book.titleTamil} (${book.transliteration}) by Ajithkumar R`}
                     fill
                     sizes="(max-width: 640px) 100vw, 192px"

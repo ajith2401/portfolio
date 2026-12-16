@@ -1,809 +1,363 @@
-'use client';
+// Home page, "Ink" design. A server component: no client state lives here (Contact opens from the
+// navbar and the footer), so the page ships no home-specific JavaScript.
+//
+// Engineering is the profession, so it leads (hero and the first, largest part). Writing is where it
+// started; film is where it is going. The contents list and the parts below share one order.
+import Link from "next/link";
+import Image from "next/image";
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { 
-  ArrowRight, 
-  Github, 
-  Linkedin, 
-  Mail, 
-  BookOpen, 
-  Film, 
-  Clapperboard, 
-  PenTool, 
-  Code2, 
-  Award, 
-  ExternalLink, 
-  Sparkles,
-  MapPin,
-  CheckCircle2,
-  FileText
-} from 'lucide-react';
-import dynamic from 'next/dynamic';
+const LINKEDIN = "https://www.linkedin.com/in/ajithkumar-r-a6531a232/";
+const CLD = "https://res.cloudinary.com/dk5p5vrwa/image/upload";
+// Book scans are front-and-back wraparounds; the front cover is the right half.
+const cover = (path) => `${CLD}/c_crop,g_east,w_0.5,h_1.0/${path}`;
 
-// The contact modal's code is fetched the first time someone opens it, not on every home-page load.
-const ContactForm = dynamic(() => import('@/components/ui/ContactForm'), { ssr: false });
+const PROJECTS = [
+  {
+    slug: "sevai-bot-government-schemes-virtual-assistant",
+    title: "SEVAI / MakkalNalamBot",
+    note: "GovTechThon, first prize",
+    body: "A WhatsApp assistant that helps people find the Tamil Nadu welfare schemes they qualify for. I led its development from hackathon prototype to a working service.",
+  },
+  {
+    slug: "claude-cert-prep",
+    title: "Claude Cert Prep",
+    note: "Live at claude.ajithkumarr.com",
+    body: "A free learning platform for developers preparing for Anthropic's Claude certifications, built around scenario-based practice.",
+  },
+  {
+    slug: "aham-daily-ritual-for-couples",
+    title: "Aham",
+    note: "Android app",
+    body: "A privacy-first app for couples: one thoughtful question a day, answered privately and revealed together.",
+  },
+  {
+    slug: "kural-bot-tamil-literature-assistant",
+    title: "Kural Bot",
+    note: "Tamil and AI",
+    body: "A chatbot for exploring the Thirukkural's 1,330 couplets, with an explanation for each.",
+  },
+];
 
-export default function HomePage({ archiveCount = '3,700+' }) {
-  const [isContactFormOpen, setIsContactFormOpen] = useState(false);
+const BOOKS = [
+  {
+    title: "ஆண்டெனா மீதமர்ந்த காக்கை",
+    year: "2021",
+    slug: "ஆண்டெனா-மீதமர்ந்த-காக்கை",
+    img: "v1741197446/books/syxyyt3giwcoeq5m1wds.jpg",
+  },
+  {
+    title: "முற்றிய பிரியத்தின் வற்றாத துளி",
+    year: "2020",
+    slug: "முற்றிய-பிரியத்தின்-வற்றாத-துளி",
+    img: "v1741197444/books/udbuiab0gb3dpxxcqcpv.jpg",
+  },
+  {
+    title: "ஒரு பைத்தியக்காரனின் டைரிக் குறிப்புகள்",
+    year: "2019",
+    slug: "ஒரு-பைத்தியக்காரனின்-டைரிக்-குறிப்புகள்",
+    img: "v1741197380/books/lvghl4zaseludx7zt5dk.jpg",
+  },
+  {
+    title: "சிப்பிக்குள் சிந்தா மழை",
+    year: "2018",
+    slug: "சிப்பிக்குள்-சிந்தா-மழை",
+    img: "v1741197363/books/qdfklipjfjayf8qmscrr.jpg",
+  },
+  {
+    title: "அன்புடையவளுக்கும் அன்புக்குரியவளுக்கும்",
+    year: "2017",
+    slug: "அன்புடையவளுக்கும்-அன்புக்குரியவளுக்கும்",
+    img: "v1741197427/books/aznatozjb3eaqfavh3nb.jpg",
+  },
+];
 
-  const [contactFormMounted, setContactFormMounted] = useState(false);
-  const openContactForm = () => {
-    setContactFormMounted(true);
-    setIsContactFormOpen(true);
-  };
-
-  const publishedBooks = [
-    {
-      titleTamil: 'ஆண்டெனா மீதமர்ந்த காக்கை',
-      transliteration: 'Antenna Meedhamarndha Kaakkai',
-      year: '2021',
-      publisher: 'மகிழினி பதிப்பகம்',
-      cover: 'https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741197446/books/syxyyt3giwcoeq5m1wds.jpg',
-      slug: 'ஆண்டெனா-மீதமர்ந்த-காக்கை',
-      description: 'A poignant poetry collection reflecting on modern isolation, urban existence, collective grief, and enduring human empathy.',
-      amazon: 'https://www.amazon.in/Antenna-Meedhamarndha-Kakkai-Vaanawill/dp/B0DCZVKSFZ'
-    },
-    {
-      titleTamil: 'முற்றிய பிரியத்தின் வற்றாத துளி',
-      transliteration: 'Muttriya Piriyathin Vattratha Thuli',
-      year: '2020',
-      publisher: 'எழுத்து பிரசுரம்',
-      cover: 'https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741197444/books/udbuiab0gb3dpxxcqcpv.jpg',
-      slug: 'முற்றிய-பிரியத்தின்-வற்றாத-துளி',
-      description: 'A tender exploration of unconditional love, silent longings, emotional vulnerabilities, and relational intimacy.'
-    },
-    {
-      titleTamil: 'ஒரு பைத்தியக்காரனின் டைரிக் குறிப்புகள்',
-      transliteration: 'Oru Paithiyakaaranin Diary Kurippukal',
-      year: '2019',
-      publisher: 'நாடோடி பதிப்பகம்',
-      cover: 'https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741197380/books/lvghl4zaseludx7zt5dk.jpg',
-      slug: 'ஒரு-பைத்தியக்காரனின்-டைரிக்-குறிப்புகள்',
-      description: 'Introspective diary-verse examining nonconformist thinking, societal hypocrisy, and the search for authentic inner truth.'
-    },
-    {
-      titleTamil: 'சிப்பிக்குள் சிந்தா மழை',
-      transliteration: 'Chippikkul Sinthaa Mazhai',
-      year: '2018',
-      publisher: 'கரங்கள் பதிப்பகம்',
-      cover: 'https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741197363/books/qdfklipjfjayf8qmscrr.jpg',
-      slug: 'சிப்பிக்குள்-சிந்தா-மழை',
-      description: 'Verses reflecting on quiet introspections, nature, emotional resilience, and the inner sanctum of the human soul.'
-    },
-    {
-      titleTamil: 'அன்புடையவளுக்கும் அன்புக்குரியவளுக்கும்',
-      transliteration: 'Anbudaiyavalukkum Anbukkuriyaavalukkum',
-      year: '2017',
-      publisher: 'விஜய பதிப்பகம்',
-      cover: 'https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741197427/books/aznatozjb3eaqfavh3nb.jpg',
-      slug: 'அன்புடையவளுக்கும்-அன்புக்குரியவளுக்கும்',
-      description: 'Debut poetry collection exploring interpersonal affections, heartfelt dedications, and the beginnings of a literary journey.'
-    }
-  ];
-
+function PartHeading({ numeral, title, tamil, kicker, id }) {
   return (
-    <>
-      {/* SECTION 1: Hero. The real photograph, animated only with CSS (Ken Burns + ambient light);
-          the face itself is never altered. Motion stops under prefers-reduced-motion. */}
-      <header className="relative overflow-hidden border-b border-color/40">
-        <div className="container mx-auto px-4 py-12 md:py-16 lg:py-20 lg:min-h-[calc(100svh-80px)] flex items-center">
-          <div className="grid w-full items-center gap-10 md:grid-cols-12 md:gap-x-8 md:gap-y-0 lg:gap-x-10 xl:gap-x-16">
+    <div className="ink-part-h">
+      <span className="ink-numeral" aria-hidden="true">
+        {numeral}
+      </span>
+      <h2 id={id}>
+        {title}
+        <span lang="ta" className="ink-part-ta">
+          {tamil}
+        </span>
+      </h2>
+      <p className="ink-kicker">{kicker}</p>
+    </div>
+  );
+}
 
-            {/* Phones: text → portrait → proof points. md+: text and proof points left, portrait right. */}
-            <div className="md:col-span-7 md:row-start-1 md:self-end">
-              <p className="inline-flex items-center gap-2 rounded-full border border-color bg-tertiary px-3.5 py-1.5 text-xs md:text-sm font-medium text-secondary">
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                Bengaluru, India
-              </p>
-
-              {/* One H1 that carries both the entity (name + role, for search) and the display line. */}
-              <h1 className="mt-6">
-                <span className="block text-sm md:text-base font-semibold tracking-wide text-secondary">
-                  Ajithkumar R — Full-Stack &amp; Applied AI Engineer
-                </span>
-                {/* Each sentence on its own line; sizes keep a sentence on one line from lg up. */}
-                <span className="mt-4 block font-playfair font-bold text-foreground leading-[1.12] text-[2.05rem] sm:text-[2.6rem] md:text-[2.15rem] lg:text-[2.6rem] xl:text-[3.3rem] 2xl:text-[3.9rem]">
-                  <span className="block">I build with logic.</span>
-                  <span className="block text-secondary">I write with feeling.</span>
-                  <span className="block">I make films with silence.</span>
-                </span>
-              </h1>
-
-              <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-secondary text-pretty">
-                I&apos;m Ajithkumar R — a Full-Stack &amp; Applied AI Engineer, a Tamil poet with five published books, and an independent filmmaker.
-              </p>
-
-              <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3">
-                <a
-                  href="#featured-portfolios"
-                  className="modern-btn inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-xl px-6 py-3 font-medium"
-                >
-                  Explore My Work
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <nav aria-label="Jump to a body of work" className="flex items-center gap-1 text-sm">
-                  {[
-                    { href: '/devfolio', label: 'Engineering' },
-                    { href: '/writer', label: 'Writing' },
-                    { href: '/filmmaker', label: 'Film' },
-                  ].map((l, i) => (
-                    <React.Fragment key={l.href}>
-                      {i > 0 && <span aria-hidden="true" className="text-[var(--text-muted)]">·</span>}
-                      <Link
-                        href={l.href}
-                        className="inline-flex min-h-[44px] items-center px-2 font-medium text-foreground underline-offset-4 decoration-[var(--border-color)] underline hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary rounded"
-                      >
-                        {l.label}
-                      </Link>
-                    </React.Fragment>
-                  ))}
-                </nav>
-              </div>
-
-            </div>
-
-            <div className="md:col-span-5 md:row-span-2 md:row-start-1 md:col-start-8 flex justify-center md:justify-end">
-              <figure className="hero-portrait relative w-[min(78vw,340px)] sm:w-[360px] md:w-full md:max-w-[420px]">
-                <div className="hero-portrait-glow" aria-hidden="true" />
-                <div className="hero-portrait-frame relative aspect-[5/6] overflow-hidden rounded-[1.75rem]">
-                  <div className="hero-kenburns absolute inset-0">
-                    <Image
-                      src="https://res.cloudinary.com/dk5p5vrwa/image/upload/v1741809430/techblog/ujikvc0er4tebs8mps0d.jpg"
-                      alt="Portrait of Ajithkumar R in a denim shirt against a dark background"
-                      fill
-                      sizes="(min-width: 1024px) 420px, (min-width: 768px) 40vw, (min-width: 640px) 360px, 78vw"
-                      className="object-cover"
-                      style={{ objectPosition: '52% 35%' }}
-                      priority
-                    />
-                  </div>
-                </div>
-              </figure>
-            </div>
-
-              {/* Three proof points instead of five overlapping badges. */}
-              <ul className="grid max-w-xl grid-cols-3 border-t border-color pt-5 text-left md:col-span-7 md:col-start-1 md:row-start-2 md:mt-10 md:self-start">
-                {[
-                  { k: '5', v: 'Published Tamil poetry books' },
-                  { k: 'AI', v: 'Applied AI & software engineering' },
-                  { k: 'Film', v: 'Independent filmmaking' },
-                ].map((p, i) => (
-                  <li key={p.k} className={i > 0 ? 'border-l border-color pl-4' : 'pr-4'}>
-                    <span className="block font-playfair text-2xl md:text-3xl font-bold text-foreground">{p.k}</span>
-                    <span className="mt-1 block text-xs md:text-sm leading-snug text-secondary">{p.v}</span>
-                  </li>
-                ))}
-              </ul>
+export default function HomePage({ archiveCount = "3,700+" }) {
+  return (
+    <div className="ink-home">
+      {/* Hero */}
+      <header className="ink-wrap ink-hero">
+        <div className="ink-hero-main">
+          <h1>
+            <span className="ink-hero-name">
+              Ajithkumar R, software engineer in Bengaluru
+            </span>
+            <span className="ink-hero-lines">
+              <span>I build software for a living.</span>
+              <span>I&rsquo;ve written poems since school.</span>
+              <span>I&rsquo;m learning to make films.</span>
+            </span>
+          </h1>
+          <p className="ink-hero-intro">
+            I work on applied AI and full-stack products. I started as a Tamil
+            writer, with five books of poems so far, and I&rsquo;m now writing
+            and directing my first short film.
+          </p>
+          <div className="ink-hero-ctas">
+            <Link href="/devfolio" className="ink-btn ink-btn-solid">
+              See my projects
+            </Link>
+            <a
+              href={LINKEDIN}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ink-btn"
+            >
+              Résumé on LinkedIn
+            </a>
           </div>
         </div>
+
+        <aside
+          className="ink-hero-margin"
+          aria-label="Portrait and credentials"
+        >
+          <div className="ink-duo ink-hero-portrait">
+            <Image
+              src={`${CLD}/v1741809430/techblog/ujikvc0er4tebs8mps0d.jpg`}
+              alt="Portrait of Ajithkumar R"
+              fill
+              priority
+              sizes="(min-width: 1024px) 300px, (min-width: 640px) 220px, 40vw"
+              className="object-cover"
+              style={{ objectPosition: "52% 30%" }}
+            />
+          </div>
+          <dl className="ink-creds">
+            <div>
+              <dt>Certified</dt>
+              <dd>Claude Certified Architect – Foundations</dd>
+            </div>
+            <div>
+              <dt>Awarded</dt>
+              <dd>GovTechThon, first prize</dd>
+            </div>
+            <div>
+              <dt>In print</dt>
+              <dd>Five books of Tamil poetry</dd>
+            </div>
+          </dl>
+        </aside>
       </header>
 
-      {/* SECTION 2: About Ajithkumar R. (Entity Definition & Disambiguation) */}
-      <section id="about-entity-section" className="py-16 md:py-20 border-b border-color/40 bg-card/30">
-        <div className="container mx-auto px-4 max-w-5xl">
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 text-accent-primary text-sm font-semibold tracking-wider uppercase">
-              <Sparkles className="w-4 h-4" />
-              <span>Profile</span>
-            </div>
-            <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground">
-              About Ajithkumar R — Engineer &amp; Tamil Writer
-            </h2>
-            <p className="text-lg text-secondary leading-relaxed">
-              Ajithkumar R is a full-stack and applied AI engineer based in Bengaluru, Karnataka, India, and an Anthropic Claude Certified Architect – Foundations (CCA-F). He builds web applications, APIs and AI-powered tools, and helped build the GovTechThon-winning MakkalNalamBot / SEVAI welfare-scheme chatbot. He is also a published Tamil poet with five books, whose poetry explores social justice, feminism, human vulnerability and the contradictions of everyday life, and he writes screenplays and develops independent films.
-            </p>
-            <div className="flex gap-4 pt-2">
-              <Link 
-                href="/about" 
-                className="text-accent-primary font-medium hover:underline inline-flex items-center gap-1.5"
-              >
-                Read full biography &amp; credentials
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
+      {/* Contents */}
+      <section
+        className="ink-wrap ink-contents"
+        aria-labelledby="contents-h"
+        id="featured-portfolios"
+      >
+        <h2 id="contents-h" className="ink-contents-h">
+          Contents
+        </h2>
+        <ol className="ink-toc">
+          <li>
+            <a href="#build">
+              <span className="ink-numeral">i.</span>
+              <span className="ink-toc-t">
+                Build<span lang="ta">உருவாக்கம்</span>
+                <small>
+                  What I do now: applied AI and full-stack engineering
+                </small>
+              </span>
+              <span className="ink-toc-c">6 projects</span>
+            </a>
+          </li>
+          <li>
+            <a href="#write">
+              <span className="ink-numeral">ii.</span>
+              <span className="ink-toc-t">
+                Write<span lang="ta">எழுத்து</span>
+                <small>Where I started: poems and stories since school</small>
+              </span>
+              <span className="ink-toc-c">5 books, {archiveCount} pieces</span>
+            </a>
+          </li>
+          <li>
+            <a href="#direct">
+              <span className="ink-numeral">iii.</span>
+              <span className="ink-toc-t">
+                Direct<span lang="ta">இயக்கம்</span>
+                <small>
+                  Where I&rsquo;m going: a short film and a feature screenplay
+                </small>
+              </span>
+              <span className="ink-toc-c">2 in development</span>
+            </a>
+          </li>
+        </ol>
       </section>
 
-      {/* SECTION 2.5: Featured Portfolios & Works (Quick Link Previews) */}
-      <section id="featured-portfolios" aria-labelledby="two-tracks-heading" className="py-14 border-b border-color/40 bg-background/50">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="mb-8 max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-secondary">Two ways in</p>
-            <h2 id="two-tracks-heading" className="mt-2 font-playfair text-2xl md:text-3xl font-bold text-foreground text-balance">
-              Building useful technology. Telling human stories.
-            </h2>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-2">
-            {[
-              {
-                key: 'tech',
-                icon: Code2,
-                title: 'Technology & AI',
-                body: 'Full-stack products, LLM features built with Claude, and public-interest technology such as the award-winning SEVAI welfare chatbot.',
-                cta: { href: '/devfolio', label: 'Explore engineering work' },
-                links: [
-                  { href: '/devfolio', label: 'DevFolio', hint: 'Projects & case studies' },
-                  { href: '/blog', label: 'Blog', hint: 'Technical writing' },
-                  { href: '/about', label: 'About', hint: 'Experience & CCA-F certification' },
-                ],
-              },
-              {
-                key: 'arts',
-                icon: PenTool,
-                title: 'Writing & Cinema',
-                body: `Five published Tamil poetry books, ${archiveCount} poems, stories and essays on Quill, original screenplays and independent film.`,
-                cta: { href: '/writer', label: 'Explore writing & cinema' },
-                links: [
-                  { href: '/quill', label: 'Quill', hint: 'Read the archive' },
-                  { href: '/books', label: 'Books', hint: 'Five published collections' },
-                  { href: '/screenwriter', label: 'Screenwriter', hint: 'Treatments in development' },
-                  { href: '/filmmaker', label: 'Filmmaker', hint: 'Directorial work' },
-                ],
-              },
-            ].map(({ key, icon: Icon, title, body, cta, links }) => (
-              <article key={key} className="modern-card !p-6 md:!p-8 rounded-2xl flex flex-col">
-                <div className="flex items-center gap-3">
-                  <span className="p-2.5 rounded-xl bg-tertiary text-accent-primary" aria-hidden="true">
-                    <Icon className="w-5 h-5" />
-                  </span>
-                  <h3 className="font-playfair text-xl md:text-2xl font-bold text-foreground">{title}</h3>
-                </div>
-                <p className="mt-4 text-sm md:text-base text-secondary leading-relaxed">{body}</p>
-                <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {links.map((l) => (
-                    <li key={l.href}>
-                      <Link
-                        href={l.href}
-                        className="flex min-h-[48px] flex-col justify-center rounded-lg border border-color px-3 py-2 hover:bg-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
-                      >
-                        <span className="text-sm font-medium text-foreground">{l.label}</span>
-                        <span className="text-xs text-secondary">{l.hint}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href={cta.href}
-                  className="mt-6 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-foreground hover:underline underline-offset-4"
-                >
-                  {cta.label}
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 2.6: Technology & Software Engineering (engineer-first positioning) */}
-      <section className="py-16 md:py-20 border-b border-color/40">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 text-accent-primary text-sm font-semibold tracking-wider uppercase">
-                <Code2 className="w-4 h-4" />
-                <span>Software Engineering &amp; AI</span>
-              </div>
-              <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground">
-                Full-Stack &amp; Applied AI Engineer
-              </h2>
-              <p className="text-lg text-secondary leading-relaxed">
-                Ajithkumar R builds scalable web applications, APIs and AI-powered systems with TypeScript, Next.js, React, Node.js and MongoDB, and designs LLM features and agent workflows with Anthropic&apos;s Claude, bringing a writer&apos;s care for language to how software explains itself.
-              </p>
-              <div className="space-y-3">
-                <div className="p-4 rounded-xl modern-card space-y-1">
-                  <h3 className="font-bold text-foreground flex items-center gap-2">
-                    <Award className="w-4 h-4 text-accent-primary" />
-                    Claude Certified Architect – Foundations (CCA-F)
-                  </h3>
-                  <p className="text-sm text-secondary">
-                    Certified by Anthropic on first attempt. Creator of{' '}
-                    <a href="https://claude.ajithkumarr.com/" target="_blank" rel="noopener noreferrer" className="text-accent-primary font-medium hover:underline">
-                      Claude Cert Prep
-                    </a>, an open scenario-based architecture platform for engineers.
-                  </p>
-                </div>
-                <div className="p-4 rounded-xl modern-card space-y-1">
-                  <h3 className="font-bold text-foreground flex items-center gap-2">
-                    <Award className="w-4 h-4 text-accent-primary" />
-                    GovTechThon First Prize Winner
-                  </h3>
-                  <p className="text-sm text-secondary">
-                    Helped build MakkalNalamBot / SEVAI, India&apos;s first WhatsApp bot for government welfare schemes, and took it from the hackathon prototype to production (reported by The Hindu &amp; The New Indian Express).
-                  </p>
-                </div>
-              </div>
-              <div>
-                <Link
-                  href="/devfolio"
-                  className="modern-btn-secondary inline-flex items-center gap-2 px-6 py-3 rounded-xl hover:-translate-y-1 transition-all"
-                >
-                  Explore Developer Portfolio
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 space-y-4">
-              <div className="modern-card p-6 rounded-2xl space-y-4">
-                <h3 className="font-playfair text-xl font-bold text-foreground">Core Tech Stack</h3>
-                <div className="flex flex-wrap gap-2">
-                  {['React.js', 'Next.js', 'Node.js', 'Express.js', 'MongoDB', 'TypeScript', 'Tailwind CSS', 'REST APIs', 'Claude AI / Anthropic', 'System Architecture', 'Git'].map((tech) => (
-                    <span key={tech} className="px-3 py-1.5 rounded-lg bg-tertiary text-foreground text-xs font-medium border border-color">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <div className="pt-4 border-t border-color/40 text-xs text-secondary leading-relaxed">
-                  Focusing on scalable architectures, intuitive user experience, and meaningful public-interest digital tools.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: Tamil Writer & Published Author */}
-      <section className="py-16 md:py-20 border-b border-color/40">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 text-accent-primary text-sm font-semibold tracking-wider uppercase">
-                <PenTool className="w-4 h-4" />
-                <span>Tamil Literature &amp; Poetry</span>
-              </div>
-              <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground">
-                Tamil Writer &amp; Published Author (அஜித்குமார் எழுத்தாளர்)
-              </h2>
-              <p className="text-lg text-secondary leading-relaxed">
-                As a published Tamil author, Ajithkumar R writes poetry, essays, short stories, and song lyrics that challenge conventional norms and pay close attention to the human condition. His writing engages deeply with feminist perspectives, systemic social equality, love without ownership, and quiet psychological truths.
-              </p>
-              <div className="grid sm:grid-cols-2 gap-4 pt-2">
-                <div className="p-4 rounded-xl modern-card space-y-2">
-                  <h3 className="font-bold text-foreground">Poetry &amp; Social Realism</h3>
-                  <p className="text-sm text-secondary">
-                    Five published collections of modern verse addressing societal hypocrisies, human relationships, and emotional honesty.
-                  </p>
-                </div>
-                <div className="p-4 rounded-xl modern-card space-y-2">
-                  <h3 className="font-bold text-foreground">Essays &amp; Short Stories</h3>
-                  <p className="text-sm text-secondary">
-                    Reflective prose and narratives exploring contemporary Tamil life, identity, and personal philosophies.
-                  </p>
-                </div>
-              </div>
-              <div className="pt-2">
-                <Link
-                  href="/writer"
-                  className="modern-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl hover:-translate-y-1 transition-all"
-                >
-                  Explore Writer Portfolio &amp; Philosophy
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 space-y-4">
-              <div className="modern-card p-6 rounded-2xl space-y-4">
-                <h3 className="font-playfair text-xl font-bold text-foreground">Literary Highlights</h3>
-                <ul className="space-y-3 text-sm text-secondary">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-accent-primary shrink-0 mt-0.5" />
-                    <span><strong>5 Published Books:</strong> Published with recognized Tamil literary houses including Magizhini, Ezhuthu, Naadodi, Karangal, and Vijaya Pathippagam.</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-accent-primary shrink-0 mt-0.5" />
-                    <span><strong>Online Archive (Quill):</strong> An open archive of {archiveCount} poems, stories, essays and reflections.</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-accent-primary shrink-0 mt-0.5" />
-                    <span><strong>Musical Collaborations:</strong> Lyricist for original Tamil musical compositions including நாளும் புதிது, தாலாட்டு, and அன்பின் கீர்த்தனை.</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: Published Poetry Books */}
-      <section className="py-16 md:py-20 border-b border-color/40 bg-card/20">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-            <div className="inline-flex items-center gap-2 text-accent-primary text-sm font-semibold tracking-wider uppercase">
-              <BookOpen className="w-4 h-4" />
-              <span>Published Literary Bibliography</span>
-            </div>
-            <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground">
-              Published Tamil Poetry Books
-            </h2>
-            <p className="text-secondary text-base md:text-lg">
-              Explore the five published Tamil poetry books authored by Ajithkumar R, traversing love, existential loneliness, feminism, and social justice.
-            </p>
-          </div>
-
-          {/* Phones: a swipeable row (5 stacked covers were ~3,000px of scrolling); sm+: grid. */}
-          <div
-            className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3"
-            aria-label="Published books"
-            role="list"
-          >
-            {publishedBooks.map((book) => (
-              <article key={book.slug} role="listitem" className="modern-card w-[78%] shrink-0 snap-start sm:w-auto rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-card-hover transition-all group">
-                <div>
-                  <div className="relative w-full aspect-[3/4] bg-tertiary overflow-hidden">
-                    <Image
-                      src={book.cover}
-                      alt={`${book.titleTamil} (${book.transliteration}) — Poetry Book by Ajithkumar R`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-background/80 backdrop-blur-sm text-xs font-semibold text-foreground">
-                      {book.year}
-                    </div>
-                  </div>
-                  <div className="p-5 space-y-2">
-                    <div className="text-xs font-medium text-accent-primary">
-                      {book.publisher}
-                    </div>
-                    <h3 className="font-playfair text-xl font-bold text-foreground group-hover:text-accent-primary transition-colors">
-                      {book.titleTamil}
-                    </h3>
-                    <p className="text-xs text-secondary-500 font-mono italic">
-                      {book.transliteration}
-                    </p>
-                    <p className="text-sm text-secondary line-clamp-3 pt-1">
-                      {book.description}
-                    </p>
-                  </div>
-                </div>
-                <div className="p-5 pt-0 flex items-center justify-between gap-2 border-t border-color/30 mt-4">
-                  <Link
-                    href={`/spotlight/${encodeURIComponent(book.slug)}`}
-                    className="text-xs font-semibold text-accent-primary hover:underline inline-flex items-center gap-1"
-                  >
-                    View Details
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                  {book.amazon && (
-                    <a
-                      href={book.amazon}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs text-secondary hover:text-foreground inline-flex items-center gap-1"
-                    >
-                      Amazon <ExternalLink className="w-3 h-3" />
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="text-center mt-10">
-            <Link
-              href="/books"
-              className="modern-btn-secondary inline-flex items-center gap-2 px-6 py-3 rounded-xl hover:-translate-y-1 transition-all"
-            >
-              Browse Complete Books Portfolio
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5: Screenwriter & Story Writer */}
-      <section className="py-16 md:py-20 border-b border-color/40">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5 space-y-4">
-              <div className="modern-card p-6 md:p-8 rounded-2xl space-y-4 bg-tertiary/40">
-                <Clapperboard className="w-8 h-8 text-accent-primary" />
-                <h3 className="font-playfair text-2xl font-bold text-foreground">
-                  Storytelling Philosophy
-                </h3>
-                <p className="text-sm text-secondary leading-relaxed">
-                  &ldquo;A compelling screenplay does not begin with spectacle — it begins with an honest conflict, unvarnished human vulnerability, and characters whose desires collide with their moral convictions.&rdquo;
-                </p>
-                <div className="pt-2 border-t border-color/40 text-xs text-secondary space-y-1">
-                  <div><strong>Focus Areas:</strong> Character Arcs, Moral Dilemmas, Dialogue Realism</div>
-                  <div><strong>Language:</strong> Tamil (Tamil Nadu Cultural Grounding)</div>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 text-accent-primary text-sm font-semibold tracking-wider uppercase">
-                <FileText className="w-4 h-4" />
-                <span>Screenplay &amp; Narrative Craft</span>
-              </div>
-              <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground">
-                Screenwriter &amp; Story Writer (அஜித்குமார் திரைக்கதை எழுத்தாளர்)
-              </h2>
-              <p className="text-lg text-secondary leading-relaxed">
-                Transitioning literary insight onto the cinematic canvas, Ajithkumar R develops original story concepts, treatments, and screenplays. His writing focuses on realistic conversational rhythms, socio-political undercurrents, and emotionally resonant narratives set across Tamil Nadu.
-              </p>
-              <div className="space-y-3 text-sm text-secondary">
-                <div className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-accent-primary shrink-0 mt-0.5" />
-                  <span><strong>Social Drama &amp; Realism:</strong> Stories exploring personal struggles against rigid societal expectations.</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-accent-primary shrink-0 mt-0.5" />
-                  <span><strong>Psychological &amp; Relationship Dramas:</strong> Examining silence, guilt, intimacy, and unspoken tensions.</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-accent-primary shrink-0 mt-0.5" />
-                  <span><strong>Short &amp; Feature Scripts:</strong> Developing structured treatments and full-length drafts ready for collaborative review.</span>
-                </div>
-              </div>
-              <div className="pt-2">
-                <Link
-                  href="/screenwriter"
-                  className="modern-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl hover:-translate-y-1 transition-all"
-                >
-                  View Screenwriter Portfolio
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 6: Filmmaking & Directorial Pursuits */}
-      <section className="py-16 md:py-20 border-b border-color/40 bg-card/20">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 text-accent-primary text-sm font-semibold tracking-wider uppercase">
-                <Film className="w-4 h-4" />
-                <span>Direction &amp; Visual Cinema</span>
-              </div>
-              <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground">
-                Filmmaking &amp; Directorial Pursuits (அஜித்குமார் இயக்குநர்)
-              </h2>
-              <p className="text-lg text-secondary leading-relaxed">
-                Ajithkumar R approaches filmmaking as an extension of poetic observation: how framing, lighting, pauses, and soundscapes reveal truths that words cannot utter. His directorial pursuits are focused on independent cinema development, exploring human struggles with emotional authenticity.
-              </p>
-              <div className="p-4 rounded-xl bg-tertiary/40 border border-color text-sm text-secondary">
-                <strong className="text-foreground">Transparency on Projects:</strong> Rather than claiming commercial film credits that do not exist, Ajithkumar is actively developing independent projects, short films, and feature treatments. He welcomes collaborations with producers, directors of photography, and independent crews.
-              </div>
-              <div className="pt-2">
-                <Link
-                  href="/filmmaker"
-                  className="modern-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl hover:-translate-y-1 transition-all"
-                >
-                  Explore Directorial Vision &amp; Projects
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 space-y-4">
-              <div className="modern-card p-6 rounded-2xl space-y-4">
-                <h3 className="font-playfair text-xl font-bold text-foreground">Directorial Pillars</h3>
-                <div className="space-y-3 text-sm text-secondary">
-                  <div>
-                    <h4 className="font-bold text-foreground">1. Visual Poetics</h4>
-                    <p>Using imagery, spatial framing, and lighting to echo the emotional state of characters.</p>
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-foreground">2. Authentic Dialogue</h4>
-                    <p>Rooted in real Tamil dialects and cultural nuances, avoiding synthetic exposition.</p>
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-foreground">3. Social Sensitivity</h4>
-                    <p>Treating complex human experiences and marginal voices with dignity and depth.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 7: Film Projects & Creative Work in Development */}
-      <section className="py-16 md:py-20 border-b border-color/40">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-            <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground">
-              Film Projects &amp; Creative Works in Development
-            </h2>
-            <p className="text-secondary text-base md:text-lg">
-              Current narrative treatments, short-film concepts, and original feature-length screenplays currently being crafted.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="modern-card p-6 rounded-2xl space-y-3 flex flex-col justify-between">
-              <div>
-                <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-accent-primary/10 text-accent-primary">
-                  Feature Screenplay Treatment
-                </span>
-                <h3 className="font-playfair text-xl font-bold text-foreground mt-3">
-                  The Burden of Silence (மௌனத்தின் பாரம்)
-                </h3>
-                <p className="text-sm text-secondary mt-2">
-                  A character-driven family drama exploring generational communication gaps, emotional inheritance, and personal redemption in an urban Tamil household.
-                </p>
-              </div>
-              <div className="text-xs text-secondary-500 pt-3 border-t border-color/40">
-                Status: Script Draft Complete · Open for Producer Discussion
-              </div>
-            </div>
-
-            <div className="modern-card p-6 rounded-2xl space-y-3 flex flex-col justify-between">
-              <div>
-                <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-accent-primary/10 text-accent-primary">
-                  Independent Short Film
-                </span>
-                <h3 className="font-playfair text-xl font-bold text-foreground mt-3">
-                  Antenna on the Wall (சுவர் மீதொரு ஆண்டெனா)
-                </h3>
-                <p className="text-sm text-secondary mt-2">
-                  A poetic short film narrative adapted from themes of existential isolation in modern small towns, focusing on one man&apos;s daily relationship with memory.
-                </p>
-              </div>
-              <div className="text-xs text-secondary-500 pt-3 border-t border-color/40">
-                Status: Pre-Production &amp; Location Scouting
-              </div>
-            </div>
-
-            <div className="modern-card p-6 rounded-2xl space-y-3 flex flex-col justify-between">
-              <div>
-                <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-accent-primary/10 text-accent-primary">
-                  Musical Short / Visual Poem
-                </span>
-                <h3 className="font-playfair text-xl font-bold text-foreground mt-3">
-                  Nalum Puthithu Visual Journey (நாளும் புதிது)
-                </h3>
-                <p className="text-sm text-secondary mt-2">
-                  A visual music poetry piece combining original lyric composition with evocative cinematography exploring dawn, hope, and new beginnings.
-                </p>
-              </div>
-              <div className="text-xs text-secondary-500 pt-3 border-t border-color/40">
-                Status: Musical Track Released · Visual Treatment in Progress
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 8: Selected Writing and Literary Publications (Quill Highlight) */}
-      <section className="py-16 md:py-20 border-b border-color/40 bg-card/20">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center gap-2 text-accent-primary text-sm font-semibold tracking-wider uppercase">
-                <BookOpen className="w-4 h-4" />
-                <span>The Quill Writing Archive</span>
-              </div>
-              <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground">
-                Selected Writings, Poems &amp; Philosophical Essays
-              </h2>
-              <p className="text-secondary text-base md:text-lg leading-relaxed">
-                Browse through an extensive, searchable digital collection of Tamil poetry, philosophical writeups, social critiques, and reflective verses published directly by Ajithkumar R.
-              </p>
-              <div className="flex flex-wrap gap-2 pt-2">
-                {['Philosophy (தத்துவம்)', 'Poem (கவிதை)', 'Article (கட்டுரை)', 'Short Story', 'Social Realism', 'Love & Loneliness'].map((tag) => (
-                  <span key={tag} className="px-3 py-1 rounded-full text-xs bg-tertiary text-foreground border border-color">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="lg:col-span-4 text-lg-right">
-              <Link
-                href="/quill"
-                className="modern-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl hover:-translate-y-1 transition-all"
-              >
-                Read All Writings on Quill
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 10: Latest Articles and Updates */}
-      <section className="py-16 md:py-20 border-b border-color/40 bg-card/20">
-        <div className="container mx-auto px-4 max-w-6xl">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
-            <div>
-              <div className="inline-flex items-center gap-2 text-accent-primary text-sm font-semibold tracking-wider uppercase">
-                <FileText className="w-4 h-4" />
-                <span>Knowledge &amp; Essays</span>
-              </div>
-              <h2 className="font-playfair text-3xl md:text-4xl font-bold text-foreground mt-2">
-                Latest Articles, Technical &amp; Literary Insights
-              </h2>
-            </div>
-            <Link
-              href="/blog"
-              className="text-accent-primary font-medium hover:underline inline-flex items-center gap-1.5"
-            >
-              Browse all articles
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            <Link href="/blog/react-useeffect-the-complete-guide-to-dos-and-donts" className="modern-card p-6 rounded-2xl hover:shadow-card-hover transition-all group block">
-              <span className="text-xs text-accent-primary font-semibold">Technical Architecture</span>
-              <h3 className="font-playfair text-lg font-bold text-foreground mt-2 group-hover:text-accent-primary transition-colors">
-                React useEffect: The Complete Guide to Do&apos;s and Don&apos;ts
-              </h3>
-              <p className="text-sm text-secondary mt-2 line-clamp-3">
-                Comprehensive guide to mastering lifecycle management and side effects in modern React applications.
-              </p>
-            </Link>
-
-            <Link href="/blog/building-makkalnalambot-revolutionizing-government-scheme-access-with-whatsapp" className="modern-card p-6 rounded-2xl hover:shadow-card-hover transition-all group block">
-              <span className="text-xs text-accent-primary font-semibold">Public-Interest Tech</span>
-              <h3 className="font-playfair text-lg font-bold text-foreground mt-2 group-hover:text-accent-primary transition-colors">
-                Building MakkalNalamBot: Welfare Scheme Access via WhatsApp
-              </h3>
-              <p className="text-sm text-secondary mt-2 line-clamp-3">
-                The engineering and social impact story behind our award-winning GovTechThon project in Tamil Nadu.
-              </p>
-            </Link>
-
-            <Link href="/quill" className="modern-card p-6 rounded-2xl hover:shadow-card-hover transition-all group block">
-              <span className="text-xs text-accent-primary font-semibold">Literary Philosophy</span>
-              <h3 className="font-playfair text-lg font-bold text-foreground mt-2 group-hover:text-accent-primary transition-colors">
-                தனிமையின் பேரெல்லைகள் (Boundaries of Solitude)
-              </h3>
-              <p className="text-sm text-secondary mt-2 line-clamp-3">
-                Reflections on creative solitude, internal observation, and how silence nurtures the written word.
-              </p>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 11: Contact & Creative Collaboration */}
-      <section className="py-20 md:py-24">
-        <div className="container mx-auto px-4 max-w-4xl text-center space-y-6">
-          <h2 className="font-playfair text-3xl md:text-5xl font-bold text-foreground">
-            Let&apos;s Connect and Create Together
-          </h2>
-          <p className="text-lg md:text-xl text-secondary max-w-2xl mx-auto leading-relaxed">
-            Whether you are looking to collaborate on independent screenplays, literary poetry readings, Tamil film projects, or software architecture, I welcome thoughtful conversations.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4 pt-4">
-            <button
-              onClick={openContactForm}
-              className="modern-btn inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-base hover:-translate-y-1 transition-all shadow-lg"
-            >
-              Get in Touch
-              <ArrowRight className="w-5 h-5" />
-            </button>
-            <Link
-              href="/about"
-              className="modern-btn-secondary inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-base hover:-translate-y-1 transition-all"
-            >
-              Learn More About Me
-            </Link>
-          </div>
-          <div className="pt-6 text-sm text-secondary-500">
-            Based in Bengaluru, Karnataka, India · Available for global and regional collaborations
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Form Modal */}
-      {contactFormMounted && (
-        <ContactForm
-          isOpen={isContactFormOpen}
-          onClose={() => setIsContactFormOpen(false)}
+      {/* i. Build */}
+      <section
+        id="build"
+        className="ink-wrap ink-part"
+        aria-labelledby="build-h"
+      >
+        <PartHeading
+          id="build-h"
+          numeral="i."
+          title="Build"
+          tamil="உருவாக்கம்"
+          kicker="What I do now. Products I designed and shipped, and my part in each."
         />
-      )}
-    </>
+        <ol className="ink-index">
+          {PROJECTS.map((p) => (
+            <li key={p.slug}>
+              <Link href={`/devfolio/${p.slug}`} className="ink-index-link">
+                <h3>
+                  {p.title}
+                  <small>{p.note}</small>
+                </h3>
+                <p>{p.body}</p>
+              </Link>
+            </li>
+          ))}
+        </ol>
+        <div className="ink-part-foot">
+          <Link href="/devfolio" className="ink-btn ink-btn-solid">
+            All projects
+          </Link>
+          <Link href="/blog" className="ink-btn">
+            Engineering notes
+          </Link>
+        </div>
+      </section>
+
+      {/* ii. Write */}
+      <section
+        id="write"
+        className="ink-wrap ink-part"
+        aria-labelledby="write-h"
+      >
+        <PartHeading
+          id="write-h"
+          numeral="ii."
+          title="Write"
+          tamil="எழுத்து"
+          kicker="Where I started. Five books in print; everything else is in the Quill archive."
+        />
+        <p className="ink-lede">
+          I&rsquo;ve written since school: poems first, then stories, essays and
+          letters, almost all of it in Tamil.
+        </p>
+        <ul className="ink-shelf" aria-label="Published books">
+          {BOOKS.map((b) => (
+            <li key={b.slug}>
+              <Link
+                href={`/spotlight/${encodeURIComponent(b.slug)}`}
+                className="ink-book"
+              >
+                <span className="ink-book-cover">
+                  <Image
+                    src={cover(b.img)}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 190px, 40vw"
+                    className="object-cover"
+                  />
+                </span>
+                <span lang="ta" className="ink-book-t">
+                  {b.title}
+                </span>
+                <span className="ink-book-y">{b.year}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="ink-part-foot">
+          <Link href="/quill" className="ink-btn ink-btn-solid">
+            Read the archive
+          </Link>
+          <Link href="/books" className="ink-btn">
+            About the books
+          </Link>
+        </div>
+      </section>
+
+      {/* iii. Direct */}
+      <section
+        id="direct"
+        className="ink-wrap ink-part"
+        aria-labelledby="direct-h"
+      >
+        <PartHeading
+          id="direct-h"
+          numeral="iii."
+          title="Direct"
+          tamil="இயக்கம்"
+          kicker="Where I'm going. Both projects are in development; each shows my role and its real stage."
+        />
+        <div className="ink-films">
+          <article className="ink-film">
+            <div className="ink-duo ink-film-still">
+              <Image
+                src={`${CLD}/youtube_songs/db4kyg5msvxiy4enkvjq.png`}
+                alt="Frame from my lyric video: two people at a seaside railing"
+                fill
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <h3>
+              Antenna on the Wall<span lang="ta">சுவர் மீதொரு ஆண்டெனா</span>
+            </h3>
+            <p>
+              A short film about one man&rsquo;s loneliness in a small town.
+            </p>
+            <dl>
+              <dt>Role</dt>
+              <dd>Writer and director</dd>
+              <dt>Stage</dt>
+              <dd>Pre-production: locations and casting</dd>
+            </dl>
+          </article>
+          <article className="ink-film">
+            <div className="ink-duo ink-film-still">
+              <Image
+                src={`${CLD}/youtube_songs/jilq54jvngutbkw1ps4z.png`}
+                alt="Frame from my lyric video: hills behind a line of palms"
+                fill
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <h3>
+              The Burden of Silence<span lang="ta">மௌனத்தின் பாரம்</span>
+            </h3>
+            <p>A family drama about what goes unsaid.</p>
+            <dl>
+              <dt>Role</dt>
+              <dd>Screenwriter</dd>
+              <dt>Stage</dt>
+              <dd>Treatment and visual style guide ready</dd>
+            </dl>
+          </article>
+        </div>
+        <div className="ink-part-foot">
+          <Link href="/filmmaker" className="ink-btn ink-btn-solid">
+            Film work
+          </Link>
+          <Link href="/screenwriter" className="ink-btn">
+            Screenplays
+          </Link>
+        </div>
+      </section>
+    </div>
   );
 }

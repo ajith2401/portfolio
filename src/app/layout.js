@@ -3,10 +3,9 @@ import { safeJsonLd } from '@/lib/content-contract/structured-data';
 import { getSiteUrl } from "@/lib/public/site.js";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme/themeProvider";
-import { Great_Vibes, Playfair_Display, Merriweather, DM_Sans, Work_Sans } from 'next/font/google';
+import { inkSerif, inkTamil } from './fonts';
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import BackgroundVectors from "@/components/layout/BackgroundVectors";
 import { Toaster } from 'react-hot-toast';
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import OfflineNotice from "@/components/ui/OfflineNotice";
@@ -14,41 +13,6 @@ import { Providers } from "./providers";
 import { Analytics } from "@vercel/analytics/react"
 import ReduxProvider from '@/components/providers/ReduxProvider'
 import SubscriptionModal from "@/components/ui/form/SubscriptionModal";
-// Initialize the fonts
-const merriweather = Merriweather({
-  subsets: ['latin'],
-  variable: '--font-merriweather',
-  weight: ['300', '400', '700', '900'],
-  display: 'swap',
-});
-
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  variable: '--font-dm-sans',
-  display: 'swap',
-});
-
-const workSans = Work_Sans({
-  subsets: ['latin'],
-  variable: '--font-work-sans',
-  display: 'swap',
-});
-
-const greatVibes = Great_Vibes({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-great-vibes',
-  display: 'swap', 
-});
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-playfair',
-  display: 'swap',
-});
-
-
 export const metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
@@ -147,13 +111,7 @@ export default function RootLayout({ children }) {
     <html 
       lang="en" 
       suppressHydrationWarning
-      className={`
-        ${greatVibes.variable} 
-        ${playfair.variable}
-        ${merriweather.variable}
-        ${dmSans.variable}
-        ${workSans.variable}
-      `}
+      className={`${inkSerif.variable} ${inkTamil.variable}`}
     >
       <head>
         {/* Apply the saved (or system) theme before first paint. ThemeProvider only sets it after
@@ -188,8 +146,8 @@ export default function RootLayout({ children }) {
         
         {/* Enhanced Mobile SEO Meta Tags */}
         <meta name="format-detection" content="telephone=no" />
-        <meta name="theme-color" content="#7c3aed" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#8b5cf6" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#0d1433" media="(prefers-color-scheme: dark)" />
         <meta name="color-scheme" content="light dark" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="HandheldFriendly" content="True" />
@@ -206,9 +164,8 @@ export default function RootLayout({ children }) {
         
         {/* Critical CSS will be inlined */}
         <style dangerouslySetInnerHTML={{__html: `
-          html { font-family: system-ui, -apple-system, sans-serif; }
-          body { margin: 0; background: linear-gradient(135deg, #f0e7f6ff 0%, #ffffffff 100%, #e1b5faff 100%); }
-          [data-theme='dark'] body { background: linear-gradient(135deg, #0a0f1c 0%, #1e293b 40%, #2d3748 80%, #4a5568 100%); }
+          body { margin: 0; background: #fbfbf9; color: #1b2c7a; }
+          [data-theme='dark'] body { background: #0d1433; color: #e8ebf7; }
         `}} />
                 {/* Canonical Person schema */}
         <script
@@ -378,7 +335,6 @@ export default function RootLayout({ children }) {
             }}
           />
 
-          <BackgroundVectors />
           <header>
             <Navbar />
           </header>
@@ -386,7 +342,6 @@ export default function RootLayout({ children }) {
           <main id="main-content" className="w-full" role="main" aria-label="Main content">
             <Providers>{children}</Providers>
           </main>
-          <div className="w-full h-px bg-decorative-line opacity-20 my-6" role="separator" aria-hidden="true"></div>
           <Footer />
           <SubscriptionModal />
 

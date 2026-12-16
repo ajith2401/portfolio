@@ -40,8 +40,8 @@ const BackButtonWithParams = () => {
 
   return (
     <div className="py-4 sm:py-6 md:py-8">
-      <button type="button" onClick={handleBack} className="inline-flex items-center text-xs sm:text-sm hover:text-primary min-h-11">
-        <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4 mr-2" aria-hidden="true" />
+      <button type="button" onClick={handleBack} className="ink-back">
+        <ArrowLeft className="w-4 h-4" aria-hidden="true" />
         Back to Writings
       </button>
     </div>
@@ -59,8 +59,8 @@ const formatDate = (dateString) => {
 const RelatedWorks = ({ related }) => {
   if (!related?.length) return null;
   return (
-    <section className="mb-8 md:mb-16 mt-16 md:mt-28" aria-labelledby="related-heading">
-      <h2 id="related-heading" className="text-2xl md:text-4xl lg:text-5xl font-bold mb-6 sm:mb-8">You Might Also Like</h2>
+    <section className="mb-8 md:mb-16 mt-12" aria-labelledby="related-heading">
+      <h2 id="related-heading" className="ink-section-h">You Might Also Like</h2>
       <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 list-none p-0">
         {related.map((w) => (
           <li key={w.id}>
@@ -101,7 +101,7 @@ export default function WritingDetailClient({ writing, quillId, headings = [], r
 
   return (
     <div className={`min-h-screen text-foreground tamil-quill not-dark-black ${notoSerifTamil.variable} ${notoSansTamil.variable}`}>
-      <div className="container mx-auto px-4 md:px-6 lg:px-8">
+      <div className="ink-wrap">
         {isMounted ? (
           <Suspense fallback={<div className="py-4 sm:py-6 md:py-8" />}>
             <BackButtonWithParams />
@@ -118,10 +118,10 @@ export default function WritingDetailClient({ writing, quillId, headings = [], r
 
         <ReaderShell headings={headings} lang={lang}>{children}</ReaderShell>
 
-        <div className="w-full border-b border-dashed border-[#949494] opacity-50 my-8 md:my-12" />
+        <div className="w-full border-b border-color my-12 md:my-16" />
 
-        <section className="mb-8 md:mb-14 mt-16 md:mt-36" aria-labelledby="reviews-heading">
-          <h2 id="reviews-heading" className="text-2xl md:text-4xl lg:text-5xl font-bold mb-6 sm:mb-8">Words About My Words</h2>
+        <section className="mb-8 md:mb-14 mt-12" aria-labelledby="reviews-heading">
+          <h2 id="reviews-heading" className="ink-section-h">Words About My Words</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {comments.length > 0 ? comments.slice(0, 3).map((comment, index) => (
               <WordCard
@@ -132,14 +132,14 @@ export default function WritingDetailClient({ writing, quillId, headings = [], r
                 date={formatDate(comment.createdAt)}
               />
             )) : (
-              <p className="text-gray-500">No comments yet.</p>
+              <p className="text-[var(--text-muted)]">No comments yet.</p>
             )}
           </div>
         </section>
 
         <RatingForm contentType="Writing" contentId={quillId} />
 
-        <div className="w-full border-b border-dashed border-[#949494] opacity-50 my-8 md:my-12" />
+        <div className="w-full border-b border-color my-12 md:my-16" />
 
         <RelatedWorks related={related} />
       </div>

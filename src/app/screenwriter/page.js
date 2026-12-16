@@ -14,6 +14,7 @@ import {
   Compass
 } from 'lucide-react';
 import SectionBreadcrumb from '@/components/schema/SectionBreadcrumb';
+import InkFilmFrame from '@/components/ink/InkFilmFrame';
 
 export const metadata = {
   title: { absolute: "Ajithkumar R — Tamil Screenwriter & Story Writer (அஜித்குமார் திரைக்கதை எழுத்தாளர்)" },
@@ -117,7 +118,7 @@ export default function ScreenwriterPage() {
   };
 
   return (
-    <main className="min-h-screen py-12 md:py-16">
+    <main className="ink-inner min-h-screen py-12 md:py-16">
       <SectionBreadcrumb path="/screenwriter" name="Screenwriter" />
       <script
         type="application/ld+json"
@@ -162,6 +163,15 @@ export default function ScreenwriterPage() {
             </span>
           </div>
         </header>
+
+        <div className="mb-14">
+          <InkFilmFrame
+            src="https://res.cloudinary.com/dk5p5vrwa/image/upload/youtube_songs/jilq54jvngutbkw1ps4z.png"
+            alt="Frame from my lyric video: hills behind palms, with the credit 'Lyricist: R. Ajithkumar' in Tamil"
+            credit="From one of my lyric videos"
+            priority
+          />
+        </div>
 
         {/* Section: Screenwriting Approach & Philosophy */}
         <section className="mb-16 border-t border-color/40 pt-10 space-y-6">

@@ -248,12 +248,12 @@ export default async function TechBlogPage(props) {
           <h1 className="text-2xl font-bold mb-4">
             Technical Blog - Temporarily Unavailable
           </h1>
-          <p className="text-gray-600 mb-8">
+          <p className="text-[var(--text-secondary)] mb-8">
             We&lsquo;re experiencing technical difficulties. Please try again later.
           </p>
           <Link 
             href="/" 
-            className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+            className="bg-[var(--text-primary)] text-[var(--bg-primary)] px-6 py-3 rounded-lg hover:bg-[var(--text-primary)] transition-colors"
           >
             Return Home
           </Link>

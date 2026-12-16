@@ -4,6 +4,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import InkPageHeader from '@/components/ink/InkPageHeader';
 import { ArrowLeft, Search } from 'lucide-react';
 import { useGetTechBlogsQuery } from '@/services/api';
 import { getSafeUrl } from '@/utils/slugGenerator';
@@ -65,7 +66,7 @@ const TechBlogCard = ({ post, idx }) => {
         <div className="p-6 space-y-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="px-2 py-1 text-xs font-medium text-white bg-accent-primary rounded-full">
+              <span className="px-2 py-1 text-xs font-medium text-[var(--bg-primary)] bg-accent-primary rounded-full">
                 {post.category}
               </span>
             </div>
@@ -220,25 +221,16 @@ export default function TechBlogClient({
 
   return (
     <div className="min-h-screen">
-      <div className="container mx-auto px-4 py-8">
-        <div className="max-w-4xl mx-auto text-center mb-16">
-          <p className="font-work-sans text-sm sm:text-base uppercase tracking-widest text-secondary-600 mb-3">Tech Blog · Ajithkumar R</p>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-custom-56 font-dm-sans font-semibold text-foreground mb-3 sm:mb-4 lg:mb-6 px-2 sm:px-4">
-            <span className="text-primary-500">React</span>, Next.js &amp; Node.js{' '}
-            <span className="text-primary-500">Engineering</span> Articles
-          </h1>
-          <p className="w-full max-w-[874px] mx-auto px-4 sm:px-6 lg:px-8 
-            text-center font-work-sans 
-            text-base sm:text-lg lg:text-[22px] 
-            leading-[20px] sm:leading-[24px] lg:leading-[26px] 
-            font-normal text-secondary-600">
-            Deep dives into software development, architecture patterns, and engineering best practices.
-            Join me in exploring the ever-evolving world of technology.
-          </p>
-        </div>
- 
+      <div className="ink-wrap py-0">
+        <InkPageHeader
+          className="!w-full"
+          section="Engineering notes"
+          title="React, Next.js and Node.js engineering articles"
+          lede="Deep dives into software development, architecture patterns, and engineering best practices. Join me in exploring the ever-evolving world of technology."
+        />
+
         {/* Filters and Search */}
-        <div className="max-w-5xl mx-auto mb-12">
+        <div className="mb-12">
           <div className="flex flex-col md:flex-row justify-between gap-6 items-center">
             <div className="flex gap-4 overflow-x-auto pb-2 w-full md:w-auto">
               {categories.map(category => (
@@ -247,11 +239,7 @@ export default function TechBlogClient({
                   key={category}
                   aria-pressed={activeFilter === category}
                   onClick={() => handleCategoryChange(category)}
-                  className={`whitespace-nowrap px-4 py-2 rounded-xl text-sm transition-all font-work-sans
-                    ${activeFilter === category
-                      ? 'modern-btn'
-                      : 'bg-tertiary text-secondary hover:bg-card border border-primary'
-                    }`}
+                  className="ink-chip"
                 >
                   {category === 'all' ? 'All' : category.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase())}
                 </button>
@@ -288,7 +276,7 @@ export default function TechBlogClient({
         {!busy && posts.length === 0 && (
           <div className="text-center py-16">
             <h2 className="text-xl font-semibold mb-2">No posts found</h2>
-            <p className="text-gray-600">
+            <p className="text-[var(--text-secondary)]">
               Try adjusting your search or filter to find what you&apos;re looking for.
             </p>
           </div>
@@ -317,7 +305,7 @@ export default function TechBlogClient({
                     disabled={typeof page !== 'number'}
                     className={`min-w-[32px] sm:min-w-[36px] h-8 sm:h-9 flex items-center justify-center rounded-xl text-sm sm:text-base transition-colors ${
                       currentPage === page
-                        ? 'bg-accent text-white'
+                        ? 'bg-accent text-[var(--bg-primary)]'
                         : typeof page === 'number'
                         ? 'text-primary hover:bg-tertiary'
                         : 'text-muted cursor-default'

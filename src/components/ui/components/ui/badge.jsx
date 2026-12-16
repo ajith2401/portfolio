@@ -3,7 +3,7 @@ import React from 'react';
 
 export function Badge({ variant = 'default', className = '', children, ...props }) {
   const variants = {
-    default: 'bg-accent-primary text-white',
+    default: 'bg-accent-primary text-[var(--bg-primary)]',
     secondary: 'bg-tertiary text-primary',
     destructive: 'bg-error text-white',
     outline: 'border border-color text-primary',

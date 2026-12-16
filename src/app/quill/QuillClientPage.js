@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import Link from "next/link";
+import InkPageHeader from '@/components/ink/InkPageHeader';
 import CoverImage from "@/components/ui/CoverImage";
 import { resolveCoverSrc } from "@/lib/cover-src";
 import { Search, SlidersHorizontal, X } from "lucide-react";
@@ -227,32 +228,21 @@ const QuillClientPage = ({
     <main className="min-h-screen tamil-quill">
       <PersonSchema includeFullBio={true} />
 
-      {/* Hero */}
-      <div className="w-full py-8 sm:py-12 lg:py-16 px-4 mb-4 sm:mb-6 lg:mb-8">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="font-work-sans text-sm sm:text-base uppercase tracking-widest text-secondary-600 mb-3">Quill · Writings by Ajithkumar R</p>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-custom-56 font-dm-sans font-semibold text-foreground mb-3 sm:mb-4 lg:mb-6 px-2 sm:px-4">
-            Tamil <span className="text-primary-500">Poems</span>, Stories &amp;{" "}
-            <span className="text-primary-500">Essays</span>
-          </h1>
-          <p className="w-full max-w-[874px] mx-auto px-4 sm:px-6 lg:px-8 text-center font-work-sans text-base sm:text-lg lg:text-[22px] leading-relaxed font-normal text-secondary-600">
-            Original Tamil poetry, short stories, essays and lyrics by Ajithkumar R, author of five
-            published poetry books. A canvas for my boundless expressions, where emotions take shape and
-            individuality finds its voice.
-          </p>
-        </div>
-      </div>
-
-      <div className="w-full border-b border-dashed border-[#949494] opacity-50" />
+      <InkPageHeader
+        section="Writing"
+        title="Tamil poems, stories and essays"
+        tamil="கவிதைகள், கதைகள், கட்டுரைகள்"
+        lede="Original Tamil poetry, short stories, essays and lyrics by Ajithkumar R, author of five published poetry books. A canvas for my boundless expressions, where emotions take shape and individuality finds its voice."
+      />
 
       <section
-        className="max-w-7xl mx-auto px-4 py-8"
+        className="ink-wrap py-2"
         aria-labelledby="writings-heading"
       >
         <h2
           id="writings-heading"
           ref={listTopRef}
-          className="scroll-mt-24 text-2xl font-semibold text-center font-work-sans text-foreground mb-8"
+          className="scroll-mt-24 mb-6 text-[1.625rem] font-normal italic text-[var(--text-secondary)]"
         >
           Uncover My Writings
         </h2>
@@ -290,7 +280,7 @@ const QuillClientPage = ({
               <SlidersHorizontal size={16} aria-hidden="true" />
               <span>Filters</span>
               {activeAdvancedCount > 0 && (
-                <span className="ml-1 min-w-5 px-1.5 py-0.5 bg-primary-600 text-white text-xs rounded-full tabular-nums">
+                <span className="ml-1 min-w-5 px-1.5 py-0.5 bg-primary-600 text-[var(--bg-primary)] text-xs rounded-full tabular-nums">
                   <span className="sr-only">active: </span>
                   {activeAdvancedCount}
                 </span>
@@ -441,7 +431,7 @@ const QuillClientPage = ({
             <button
               type="button"
               onClick={() => refetch()}
-              className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors text-sm"
+              className="px-4 py-2 bg-primary-600 text-[var(--bg-primary)] rounded-lg hover:bg-primary-700 transition-colors text-sm"
             >
               Try again
             </button>
@@ -567,7 +557,7 @@ const QuillClientPage = ({
                     aria-label={`Page ${p}`}
                     className={`min-w-8 sm:min-w-9 h-9 flex items-center justify-center rounded-xl text-sm sm:text-base tabular-nums transition-colors ${
                       p === page
-                        ? "bg-accent text-white"
+                        ? "bg-accent text-[var(--bg-primary)]"
                         : "text-primary hover:bg-tertiary"
                     }`}
                   >

@@ -48,7 +48,7 @@ export default function SubscriptionVerifiedPage() {
         <div className="pt-6">
           <Link 
             href="/"
-            className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-primary-600 text-white hover:bg-primary-700 transition-colors"
+            className="inline-flex items-center justify-center px-6 py-3 rounded-none bg-primary-600 text-[var(--bg-primary)] hover:bg-primary-700 transition-colors"
           >
             Return to Home
           </Link>

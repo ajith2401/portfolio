@@ -4,6 +4,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import InkPageHeader from '@/components/ink/InkPageHeader';
 import { Github, ExternalLink, Search } from 'lucide-react';
 import { useGetProjectsQuery } from '@/services/api';
 import { getSafeUrl } from '@/utils/slugGenerator';
@@ -159,29 +160,14 @@ const DevfolioClient = ({ initialProjects = [] }) => {
 
   return (
     <main className="min-h-screen">
-      {/* Hero Section */}
-      <div className="w-full py-8 sm:py-12 lg:py-16 px-4 mb-4 sm:mb-6 lg:mb-8">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="font-work-sans text-sm sm:text-base uppercase tracking-widest text-secondary-600 mb-3">DevFolio · Ajithkumar R</p>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-custom-56 font-dm-sans font-semibold text-foreground mb-3 sm:mb-4 lg:mb-6 px-2 sm:px-4">
-            Full-Stack &amp; <span className="text-primary-500">Applied AI</span>{' '}
-            <span className="text-primary-500">Projects</span>
-          </h1>
-          <p className="w-full max-w-[874px] mx-auto px-4 sm:px-6 lg:px-8 
-             text-center font-work-sans 
-             text-base sm:text-lg lg:text-[22px] 
-             leading-[20px] sm:leading-[24px] lg:leading-[26px] 
-             font-normal text-secondary-600">
-            Production web and mobile apps, AI tools and public-interest chatbots I have built, including
-            Aham on Google Play, Claude Cert Prep and the GovTechThon-winning SEVAI WhatsApp bot.
-          </p>
-        </div>
-      </div>
-
-      <div className="w-full border-b border-dashed border-decorative-line opacity-20" />
+      <InkPageHeader
+        section="Work"
+        title="Full-stack and applied AI projects"
+        lede="Production web and mobile apps, AI tools and public-interest chatbots I have built, including Aham on Google Play, Claude Cert Prep and the GovTechThon-winning SEVAI WhatsApp bot."
+      />
 
       {/* Projects Section */}
-      <section className="max-w-7xl mx-auto px-4 py-8">
+      <section className="ink-wrap py-2">
         {/* Filters */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
           <div className="w-full md:w-auto">
@@ -362,7 +348,7 @@ const DevfolioClient = ({ initialProjects = [] }) => {
               <button
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="p-1.5 sm:p-2 rounded-md border border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed text-foreground hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                className="p-1.5 sm:p-2 rounded-md border border-color disabled:opacity-50 disabled:cursor-not-allowed text-foreground hover:bg-[var(--bg-tertiary)] transition-colors"
                 aria-label="Previous page"
               >
                 <span className="text-sm sm:text-base">←</span>
@@ -377,10 +363,10 @@ const DevfolioClient = ({ initialProjects = [] }) => {
                     disabled={typeof page !== 'number'}
                     className={`min-w-[32px] sm:min-w-[36px] h-8 sm:h-9 flex items-center justify-center rounded-md text-sm sm:text-base transition-colors ${
                       currentPage === page
-                        ? 'bg-primary-500 text-white'
+                        ? 'bg-primary-500 text-[var(--bg-primary)]'
                         : typeof page === 'number'
-                        ? 'text-foreground hover:bg-gray-100 dark:hover:bg-gray-800'
-                        : 'text-gray-500 cursor-default'
+                        ? 'text-foreground hover:bg-[var(--bg-tertiary)]'
+                        : 'text-[var(--text-secondary)] cursor-default'
                     }`}
                   >
                     {page}
@@ -392,7 +378,7 @@ const DevfolioClient = ({ initialProjects = [] }) => {
               <button
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="p-1.5 sm:p-2 rounded-md border border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed text-foreground hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                className="p-1.5 sm:p-2 rounded-md border border-color disabled:opacity-50 disabled:cursor-not-allowed text-foreground hover:bg-[var(--bg-tertiary)] transition-colors"
                 aria-label="Next page"
               >
                 <span className="text-sm sm:text-base">→</span>

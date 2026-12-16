@@ -1,37 +1,36 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useContext, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { usePathname } from 'next/navigation';
-import { ThemeContext } from '../theme/themeProvider';
 import { ThemeToggleAnimated } from '../ui/button/ThemeToggleButton';
 import ContactForm from '../ui/ContactForm';
 import eventEmitter from '@/lib/eventEmitter';
 
-// Grouped navigation: 5 top-level entries instead of 9 flat links.
+// Ordered by priority: engineering is the profession, writing the origin, film the next step.
+// The name in the corner links home, so there is no separate Home entry.
 const NAV = [
-  { href: '/', label: 'Home' },
+  {
+    label: 'Work',
+    items: [
+      { href: '/devfolio', label: 'Projects', hint: 'What I built and my role' },
+      { href: '/blog', label: 'Engineering notes', hint: 'Technical writing' },
+    ],
+  },
   {
     label: 'Writing',
     items: [
-      { href: '/writer', label: 'Writer', hint: 'Profile & philosophy' },
+      { href: '/writer', label: 'Writer', hint: 'Where I started' },
       { href: '/books', label: 'Books', hint: 'Five published collections' },
-      { href: '/quill', label: 'Quill', hint: 'Poems, stories & essays' },
+      { href: '/quill', label: 'Quill', hint: 'Poems, stories and essays' },
     ],
   },
   {
     label: 'Film',
     items: [
-      { href: '/screenwriter', label: 'Screenwriter', hint: 'Screenplays & treatments' },
-      { href: '/filmmaker', label: 'Filmmaker', hint: 'Independent film work' },
-    ],
-  },
-  {
-    label: 'Engineering',
-    items: [
-      { href: '/devfolio', label: 'DevFolio', hint: 'Projects & case studies' },
-      { href: '/blog', label: 'Blog', hint: 'Technical writing' },
+      { href: '/filmmaker', label: 'Filmmaker', hint: 'Films in development' },
+      { href: '/screenwriter', label: 'Screenwriter', hint: 'Screenplays and treatments' },
     ],
   },
   { href: '/about', label: 'About' },
@@ -42,8 +41,6 @@ const Navbar = () => {
   const [openGroup, setOpenGroup] = useState(null);
   const [isContactFormOpen, setIsContactFormOpen] = useState(false);
   const pathname = usePathname();
-  const { theme } = useContext(ThemeContext);
-  const isDark = theme === 'dark';
   const navRef = useRef(null);
 
   // Close menu on Escape key or click outside
@@ -112,23 +109,6 @@ const Navbar = () => {
   const isActive = (path) => (path === '/' ? pathname === '/' : pathname === path || pathname?.startsWith(`${path}/`));
   const groupActive = (group) => group.items.some((item) => isActive(item.href));
 
-  const NavLink = ({ href, children }) => (
-    <Link
-      href={href}
-      className={`relative text-primary transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-md px-1 py-0.5 ${
-        isActive(href)
-          ? 'text-accent-primary font-medium'
-          : 'hover:text-accent-primary'
-      }`}
-    >
-      {children}
-      <span
-        className={`absolute -bottom-1 left-0 h-0.5 transition-all duration-300 bg-accent-primary
-          ${isActive(href) ? 'w-full' : 'w-0 group-hover:w-full'}`}
-      />
-    </Link>
-  );
-
   const openContactForm = () => {
     setIsContactFormOpen(true);
     // Close mobile menu if open
@@ -139,38 +119,35 @@ const Navbar = () => {
 
   return (
     <>
-      <nav ref={navRef} className="sticky top-0 z-50 w-full backdrop-blur-md transition-all duration-300 bg-card/80 border-b border-color">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          {/* Logo */}
-          <Link 
-            href="/" 
-            style={{ color: 'var(--logo-color)' }}
-            className="flex items-start p-0 w-[200px] h-[30px] font-great-vibes text-logo leading-[30px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary rounded-sm"
+      <nav ref={navRef} className="ink-nav sticky top-0 z-50 w-full border-b border-color">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+          <Link
+            href="/"
+            aria-label="Ajithkumar R, home"
+            className="group flex items-baseline gap-2.5 rounded-sm text-[1.0625rem] font-semibold tracking-[-0.005em] text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
           >
-            Ajith Kumar
+            Ajithkumar R
+            <span lang="ta" className="hidden font-tamil text-[0.8125rem] font-normal !leading-none text-[var(--text-muted)] sm:inline">
+              அஜித்குமார்
+            </span>
           </Link>
 
-          {/* Mobile Menu Section */}
-          <div className="lg:hidden flex items-center space-x-2">
-            {/* Theme Toggle for Mobile */}
+          {/* Mobile */}
+          <div className="flex items-center gap-1 lg:hidden">
             <ThemeToggleAnimated />
             <button
-              className="p-2 rounded-xl transition-colors bg-tertiary/50 hover:bg-tertiary text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-color px-4 text-[0.9375rem] text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label="Toggle menu"
               aria-expanded={isMenuOpen}
             >
-              {isMenuOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
-            </button>    
+              {isMenuOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
+              <span>{isMenuOpen ? 'Close' : 'Menu'}</span>
+            </button>
           </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-6">
-            <ul className="flex items-center gap-5 text-sm">
+          {/* Desktop */}
+          <div className="hidden items-center gap-2 lg:flex">
+            <ul className="flex items-center gap-1 text-[0.9375rem]">
               {NAV.map((entry) =>
                 entry.items ? (
                   <li
@@ -190,30 +167,28 @@ const Navbar = () => {
                         if (e.detail === 0) setOpenGroup((g) => (g === entry.label ? null : entry.label));
                         else setOpenGroup(entry.label);
                       }}
-                      className={`inline-flex items-center gap-1 rounded-md px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-                        groupActive(entry) ? 'font-medium text-accent-primary' : ''
-                      }`}
+                      className={`ink-navlink inline-flex items-center gap-1 ${groupActive(entry) ? 'is-active' : ''}`}
                     >
                       {entry.label}
                       <ChevronDown
                         aria-hidden="true"
-                        className={`h-3.5 w-3.5 transition-transform duration-200 ${openGroup === entry.label ? 'rotate-180' : ''}`}
+                        className={`h-3.5 w-3.5 opacity-70 transition-transform duration-200 ${openGroup === entry.label ? 'rotate-180' : ''}`}
                       />
                     </button>
                     {openGroup === entry.label && (
-                      <div id={`nav-group-${entry.label}`} className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3">
-                        <ul className="min-w-[15rem] rounded-xl border border-color bg-[var(--bg-secondary)] p-2 shadow-lg">
+                      <div id={`nav-group-${entry.label}`} className="absolute left-0 top-full z-50 pt-2">
+                        <ul className="min-w-[16rem] border border-color bg-[var(--bg-secondary)] py-1.5 shadow-[0_18px_40px_-18px_var(--shadow-strong)]">
                           {entry.items.map((item) => (
                             <li key={item.href}>
                               <Link
                                 href={item.href}
                                 aria-current={isActive(item.href) ? 'page' : undefined}
-                                className={`block rounded-lg px-3 py-2 hover:bg-[var(--bg-tertiary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary ${
+                                className={`block px-4 py-2.5 hover:bg-[var(--bg-tertiary)] focus-visible:bg-[var(--bg-tertiary)] focus-visible:outline-none ${
                                   isActive(item.href) ? 'bg-[var(--bg-tertiary)]' : ''
                                 }`}
                               >
-                                <span className="block text-sm font-medium">{item.label}</span>
-                                <span className="block text-xs text-[var(--text-muted)]">{item.hint}</span>
+                                <span className="block font-medium text-primary">{item.label}</span>
+                                <span className="block text-[0.8125rem] italic text-[var(--text-muted)]">{item.hint}</span>
                               </Link>
                             </li>
                           ))}
@@ -223,47 +198,32 @@ const Navbar = () => {
                   </li>
                 ) : (
                   <li key={entry.href}>
-                    <NavLink href={entry.href}>{entry.label}</NavLink>
+                    <Link
+                      href={entry.href}
+                      aria-current={isActive(entry.href) ? 'page' : undefined}
+                      className={`ink-navlink ${isActive(entry.href) ? 'is-active' : ''}`}
+                    >
+                      {entry.label}
+                    </Link>
                   </li>
                 )
               )}
-              <li>
-                <button 
-                  onClick={openContactForm}
-                  className={`
-                    ml-2 px-5 py-2 rounded-full transition-all duration-300 text-sm font-medium
-                    ${isDark
-                      ? 'bg-primary-400 text-slate-900 hover:bg-primary-300'
-                      : 'bg-primary-600 text-white hover:bg-primary-700'}
-                    hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2
-                  `}
-                >
-                  Contact Me
-                </button>
-              </li>
-              
             </ul>
-          </div>
-          
-          <div className="hidden lg:flex">
+            <button onClick={openContactForm} className="ink-btn ml-2 !min-h-[40px] !px-4 !text-[0.9375rem]">
+              Contact
+            </button>
             <ThemeToggleAnimated />
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu */}
+        {/* Mobile menu */}
         {isMenuOpen && (
-          <div className={`
-            lg:hidden px-6 py-4 animate-slide-down
-            bg-[var(--bg-secondary)] border-t border-color
-            max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain
-          `}>
-            <ul className="flex flex-col gap-1">
+          <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-color bg-[var(--bg-primary)] px-5 pb-6 pt-2 lg:hidden">
+            <ul className="flex flex-col">
               {NAV.map((entry) =>
                 entry.items ? (
-                  <li key={entry.label}>
-                    <p className="px-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">
-                      {entry.label}
-                    </p>
+                  <li key={entry.label} className="border-b border-color py-3">
+                    <p className="pb-1 text-[0.875rem] italic text-[var(--text-muted)]">{entry.label}</p>
                     <ul>
                       {entry.items.map((item) => (
                         <li key={item.href}>
@@ -271,42 +231,33 @@ const Navbar = () => {
                             href={item.href}
                             onClick={() => setIsMenuOpen(false)}
                             aria-current={isActive(item.href) ? 'page' : undefined}
-                            className={`flex min-h-[44px] items-center rounded-lg px-3 ${isActive(item.href) ? 'bg-[var(--bg-tertiary)] font-medium' : ''}`}
+                            className={`flex min-h-[44px] items-center justify-between text-[1.375rem] leading-tight text-primary ${isActive(item.href) ? 'underline decoration-1 underline-offset-4' : ''}`}
                           >
                             {item.label}
+                            <span className="text-[0.8125rem] italic text-[var(--text-muted)]">{item.hint}</span>
                           </Link>
                         </li>
                       ))}
                     </ul>
                   </li>
                 ) : (
-                  <li key={entry.href}>
+                  <li key={entry.href} className="border-b border-color py-3">
                     <Link
                       href={entry.href}
                       onClick={() => setIsMenuOpen(false)}
                       aria-current={isActive(entry.href) ? 'page' : undefined}
-                      className={`flex min-h-[44px] items-center rounded-lg px-3 ${isActive(entry.href) ? 'bg-[var(--bg-tertiary)] font-medium' : ''}`}
+                      className={`flex min-h-[44px] items-center text-[1.375rem] leading-tight text-primary ${isActive(entry.href) ? 'underline decoration-1 underline-offset-4' : ''}`}
                     >
                       {entry.label}
                     </Link>
                   </li>
                 )
               )}
-              <li>
-                <button 
-                  onClick={openContactForm}
-                  className={`
-                    w-full px-6 py-2.5 rounded-full transition-all duration-300 text-sm font-medium
-                    ${isDark
-                      ? 'bg-primary-400 text-slate-900 hover:bg-primary-300'
-                      : 'bg-primary-600 text-white hover:bg-primary-700'}
-                    hover:shadow-lg
-                  `}
-                >
-                  Contact Me
+              <li className="pt-5">
+                <button onClick={openContactForm} className="ink-btn ink-btn-solid w-full">
+                  Contact me
                 </button>
               </li>
-              
             </ul>
           </div>
         )}

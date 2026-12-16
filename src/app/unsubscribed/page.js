@@ -32,7 +32,7 @@ export default function UnsubscribedPage() {
           
           <Link 
             href="/?resubscribe=true"
-            className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-primary-600 text-white hover:bg-primary-700 transition-colors"
+            className="inline-flex items-center justify-center px-6 py-3 rounded-none bg-primary-600 text-[var(--bg-primary)] hover:bg-primary-700 transition-colors"
           >
             Resubscribe
           </Link>
@@ -40,7 +40,7 @@ export default function UnsubscribedPage() {
           <div className="pt-2">
             <Link 
               href="/"
-              className="inline-flex items-center justify-center px-6 py-2 rounded-lg border border-gray-300 dark:border-gray-700 text-foreground hover:bg-background/50 transition-colors"
+              className="inline-flex items-center justify-center px-6 py-2 rounded-none border border-color text-foreground hover:bg-background/50 transition-colors"
             >
               Return to Home
             </Link>

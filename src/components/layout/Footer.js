@@ -1,155 +1,148 @@
-'use client';
+"use client";
 
-import React from 'react';
-import Link from 'next/link';
-import eventEmitter from '@/lib/eventEmitter';
+import React from "react";
+import Link from "next/link";
+import eventEmitter from "@/lib/eventEmitter";
+
+const LINKEDIN = "https://www.linkedin.com/in/ajithkumar-r-a6531a232/";
+
+const COLUMNS = [
+  {
+    title: "Work",
+    links: [
+      { name: "Projects", href: "/devfolio" },
+      { name: "Engineering notes", href: "/blog" },
+      { name: "About", href: "/about" },
+    ],
+  },
+  {
+    title: "Writing",
+    links: [
+      { name: "Writer", href: "/writer" },
+      { name: "Books", href: "/books" },
+      { name: "Quill archive", href: "/quill" },
+    ],
+  },
+  {
+    title: "Film",
+    links: [
+      { name: "Filmmaker", href: "/filmmaker" },
+      { name: "Screenwriter", href: "/screenwriter" },
+    ],
+  },
+  {
+    title: "Elsewhere",
+    links: [
+      { name: "GitHub", href: "https://github.com/ajith2401" },
+      { name: "LinkedIn", href: LINKEDIN },
+      { name: "Instagram", href: "https://www.instagram.com/artiphilon" },
+      { name: "X", href: "https://x.com/naadodi_08" },
+    ],
+  },
+];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  
-  // Add this function to handle contact button click
-  const handleContact = () => {
-    if (eventEmitter) {
-      eventEmitter.emit('showContactModal');
-    }
-  };
-
-  // Add this function to handle subscription button click
-  const handleSubscribe = () => {
-    if (eventEmitter) {
-      eventEmitter.emit('showSubscriptionModal');
-    }
-  };
+  const handleContact = () => eventEmitter?.emit("showContactModal");
+  const handleSubscribe = () => eventEmitter?.emit("showSubscriptionModal");
 
   return (
-    <footer className="w-full py-8 mt-16">
-      <div className="container mx-auto px-4">
-        {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
-          {/* Brand Section */}
-          <div className="space-y-4">
-            <p className="font-great-vibes text-logo text-foreground">Ajith Kumar</p>
-            <p className="text-body-sm text-secondary-600 dark:text-secondary-400">
-              Full-stack and applied AI engineer, published Tamil poet (5 books), screenwriter and independent filmmaker, based in Bengaluru, Karnataka, India.
-            </p>
-          </div>
-
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <h2 className="font-playfair text-h4 text-foreground">Quick Links</h2>
-            <ul className="grid grid-cols-2 gap-x-4 text-xs md:block md:space-y-1.5">
-              {[
-                { name: 'Writer Portfolio', href: '/writer' },
-                { name: 'Screenwriter', href: '/screenwriter' },
-                { name: 'Filmmaker', href: '/filmmaker' },
-                { name: 'Published Books', href: '/books' },
-                { name: 'Quill (Writings)', href: '/quill' },
-                { name: 'DevFolio', href: '/devfolio' },
-                { name: 'Blog', href: '/blog' },
-                { name: 'About', href: '/about' }
-              ].map((item) => (
-                <li key={item.name}>
-                  <Link
-                    href={item.href}
-                    className="inline-flex min-h-[44px] items-center md:min-h-0 text-body-sm text-secondary-600 dark:text-secondary-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                  >
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
-              {/* Add Subscribe link */}
-              <li>
-                <button
-                  onClick={handleSubscribe}
-                  className="inline-flex min-h-[44px] items-center md:min-h-0 text-body-sm text-secondary-600 dark:text-secondary-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                >
-                  Subscribe
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div className="space-y-4">
-            <h2 className="font-playfair text-h4 text-foreground">Contact</h2>
-            <ul className="space-y-2">
-              <li className="text-body-sm text-secondary-600 dark:text-secondary-400">
-                Bengaluru, Karnataka, India
-              </li>
-              <li>
-                <button
-                  onClick={handleContact}
-                  className="text-body-sm text-secondary-600 dark:text-secondary-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors font-medium inline-flex items-center gap-1"
-                >
-                  Contact Me
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Social Links */}
-          <div className="space-y-4">
-            <h2 className="font-playfair text-h4 text-foreground">Connect</h2>
-            <div className="flex flex-wrap gap-4">
-              {[
-                { name: 'GitHub', url: 'https://github.com/ajith2401' },
-                { name: 'LinkedIn', url: 'https://www.linkedin.com/in/ajithkumar-r-a6531a232/' },
-                { name: 'Instagram', url: 'https://www.instagram.com/artiphilon' },
-                { name: 'Twitter', url: 'https://x.com/naadodi_08' }
-              ].map((social) => (
-                <a
-                  key={social.name}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="clean-container px-4 py-2 rounded-md text-body-sm text-secondary-600 dark:text-secondary-400 hover:text-primary-600 dark:hover:text-primary-400 transition-all hover:-translate-y-1"
-                >
-                  {social.name}
-                </a>
-              ))}
-              
-              {/* Add Subscribe button */}
-              <button
-                onClick={handleSubscribe}
-                className="clean-container px-4 py-2 rounded-md text-body-sm text-secondary-600 dark:text-secondary-400 hover:text-primary-600 dark:hover:text-primary-400 transition-all hover:-translate-y-1 border border-primary-400"
-              >
-                Subscribe
-              </button>
-            </div>
-          </div>
+    <footer className="ink-colophon w-full">
+      <div className="mx-auto max-w-6xl px-5 pb-10 pt-20 sm:px-8 md:pt-24">
+        <p className="max-w-[18ch] text-[2.25rem] font-normal leading-[1.08] tracking-[-0.01em] text-white sm:text-[3rem] md:text-[3.5rem]">
+          Write to me about a role, a script, or a reading.
+        </p>
+        <p className="mt-4 max-w-[46ch] text-[1.0625rem] text-[var(--colophon-muted)]">
+          I answer every message myself, usually within a few days.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onClick={handleContact}
+            className="ink-btn ink-btn-paper"
+          >
+            Send a message
+          </button>
+          <a
+            href={LINKEDIN}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ink-btn ink-btn-on-ink"
+          >
+            Résumé on LinkedIn
+          </a>
         </div>
 
-        {/* Divider */}
-        <div className="w-full h-px bg-decorative-line opacity-20 my-6"></div>
+        <nav
+          aria-label="Footer"
+          className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/15 pt-10 md:grid-cols-4"
+        >
+          {COLUMNS.map((col) => (
+            <div key={col.title}>
+              <h2 className="text-[0.9375rem] italic text-[var(--colophon-muted)]">
+                {col.title}
+              </h2>
+              <ul className="mt-2">
+                {col.links.map((l) => {
+                  const external = l.href.startsWith("http");
+                  return (
+                    <li key={l.name}>
+                      {external ? (
+                        <a
+                          href={l.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ink-colophon-link"
+                        >
+                          {l.name}
+                        </a>
+                      ) : (
+                        <Link href={l.href} className="ink-colophon-link">
+                          {l.name}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </nav>
 
-        {/* Copyright */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-body-sm text-secondary-600 dark:text-secondary-400">
-            © {currentYear} Ajithkumar R. All rights reserved.
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/15 pt-6 text-[0.875rem] text-[var(--colophon-muted)] md:flex-row md:items-center md:justify-between">
+          <p>
+            © {currentYear} Ajithkumar R, Bengaluru.{" "}
+            <span className="italic">
+              Set in Newsreader and Noto Serif Tamil.
+            </span>
           </p>
-    
-          <div className="flex items-center gap-4 flex-wrap justify-center">
-            <Link
-              href="/privacy-policy"
-              className="text-body-sm text-secondary-600 dark:text-secondary-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-            >
-              Privacy Policy
-            </Link>
-            <span className="text-secondary-400">•</span>
-            <Link
-              href="/terms-conditions"
-              className="text-body-sm text-secondary-600 dark:text-secondary-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-            >
-              Terms of Service
-            </Link>
-            <span className="text-secondary-400">•</span>
-            <button
-              onClick={handleSubscribe}
-              className="text-body-sm text-primary-600 dark:text-primary-400 hover:underline transition-colors"
-            >
-              Subscribe to Updates
-            </button>
-          </div>
+          <ul className="flex flex-wrap items-center gap-x-5">
+            <li>
+              <Link
+                href="/privacy-policy"
+                className="ink-colophon-link !text-[0.875rem]"
+              >
+                Privacy
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/terms-conditions"
+                className="ink-colophon-link !text-[0.875rem]"
+              >
+                Terms
+              </Link>
+            </li>
+            <li>
+              <button
+                type="button"
+                onClick={handleSubscribe}
+                className="ink-colophon-link !text-[0.875rem]"
+              >
+                Subscribe to new writing
+              </button>
+            </li>
+          </ul>
         </div>
       </div>
     </footer>

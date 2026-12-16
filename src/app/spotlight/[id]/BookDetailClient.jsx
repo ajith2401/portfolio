@@ -4,7 +4,8 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ExternalLink, ShoppingCart, ArrowLeft, Star, BookOpen, Clock, Tag, Share2 } from 'lucide-react';
+import { frontCover } from '@/lib/ink/book-cover';
+import { ExternalLink, ArrowLeft, Star } from 'lucide-react';
 import { useGetBookByIdQuery } from '@/services/api';
 import DecorativeLine from '@/components/ui/DecorativeLine';
 import ShareButtons from '@/components/layout/ShareButtons';
@@ -83,103 +84,67 @@ export default function BookDetailClient({ book: initialBook, relatedBooks = [] 
 
   return (
     <div className="min-h-screen text-foreground">
-      <div className="container mx-auto px-4 md:px-6 lg:px-8">
+      <div className="ink-wrap">
         {/* Back Button */}
         <div className="py-4 sm:py-6 md:py-8">
-          <Link href="/spotlight" className="inline-flex items-center text-xs sm:text-sm hover:text-primary-500 transition-colors">
-            <ArrowLeft className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+          <Link href="/spotlight" className="ink-back">
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             Back to Books
           </Link>
         </div>
         
 {/* Book Header */}
-<div className="w-full max-w-[1064px] mx-auto mb-8 sm:mb-10">
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-    {/* Book Cover */}
-    <div className="flex justify-center items-center">
-      <div className="w-full max-w-[420px] rounded-lg overflow-hidden shadow-md flex justify-center items-center">
-        <Image
-          src={book.coverImage || '/placeholder.jpg'}
-          alt={book.title || 'Book cover'}
-          width={600}
-          height={900}
-          className="w-full h-auto max-h-[560px] object-contain rounded-lg"
-          priority
-          onError={(e) => {
-            console.error(`Failed to load image: ${book.coverImage}`);
-            e.target.src = '/placeholder.jpg';
-          }}
-        />
-      </div>
-    </div>
+        <header className="ink-dh">
+          <div className="ink-dh-text">
+            <p className="ink-dh-meta">
+              {book.publisher && <span lang="ta">{book.publisher}</span>}
+              {book.publishYear && <span>{book.publishYear}</span>}
+              {book.pageCount ? <span>{book.pageCount} pages</span> : null}
+            </p>
+            <h1 lang="ta" className="ink-dh-title">{book.title || 'Untitled Book'}</h1>
+            {book.price ? <p className="ink-dh-sub">₹{book.price}</p> : null}
 
-    {/* Book Details */}
-    <div className="flex flex-col justify-between">
-      <div>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">{book.title || 'Untitled Book'}</h1>
-        
-        <div className="flex flex-wrap items-center gap-2 mb-6">
-          <span className="flex items-center gap-1 text-secondary-600">
-            <BookOpen className="w-4 h-4" />
-            <span>{book.pageCount || '—'} pages</span>
-          </span>
-          
-          {book.publishYear && (
-            <span className="flex items-center gap-1 text-secondary-600">
-              <Clock className="w-4 h-4" />
-              <span>{book.publishYear}</span>
-            </span>
-          )}
-          
-          <span className="flex items-center gap-1 text-secondary-600">
-            <Tag className="w-4 h-4" />
-            <span>{book.publisher || 'Unknown Publisher'}</span>
-          </span>
-        </div>
-        
-        <div className="mb-6">
-          <div className="text-2xl font-bold text-primary-600 mb-2">₹{book.price || '—'}</div>
-        </div>
-        
-        {/* Purchase Links */}
-        {purchaseLinks.length > 0 && (
-          <div className="mb-8">
-            <h3 className="text-lg font-semibold mb-4">Available at:</h3>
-            <div className="flex flex-wrap gap-3">
-              {purchaseLinks.map((link, index) => (
-                <a
-                  key={index}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 
-                    bg-blue-600 text-white rounded-md hover:bg-blue-700 
-                    transition-colors shadow-sm"
-                >
-                  <ShoppingCart className="w-4 h-4" />
-                  <span>{link.name}</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              ))}
+            {purchaseLinks.length > 0 && (
+              <div className="mt-8">
+                <h2 className="mb-3 text-[1rem] font-normal italic text-[var(--text-muted)]">Available at</h2>
+                <div className="flex flex-wrap gap-3">
+                  {purchaseLinks.map((link, index) => (
+                    <a key={index} href={link.url} target="_blank" rel="noopener noreferrer" className="ink-btn">
+                      {link.name}
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="ink-dh-share">
+              <ShareButtons />
             </div>
           </div>
-        )}
-      </div>
-      
-      {/* Share buttons */}
-      <ShareButtons />
-    </div>
-  </div>
-</div>
-        
+          <div className="ink-dh-media">
+            <div className="relative mx-auto aspect-[2/3] w-full max-w-[20rem] bg-[var(--bg-tertiary)] shadow-[0_1px_0_var(--border-color),0_24px_40px_-20px_var(--shadow-strong)]">
+              <Image
+                src={frontCover(book.coverImage) || '/placeholder.jpg'}
+                alt={book.title ? `Cover of ${book.title}` : 'Book cover'}
+                fill
+                sizes="(max-width: 1024px) 80vw, 320px"
+                className="object-cover"
+                priority
+              />
+            </div>
+          </div>
+        </header>
+
         {/* Decorative Line */}
         <div className="w-full mx-auto md:mt-8 mb-8 sm:mb-12 md:mb-16">
           <DecorativeLine />
         </div>
         
         {/* Content Tabs */}
-        <div className="w-full max-w-[1064px] mx-auto mb-16 md:mb-36 px-4 sm:px-6 relative">
-          <div className="border-b border-gray-200 mb-8">
+        <div className="w-full mb-16 relative">
+          <div className="border-b border-color mb-8">
             <div className="flex overflow-x-auto">
               <button
                 className={`py-4 px-6 font-medium text-sm border-b-2 whitespace-nowrap ${
@@ -239,13 +204,13 @@ export default function BookDetailClient({ book: initialBook, relatedBooks = [] 
                 {book.poems.length > 0 ? (
                   <div className="space-y-8">
                     {book.poems.map((poem, index) => (
-                      <div key={index} className="border-b border-dashed border-gray-200 pb-8 last:border-b-0">
+                      <div key={index} className="border-b border-color pb-8 last:border-b-0">
                         <h3 className="text-xl font-semibold text-primary-600 mb-4">{poem.title || 'Untitled Poem'}</h3>
                         <div className="prose max-w-none">
                           <MarkdownRenderer content={poem.content} />
                         </div>
                         {poem.translation && (
-                          <div className="mt-4 pt-4 border-t border-gray-100">
+                          <div className="mt-4 pt-4 border-t border-color">
                             <h4 className="text-sm font-medium text-secondary-600 mb-2">Translation</h4>
                             <p className="text-secondary-700 italic">{poem.translation}</p>
                           </div>
@@ -265,7 +230,7 @@ export default function BookDetailClient({ book: initialBook, relatedBooks = [] 
                 {book.reviews.length > 0 ? (
                   <div className="space-y-6">
                     {book.reviews.map((review, index) => (
-                      <div key={index} className="border-b border-dashed border-gray-200 pb-6 last:border-b-0">
+                      <div key={index} className="border-b border-color pb-6 last:border-b-0">
                         <div className="flex items-center justify-between mb-2">
                           <h3 className="font-semibold">{review.name || 'Anonymous'}</h3>
                           <div className="flex items-center">
@@ -275,7 +240,7 @@ export default function BookDetailClient({ book: initialBook, relatedBooks = [] 
                                 className={`w-4 h-4 ${
                                   i < review.rating 
                                     ? 'text-yellow-500 fill-yellow-500' 
-                                    : 'text-gray-300'
+                                    : 'text-[var(--text-muted)]'
                                 }`}
                               />
                             ))}
@@ -298,12 +263,12 @@ export default function BookDetailClient({ book: initialBook, relatedBooks = [] 
           </div>
         </div>
         
-        <div className="w-full border-b border-dashed border-[#949494] opacity-50 my-8 md:my-12" />
+        <div className="w-full border-b border-color my-12 md:my-16" />
         
         {/* Related Books */}
         {safeRelatedBooks.length > 0 && (
-          <section className="mb-8 md:mb-16 mt-16 md:mt-28">
-            <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-6 sm:mb-8">You May Also Like</h2>
+          <section className="mb-8 md:mb-16 mt-12">
+            <h2 className="ink-section-h">You May Also Like</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
               {safeRelatedBooks.map((relatedBook) => (
                 <Link
@@ -319,7 +284,7 @@ export default function BookDetailClient({ book: initialBook, relatedBooks = [] 
                     {/* Image Container */}
                     <div className="relative h-[400px] rounded-lg overflow-hidden">
                       <Image
-                        src={relatedBook.coverImage || '/placeholder.jpg'}
+                        src={frontCover(relatedBook.coverImage) || '/placeholder.jpg'}
                         alt={relatedBook.title || 'Book cover'}
                         fill
                         className="object-contain"
@@ -339,12 +304,14 @@ export default function BookDetailClient({ book: initialBook, relatedBooks = [] 
                       <span className="font-work-sans text-sm text-secondary-600">
                         {relatedBook.publisher || 'Unknown Publisher'}
                       </span>
-                      <span className="text-primary-600 font-medium text-sm">
-                        ₹{relatedBook.price || '—'}
-                      </span>
+                      {relatedBook.price ? (
+                        <span className="text-primary-600 font-medium text-sm">₹{relatedBook.price}</span>
+                      ) : relatedBook.publishYear ? (
+                        <span className="text-sm text-[var(--text-muted)]">{relatedBook.publishYear}</span>
+                      ) : null}
                     </div>
 
-                    <div className="w-full border-b border-dashed border-[#949494] opacity-25" />
+                    <div className="w-full border-b border-color" />
                   </div>
                 </Link>
               ))}

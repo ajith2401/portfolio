@@ -19,6 +19,7 @@ import {
   FileText
 } from 'lucide-react';
 import SectionBreadcrumb from '@/components/schema/SectionBreadcrumb';
+import { frontCover } from '@/lib/ink/book-cover';
 
 export const metadata = {
   title: { absolute: "Ajithkumar R — Tamil Writer, Author & Published Poet (அஜித்குமார் எழுத்தாளர்)" },
@@ -158,7 +159,7 @@ export default async function WriterPage() {
   };
 
   return (
-    <main className="min-h-screen py-12 md:py-16">
+    <main className="ink-inner min-h-screen py-12 md:py-16">
       <SectionBreadcrumb path="/writer" name="Writer" />
       <script
         type="application/ld+json"
@@ -268,7 +269,7 @@ export default async function WriterPage() {
                 <div>
                   <div className="relative w-full aspect-[3/4] bg-tertiary">
                     <Image
-                      src={book.cover}
+                      src={frontCover(book.cover)}
                       alt={`${book.titleTamil} — Book by Ajithkumar R`}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"

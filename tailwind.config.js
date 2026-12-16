@@ -21,18 +21,21 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        'great-vibes': ['var(--font-great-vibes)', 'cursive'],
-        'inter': ['var(--font-inter)', 'sans-serif'],
-        'playfair': ['var(--font-playfair)', 'serif'],
-        'geist-sans': ['var(--font-geist-sans)', 'sans-serif'],
-        'geist-mono': ['var(--font-geist-mono)', 'monospace'],
-        'merriweather': ['var(--font-merriweather)', 'serif'],
-        'dm-sans': ['var(--font-dm-sans)', 'sans-serif'],
-        'work-sans': ['var(--font-work-sans)', 'sans-serif'],
-        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-serif)', 'Georgia', 'serif'],
-        mono: ['var(--font-mono)', 'monospace'],
-        heading: ['var(--font-heading)', 'serif'],
+        // "Ink" system: one Latin face (Newsreader) + one Tamil face (Noto Serif Tamil).
+        // Legacy keys are kept so existing class names keep working; they all resolve to the pair.
+        'great-vibes': ['var(--font-ink)', 'var(--font-ink-tamil)', 'Georgia', 'serif'],
+        'inter': ['var(--font-ink)', 'var(--font-ink-tamil)', 'Georgia', 'serif'],
+        'playfair': ['var(--font-ink)', 'var(--font-ink-tamil)', 'Georgia', 'serif'],
+        'geist-sans': ['var(--font-ink)', 'var(--font-ink-tamil)', 'Georgia', 'serif'],
+        'geist-mono': ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        'merriweather': ['var(--font-ink)', 'var(--font-ink-tamil)', 'Georgia', 'serif'],
+        'dm-sans': ['var(--font-ink)', 'var(--font-ink-tamil)', 'Georgia', 'serif'],
+        'work-sans': ['var(--font-ink)', 'var(--font-ink-tamil)', 'Georgia', 'serif'],
+        sans: ['var(--font-ink)', 'var(--font-ink-tamil)', 'Georgia', 'serif'],
+        serif: ['var(--font-ink)', 'var(--font-ink-tamil)', 'Georgia', 'serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        heading: ['var(--font-ink)', 'var(--font-ink-tamil)', 'Georgia', 'serif'],
+        tamil: ['var(--font-ink-tamil)', 'var(--font-ink)', 'serif'],
       },
       // Modern Color System
       colors: {

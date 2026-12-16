@@ -27,7 +27,7 @@ export default function AboutClient() {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-6 py-12 md:py-16">
+    <div className="ink-inner max-w-4xl mx-auto px-6 py-12 md:py-16">
       {/* Hero Section */}
       <section className="mb-14 md:mb-16">
         <h1 className="text-4xl md:text-5xl font-playfair font-bold text-foreground mb-4">
@@ -122,7 +122,7 @@ export default function AboutClient() {
             href="https://www.credly.com/org/anthropic/badge/claude-certified-architect-foundations"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-accent-primary text-accent-primary hover:bg-accent-primary hover:text-white transition-all text-sm font-medium"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-accent-primary text-accent-primary hover:bg-accent-primary hover:text-[var(--bg-primary)] transition-all text-sm font-medium"
           >
             <Award className="w-4 h-4" />
             View my CCA-F certification
@@ -203,7 +203,7 @@ export default function AboutClient() {
         <div className="flex flex-wrap gap-4 pt-1">
           <Link
             href="/writer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-accent-primary text-accent-primary hover:bg-accent-primary hover:text-white transition-all text-sm font-medium"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-accent-primary text-accent-primary hover:bg-accent-primary hover:text-[var(--bg-primary)] transition-all text-sm font-medium"
           >
             Explore Writer Profile &amp; Philosophy
             <ArrowRight className="w-4 h-4" />
@@ -239,7 +239,7 @@ export default function AboutClient() {
         <div className="flex flex-wrap gap-4 pt-1">
           <Link
             href="/screenwriter"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-accent-primary text-accent-primary hover:bg-accent-primary hover:text-white transition-all text-sm font-medium"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-accent-primary text-accent-primary hover:bg-accent-primary hover:text-[var(--bg-primary)] transition-all text-sm font-medium"
           >
             Screenwriting Portfolio &amp; Treatments
             <ArrowRight className="w-4 h-4" />
@@ -287,7 +287,7 @@ export default function AboutClient() {
         <div className="flex flex-wrap gap-4 items-center">
           <button
             onClick={handleOpenContact}
-            className="inline-flex items-center gap-2 px-6 py-3 btn-accent rounded-full bg-accent-primary text-white font-medium hover:opacity-90 transition-opacity shadow-sm"
+            className="inline-flex items-center gap-2 px-6 py-3 btn-accent rounded-full bg-accent-primary text-[var(--bg-primary)] font-medium hover:opacity-90 transition-opacity shadow-sm"
           >
             Contact Me
             <ArrowRight className="w-4 h-4" />
@@ -296,7 +296,7 @@ export default function AboutClient() {
             href="https://github.com/ajith2401"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3 rounded-full border border-accent-primary text-accent-primary font-medium hover:bg-accent-primary hover:text-white transition-all"
+            className="px-6 py-3 rounded-full border border-accent-primary text-accent-primary font-medium hover:bg-accent-primary hover:text-[var(--bg-primary)] transition-all"
           >
             GitHub
           </a>
@@ -304,7 +304,7 @@ export default function AboutClient() {
             href="https://www.linkedin.com/in/ajithkumar-r-a6531a232/"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3 rounded-full border border-accent-primary text-accent-primary font-medium hover:bg-accent-primary hover:text-white transition-all"
+            className="px-6 py-3 rounded-full border border-accent-primary text-accent-primary font-medium hover:bg-accent-primary hover:text-[var(--bg-primary)] transition-all"
           >
             LinkedIn
           </a>
