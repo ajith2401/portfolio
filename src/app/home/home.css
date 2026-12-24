@@ -1,0 +1,123 @@
+/* Home page only. Colours, type and buttons come from the Ink system in globals.css. */
+
+/* Same measure and gutters as the navbar and footer, so all left edges line up. */
+.hm-wrap { width: min(68rem, 100% - 2.5rem); margin-inline: auto; }
+@media (min-width: 640px) { .hm-wrap { width: min(68rem, 100% - 4rem); } }
+
+.hm h1, .hm h2 { text-wrap: balance; }
+.hm p { text-wrap: pretty; }
+.hm-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
+.hm-note { font-style: italic; color: var(--text-muted); font-size: 0.9375rem; }
+
+/* Hero: same blue as .ink-duo, so the portrait's shadows melt into the band */
+.hm-hero { background: #1b2c7a; color: #fff; overflow: hidden; }
+.hm-hero .ink-duo { background: #1b2c7a; }
+.hm-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); column-gap: 4rem; }
+.hm-hero-main { align-self: center; padding: 5rem 0; }
+.hm-hero h1 { margin: 0; font-weight: 400; color: #fff; }
+.hm-hero-name { display: block; margin-bottom: 1.5rem; font-size: 1.125rem; line-height: 1.4; color: #c9d0f5; }
+.hm-hero-line { display: block; font-size: clamp(2.625rem, 5.4vw, 4.5rem); line-height: 1.03; letter-spacing: -0.025em; }
+.hm-hero-intro { margin: 1.75rem 0 0; max-width: 35rem; font-size: 1.1875rem; line-height: 1.6; color: #dce1f5; }
+.hm-portrait { min-height: 36rem; }
+
+.hm-creds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; margin: 0; padding: 2rem 0; border-bottom: 1px solid var(--border-color); }
+.hm-creds dt { font-size: 0.9375rem; font-style: italic; color: var(--text-muted); }
+.hm-creds dd { margin: 0.25rem 0 0; font-size: 1.125rem; line-height: 1.35; font-weight: 500; }
+
+/* Sections */
+.hm-part { padding-top: 6rem; }
+.hm-part, .hm-wash { scroll-margin-top: 4rem; }
+.hm-wash { margin-top: 6rem; padding: 5rem 0; background: var(--bg-tertiary); }
+.hm-h h2 { margin: 0; font-size: clamp(2.75rem, 5.5vw, 4.25rem); line-height: 1; font-weight: 500; letter-spacing: -0.025em; }
+.hm-h h2 span { margin-left: 1rem; font-family: var(--tamil-stack); font-size: 0.4em; font-weight: 500; letter-spacing: 0; color: var(--text-secondary); }
+.hm-h p { margin: 1rem 0 0; max-width: 36rem; font-size: 1.25rem; line-height: 1.5; color: var(--text-secondary); }
+
+/* Lead project */
+.hm-lead { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); margin-top: 2.5rem; background: var(--bg-tertiary); }
+.hm-lead-text { padding: 3rem; }
+.hm-lead h3 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.375rem); line-height: 1.12; font-weight: 500; letter-spacing: -0.015em; }
+.hm-lead-text > p { margin: 1.1rem 0 0; font-size: 1.125rem; line-height: 1.6; color: var(--text-secondary); }
+.hm-lead .ink-stack { margin-top: 1.5rem; }
+.hm-lead .ink-stack li, .hm-wash .ink-stack li { border-color: var(--accent-tertiary); }
+.hm-lead-text > .hm-press { font-size: 1rem; }
+.hm-press a { display: inline-block; padding: 0.4rem 0; color: var(--text-primary); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+
+.hm-chat { display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 2.5rem; background: #1b2c7a; }
+.hm-chat ol { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+.hm-chat li { justify-self: start; max-width: 85%; padding: 0.7rem 1rem; border-radius: 1rem 1rem 1rem 0.2rem; background: #fff; color: #1b2c7a; font-size: 1.0625rem; line-height: 1.4; }
+.hm-chat .is-reply { justify-self: end; border-radius: 1rem 1rem 0.2rem 1rem; background: #c9d0f5; }
+.hm-chat figcaption { margin-top: 1.5rem; font-size: 0.875rem; font-style: italic; color: #c9d0f5; }
+
+/* Other projects */
+.hm-projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; margin: 3rem 0 0; padding: 0; list-style: none; }
+.hm-projects h3 { margin: 0; font-size: 1.625rem; line-height: 1.2; font-weight: 500; }
+.hm-projects p { margin: 0.75rem 0 0; font-size: 1.0625rem; line-height: 1.6; color: var(--text-secondary); }
+.hm-projects .hm-note { margin-top: 0.25rem; font-size: 0.9375rem; color: var(--text-muted); }
+
+.hm h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent-tertiary); text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: text-decoration-color 0.2s ease; }
+.hm h3 a:hover { text-decoration-color: currentColor; }
+.hm a:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 4px; }
+.hm-hero a:focus-visible { outline-color: #fff; }
+
+/* Work history */
+.hm-jobs { margin: 2rem 0 0; padding: 0; list-style: none; }
+.hm-jobs li { display: grid; grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 1.5fr); gap: 2rem; align-items: baseline; padding: 1.5rem 0; border-top: 1px solid var(--border-color); }
+.hm-jobs h3 { margin: 0; font-size: 1.375rem; line-height: 1.25; font-weight: 500; }
+.hm-jobs small { display: block; margin-top: 0.2rem; font-size: 1rem; font-weight: 400; color: var(--text-secondary); }
+.hm-jobs p { margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--text-secondary); }
+.hm-jobs .hm-years { color: var(--text-muted); font-variant-numeric: lining-nums; }
+
+/* The longest title is one 22-letter word; keep it on its own line at the 5-up size */
+@media (min-width: 1024px) { .hm .ink-book-t { font-size: 0.8125rem; } }
+
+/* Songs */
+.hm-songs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 2rem; align-items: baseline; margin-top: 3rem; }
+.hm-songs h3 { margin: 0; font-size: 1.25rem; line-height: 1.3; font-weight: 500; }
+.hm-songs ul { display: flex; flex-wrap: wrap; gap: 0 2rem; margin: 0; padding: 0; list-style: none; }
+.hm-songs a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--tamil-stack); font-size: 1.0625rem; font-weight: 500; color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--accent-tertiary); text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
+.hm-songs a:hover { text-decoration-color: currentColor; }
+
+/* Films */
+.hm-films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; margin-top: 2.5rem; }
+.hm-still { aspect-ratio: 2.39 / 1; }
+.hm-films h3 { margin: 1.25rem 0 0; font-size: 1.75rem; line-height: 1.15; font-weight: 500; }
+.hm-films h3 span { display: block; margin-top: 0.35rem; font-family: var(--tamil-stack); font-size: 1.0625rem; color: var(--text-secondary); }
+.hm-films p { margin: 0.75rem 0 0; font-size: 1.0625rem; line-height: 1.6; color: var(--text-secondary); }
+.hm-films .hm-note { font-size: 0.9375rem; color: var(--text-muted); }
+
+@media (max-width: 1023px) {
+  .hm-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); column-gap: 2.5rem; }
+  .hm-hero-main { padding: 3.5rem 0; }
+  .hm-creds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+  .hm-lead-text { padding: 2rem; }
+  .hm-chat { padding: 1.5rem; }
+  .hm-projects { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+  .hm-jobs li { grid-template-columns: 8rem minmax(0, 1fr); gap: 0.6rem 1.5rem; }
+  .hm-jobs li > p:last-child { grid-column: 2; }
+}
+
+@media (max-width: 767px) {
+  .hm-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hm-hero-main { padding: 2.25rem 0 2rem; }
+  .hm-hero-name { margin-bottom: 1rem; font-size: 1rem; }
+  .hm-hero-line { font-size: clamp(2.375rem, 11.5vw, 3.25rem); }
+  .hm-hero-intro { margin-top: 1.25rem; font-size: 1.0625rem; }
+  .hm-hero .hm-ctas { margin-top: 1.75rem; }
+  .hm-portrait { min-height: 0; aspect-ratio: 1 / 1; margin-inline: -1.25rem; }
+  .hm-ctas .ink-btn { flex: 1 1 auto; padding-inline: 1rem; white-space: nowrap; }
+  .hm-creds { gap: 1.25rem; padding: 1.75rem 0; }
+  .hm-creds dt { font-size: 0.875rem; }
+  .hm-creds dd { font-size: 1rem; }
+  .hm-part { padding-top: 4.5rem; }
+  .hm-wash { margin-top: 4.5rem; padding: 4rem 0; }
+  .hm-h p { font-size: 1.125rem; }
+  .hm-lead { grid-template-columns: minmax(0, 1fr); margin-inline: -1.25rem; }
+  .hm-lead-text { padding: 2rem 1.25rem; }
+  .hm-lead-text > p { font-size: 1.0625rem; }
+  .hm-chat { padding: 2rem 1.25rem; }
+  .hm-jobs li { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+  .hm-jobs li > p:last-child { grid-column: 1; }
+  .hm-songs { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin-top: 2.25rem; }
+  .hm-films { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .hm-still { margin-inline: -1.25rem; }
+}
