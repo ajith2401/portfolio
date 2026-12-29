@@ -231,59 +231,53 @@ TechBlogSchema.index({ difficulty: 1, status: 1, publishedAt: -1 });
 TechBlogSchema.index({ 'performance.views': -1, status: 1 });
 
 // Pre-save middleware to generate slug and other fields
-TechBlogSchema.pre('save', async function(next) {
-  try {
-    // Generate slug if not provided or if title has changed
-    if (!this.slug || this.isModified('title')) {
-      const baseSlug = generateAsciiSlug(this.title);
-      
-      if (baseSlug) {
-        // Ensure uniqueness
-        this.slug = await ensureUniqueSlug(
-          baseSlug,
-          async (slug, excludeId) => {
-            const query = { slug };
-            if (excludeId) query._id = { $ne: excludeId };
-            return await this.constructor.findOne(query);
-          },
-          this._id
-        );
-      }
-    }
-
-    if (!this.shortCode) {
-      this.shortCode = await generateUniqueShortCode({
-        excludeModelName: 'TechBlog',
-        excludeId: this._id,
-      });
-    }
-
-    // Auto-generate excerpt if not provided
-    if (!this.excerpt && this.content) {
-      const plainText = this.content.replace(/<[^>]*>/g, ''); // Remove HTML
-      this.excerpt = plainText.substring(0, 250) + (plainText.length > 250 ? '...' : '');
-    }
+TechBlogSchema.pre('save', async function() {
+  // Generate slug if not provided or if title has changed
+  if (!this.slug || this.isModified('title')) {
+    const baseSlug = generateAsciiSlug(this.title);
     
-    // Calculate word count and reading time
-    if (this.content) {
-      const plainText = this.content.replace(/<[^>]*>/g, '');
-      const words = plainText.trim().split(/\s+/).length;
-      this.wordCount = words;
-      this.readTime = Math.max(1, Math.ceil(words / 200)); // 200 words per minute
+    if (baseSlug) {
+      // Ensure uniqueness
+      this.slug = await ensureUniqueSlug(
+        baseSlug,
+        async (slug, excludeId) => {
+          const query = { slug };
+          if (excludeId) query._id = { $ne: excludeId };
+          return await this.constructor.findOne(query);
+        },
+        this._id
+      );
     }
-    
-    // Set published date
-    if (this.isModified('status') && this.status === 'published' && !this.publishedAt) {
-      this.publishedAt = new Date();
-    }
-    
-    // Update lastModified
-    this.lastModified = new Date();
-    
-    next();
-  } catch (error) {
-    next(error);
   }
+
+  if (!this.shortCode) {
+    this.shortCode = await generateUniqueShortCode({
+      excludeModelName: 'TechBlog',
+      excludeId: this._id,
+    });
+  }
+
+  // Auto-generate excerpt if not provided
+  if (!this.excerpt && this.content) {
+    const plainText = this.content.replace(/<[^>]*>/g, ''); // Remove HTML
+    this.excerpt = plainText.substring(0, 250) + (plainText.length > 250 ? '...' : '');
+  }
+  
+  // Calculate word count and reading time
+  if (this.content) {
+    const plainText = this.content.replace(/<[^>]*>/g, '');
+    const words = plainText.trim().split(/\s+/).length;
+    this.wordCount = words;
+    this.readTime = Math.max(1, Math.ceil(words / 200)); // 200 words per minute
+  }
+  
+  // Set published date
+  if (this.isModified('status') && this.status === 'published' && !this.publishedAt) {
+    this.publishedAt = new Date();
+  }
+  
+  // Update lastModified
+  this.lastModified = new Date();
 });
 
 // Static method to find by slug or ObjectId

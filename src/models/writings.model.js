@@ -306,7 +306,7 @@ WritingSchema.index({
 }); // Full-text search
 
 // Structured content: validate against the shared schema, canonicalize, derive the plain-text body.
-WritingSchema.pre('validate', async function (next) {
+WritingSchema.pre('validate', async function () {
   if (!this.slug && this.title) {
     const baseSlug = generateSlug(this.title);
     if (baseSlug) {
@@ -317,97 +317,88 @@ WritingSchema.pre('validate', async function (next) {
   if (this.contentFormat === 'tiptap') {
     const doc = this.content ? canonicalizeDoc(JSON.parse(JSON.stringify(this.content))) : null;
     const result = doc ? validateDoc(doc) : { ok: false, errors: ['content is required for contentFormat "tiptap"'] };
-    if (!result.ok) return next(new Error(`Invalid structured content: ${result.errors.slice(0, 5).join('; ')}`));
+    if (!result.ok) throw new Error(`Invalid structured content: ${result.errors.slice(0, 5).join('; ')}`);
     this.content = doc;
     this.contentSchemaVersion = DOC_SCHEMA_VERSION;
     this.body = docToPlainText(doc);
   }
-  next();
 });
 
 // Query-style writes bypass document validation, so structured content is checked here too.
-function guardStructuredUpdate(next) {
+function guardStructuredUpdate() {
   const raw = this.getUpdate?.() || {};
-  if (Array.isArray(raw)) return next(new Error('Pipeline updates are not allowed on writings'));
+  if (Array.isArray(raw)) throw new Error('Pipeline updates are not allowed on writings');
   const touchesContent = (k) => k === 'content' || k.startsWith('content.');
   let wholeContent;
   let formatTiptap = false;
   for (const [k, v] of Object.entries(raw)) {
     if (!k.startsWith('$')) {
-      if (touchesContent(k)) { if (k !== 'content') return next(new Error('Partial updates to structured content are not allowed')); wholeContent = v; }
+      if (touchesContent(k)) { if (k !== 'content') throw new Error('Partial updates to structured content are not allowed'); wholeContent = v; }
       if (k === 'contentFormat' && v === 'tiptap') formatTiptap = true;
       continue;
     }
     if (v && typeof v === 'object') {
       for (const [f, fv] of Object.entries(v)) {
-        if (k === '$rename' && typeof fv === 'string' && touchesContent(fv)) return next(new Error('Operator $rename on structured content is not allowed'));
+        if (k === '$rename' && typeof fv === 'string' && touchesContent(fv)) throw new Error('Operator $rename on structured content is not allowed');
         if (!touchesContent(f)) { if (k === '$set' && f === 'contentFormat' && fv === 'tiptap') formatTiptap = true; continue; }
         // Only a whole-document replacement via $set is permitted; everything else is rejected.
         if (k === '$set' && f === 'content') wholeContent = fv;
-        else return next(new Error(`Operator ${k} on structured content is not allowed`));
+        else throw new Error(`Operator ${k} on structured content is not allowed`);
       }
     }
   }
   if (wholeContent !== undefined || formatTiptap) {
     const doc = wholeContent ? canonicalizeDoc(JSON.parse(JSON.stringify(wholeContent))) : null;
     const result = doc ? validateDoc(doc) : { ok: false, errors: ['content is required for contentFormat "tiptap"'] };
-    if (!result.ok) return next(new Error(`Invalid structured content: ${result.errors.slice(0, 5).join('; ')}`));
+    if (!result.ok) throw new Error(`Invalid structured content: ${result.errors.slice(0, 5).join('; ')}`);
     const set = raw.$set || (raw.$set = {});
     set.content = doc; set.contentSchemaVersion = DOC_SCHEMA_VERSION; set.body = docToPlainText(doc);
     delete raw.content; delete raw.body;
   }
-  next();
 }
 for (const op of ['findOneAndUpdate', 'updateOne', 'updateMany', 'replaceOne', 'findOneAndReplace']) {
   WritingSchema.pre(op, guardStructuredUpdate);
 }
-WritingSchema.pre('insertMany', function (next, docs) {
+WritingSchema.pre('insertMany', function (docs) {
   for (const d of docs || []) {
     if (d.contentFormat === 'tiptap') {
       const c = d.content ? canonicalizeDoc(JSON.parse(JSON.stringify(d.content))) : null;
-      if (!c || !validateDoc(c).ok) return next(new Error('Invalid structured content'));
+      if (!c || !validateDoc(c).ok) throw new Error('Invalid structured content');
       d.content = c; d.body = docToPlainText(c);
     }
   }
-  next();
 });
 
 // Pre-save middleware to generate slug
-WritingSchema.pre('save', async function(next) {
-  try {
-    if (!this.shortCode) {
-      this.shortCode = await generateUniqueShortCode({
-        excludeModelName: 'Writing',
-        excludeId: this._id,
-      });
-    }
-
-    // Auto-generate excerpt if not provided
-    if (!this.excerpt && this.body) {
-      const plainText = toOneLine(this.body.replace(/<[^>]*>/g, ' ')); // Remove HTML, one line
-      this.excerpt = plainText.substring(0, 300) + (plainText.length > 300 ? '...' : '');
-    }
-    
-    // Calculate word count and reading time
-    if (this.body) {
-      const plainText = this.body.replace(/<[^>]*>/g, '');
-      const words = plainText.trim().split(/\s+/).length;
-      this.wordCount = words;
-      this.readTime = Math.max(1, Math.ceil(words / 200)); // 200 words per minute
-    }
-    
-    // Set published date
-    if (this.isModified('status') && this.status === 'published' && !this.publishedAt) {
-      this.publishedAt = new Date();
-    }
-    
-    // Update lastModified
-    this.lastModified = new Date();
-    
-    next();
-  } catch (error) {
-    next(error);
+WritingSchema.pre('save', async function() {
+  if (!this.shortCode) {
+    this.shortCode = await generateUniqueShortCode({
+      excludeModelName: 'Writing',
+      excludeId: this._id,
+    });
   }
+
+  // Auto-generate excerpt if not provided
+  if (!this.excerpt && this.body) {
+    const plainText = toOneLine(this.body.replace(/<[^>]*>/g, ' ')); // Remove HTML, one line
+    this.excerpt = plainText.substring(0, 300) + (plainText.length > 300 ? '...' : '');
+  }
+  
+  // Calculate word count and reading time
+  if (this.body) {
+    const plainText = this.body.replace(/<[^>]*>/g, '');
+    const words = plainText.trim().split(/\s+/).length;
+    this.wordCount = words;
+    this.readTime = Math.max(1, Math.ceil(words / 200)); // 200 words per minute
+  }
+  
+  // Set published date
+  if (this.isModified('status') && this.status === 'published' && !this.publishedAt) {
+    this.publishedAt = new Date();
+  }
+  
+  // Update lastModified
+  this.lastModified = new Date();
 });
 
 // Static method to find by slug or ObjectId

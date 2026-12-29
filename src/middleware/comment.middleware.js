@@ -4,7 +4,7 @@ import { Writing, TechBlog, Project } from '@/models';
 export async function initializeCommentsArray(doc, Model) {
   if (!doc.comments) {
     // Initialize comments array if it doesn't exist
-    await Model.findByIdAndUpdate(doc._id, { $set: { comments: [] } }, { new: true });
+    await Model.findByIdAndUpdate(doc._id, { $set: { comments: [] } }, { returnDocument: 'after' });
   }
 }
 

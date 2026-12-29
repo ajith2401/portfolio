@@ -62,7 +62,7 @@ export async function PUT(request, props) {
     const service = await PhotoService.findOneAndUpdate(
       { slug },
       { $set: updates },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
     
     if (!service) {

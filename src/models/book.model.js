@@ -204,66 +204,55 @@ BookSchema.index({ averageRating: -1, status: 1 });
 // Slug lifecycle (shared Tamil-aware contract). Existing slugs are NEVER regenerated from the title:
 // published URLs stay stable. A slug is generated only when missing; an explicit slug change records
 // the old slug in slugHistory (used for 301 redirects) and may not clash with another book's slug/history.
-BookSchema.pre('validate', async function(next) {
-  try {
-    const taken = (candidate) => this.constructor.exists({
-      _id: { $ne: this._id },
-      $or: [{ slug: candidate }, { 'slugHistory.slug': candidate }]
-    }).then(Boolean);
+BookSchema.pre('validate', async function() {
+  const taken = (candidate) => this.constructor.exists({
+    _id: { $ne: this._id },
+    $or: [{ slug: candidate }, { 'slugHistory.slug': candidate }]
+  }).then(Boolean);
 
-    if (!this.slug) {
-      const baseSlug = generateSlug(this.title);
-      if (baseSlug) this.slug = await ensureUniqueSlug(baseSlug, taken);
-    } else if (!this.isNew && this.isModified('slug')) {
-      const prev = await this.constructor.findById(this._id).select('slug').lean();
-      if (prev?.slug && prev.slug !== this.slug) {
-        if (await taken(this.slug)) throw new Error(`Slug "${this.slug}" is already used by another book`);
-        if (!this.slugHistory.some((h) => h.slug === prev.slug)) {
-          this.slugHistory.push({ slug: prev.slug, changedAt: new Date() });
-        }
-        this.slugHistory = this.slugHistory.filter((h) => h.slug !== this.slug);
+  if (!this.slug) {
+    const baseSlug = generateSlug(this.title);
+    if (baseSlug) this.slug = await ensureUniqueSlug(baseSlug, taken);
+  } else if (!this.isNew && this.isModified('slug')) {
+    const prev = await this.constructor.findById(this._id).select('slug').lean();
+    if (prev?.slug && prev.slug !== this.slug) {
+      if (await taken(this.slug)) throw new Error(`Slug "${this.slug}" is already used by another book`);
+      if (!this.slugHistory.some((h) => h.slug === prev.slug)) {
+        this.slugHistory.push({ slug: prev.slug, changedAt: new Date() });
       }
+      this.slugHistory = this.slugHistory.filter((h) => h.slug !== this.slug);
     }
-    next();
-  } catch (error) {
-    next(error);
   }
 });
 
 // Pre-save middleware for other derived fields
-BookSchema.pre('save', async function(next) {
-  try {
-    if (!this.shortCode) {
-      this.shortCode = await generateUniqueShortCode({
-        excludeModelName: 'Book',
-        excludeId: this._id,
-      });
-    }
-
-    // Auto-generate meta description if not provided
-    if (!this.metaDescription && this.description) {
-      this.metaDescription = this.description.substring(0, 160);
-    }
-    
-    // Calculate average rating
-    if (this.reviews && this.reviews.length > 0) {
-      const totalRating = this.reviews.reduce((sum, review) => sum + review.rating, 0);
-      this.averageRating = totalRating / this.reviews.length;
-      this.totalReviews = this.reviews.length;
-    }
-    
-    // Set published date if not set
-    if (this.status === 'published' && !this.publishedAt) {
-      this.publishedAt = new Date();
-    }
-    
-    // Update lastModified
-    this.lastModified = new Date();
-    
-    next();
-  } catch (error) {
-    next(error);
+BookSchema.pre('save', async function() {
+  if (!this.shortCode) {
+    this.shortCode = await generateUniqueShortCode({
+      excludeModelName: 'Book',
+      excludeId: this._id,
+    });
   }
+
+  // Auto-generate meta description if not provided
+  if (!this.metaDescription && this.description) {
+    this.metaDescription = this.description.substring(0, 160);
+  }
+  
+  // Calculate average rating
+  if (this.reviews && this.reviews.length > 0) {
+    const totalRating = this.reviews.reduce((sum, review) => sum + review.rating, 0);
+    this.averageRating = totalRating / this.reviews.length;
+    this.totalReviews = this.reviews.length;
+  }
+  
+  // Set published date if not set
+  if (this.status === 'published' && !this.publishedAt) {
+    this.publishedAt = new Date();
+  }
+  
+  // Update lastModified
+  this.lastModified = new Date();
 });
 
 // Static method to find by slug or ObjectId

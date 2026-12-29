@@ -74,64 +74,58 @@ const PhotoServiceSchema = new mongoose.Schema({
 });
 
 // Update timestamp before save
-PhotoServiceSchema.pre('save', function(next) {
+PhotoServiceSchema.pre('save', function() {
   this.updatedAt = new Date();
-  next();
 });
 
 // Generate unique slug from name
-PhotoServiceSchema.pre('save', async function(next) {
-  try {
-    // Only generate slug if name is modified or the document is new
-    if (!this.isModified('name') && this.slug) {
-      return next();
-    }
-    
-    // Generate the base slug from name
-    const baseSlug = this.name
-      .toLowerCase()
-      .replace(/[^\w\s-]/g, '')
-      .replace(/[\s_-]+/g, '-')
-      .replace(/^-+|-+$/g, '');
-    
-    // Check if the slug already exists
-    const model = this.constructor;
-    
-    // Create a regex to find documents with the same base slug
-    // This will match: baseSlug, baseSlug-1, baseSlug-2, etc.
-    const slugRegex = new RegExp(`^${baseSlug}(-[0-9]+)?$`);
-    
-    // Find documents with similar slugs, excluding this document
-    const similarSlugs = await model.find({
-      slug: slugRegex,
-      _id: { $ne: this._id } // Exclude current document when updating
-    }).sort({ slug: -1 });
-    
-    // If no similar slugs found, use the base slug
-    if (similarSlugs.length === 0) {
-      this.slug = baseSlug;
-      return next();
-    }
-    
-    // Find the highest suffix number
-    let highestSuffix = 0;
-    
-    for (const doc of similarSlugs) {
-      const match = doc.slug.match(/-([0-9]+)$/);
-      if (match) {
-        const suffix = parseInt(match[1], 10);
-        if (suffix > highestSuffix) {
-          highestSuffix = suffix;
-        }
+PhotoServiceSchema.pre('save', async function() {
+  // Only generate slug if name is modified or the document is new
+  if (!this.isModified('name') && this.slug) {
+    return;
+  }
+  
+  // Generate the base slug from name
+  const baseSlug = this.name
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, '')
+    .replace(/[\s_-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  
+  // Check if the slug already exists
+  const model = this.constructor;
+  
+  // Create a regex to find documents with the same base slug
+  // This will match: baseSlug, baseSlug-1, baseSlug-2, etc.
+  const slugRegex = new RegExp(`^${baseSlug}(-[0-9]+)?$`);
+  
+  // Find documents with similar slugs, excluding this document
+  const similarSlugs = await model.find({
+    slug: slugRegex,
+    _id: { $ne: this._id } // Exclude current document when updating
+  }).sort({ slug: -1 });
+  
+  // If no similar slugs found, use the base slug
+  if (similarSlugs.length === 0) {
+    this.slug = baseSlug;
+    return;
+  }
+  
+  // Find the highest suffix number
+  let highestSuffix = 0;
+  
+  for (const doc of similarSlugs) {
+    const match = doc.slug.match(/-([0-9]+)$/);
+    if (match) {
+      const suffix = parseInt(match[1], 10);
+      if (suffix > highestSuffix) {
+        highestSuffix = suffix;
       }
     }
-    
-    // Increment the highest suffix and append to the base slug
-    this.slug = `${baseSlug}-${highestSuffix + 1}`;
-    next();
-  } catch (error) {
-    next(error);
   }
+  
+  // Increment the highest suffix and append to the base slug
+  this.slug = `${baseSlug}-${highestSuffix + 1}`;
 });
 
 // Export model

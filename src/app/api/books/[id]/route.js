@@ -149,7 +149,7 @@ export async function GET(request, props) {
     Book.findByIdAndUpdate(
       book._id,
       { $inc: { 'performance.views': 1 } },
-      { new: false }
+      { returnDocument: 'before' }
     ).catch(err => {
       console.error('Error incrementing view count:', err);
     });

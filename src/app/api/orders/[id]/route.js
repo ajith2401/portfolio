@@ -67,7 +67,7 @@ export async function PUT(request, props) {
     const order = await Order.findByIdAndUpdate(
       id,
       { $set: updates },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     ).populate('service');
     
     if (!order) {

@@ -60,9 +60,8 @@ try {
   });
 
   // Auto-update the updatedAt field
-  SubscriberSchema.pre('save', function(next) {
+  SubscriberSchema.pre('save', function() {
     this.updatedAt = Date.now();
-    next();
   });
 
   // Create the model

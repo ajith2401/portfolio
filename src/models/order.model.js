@@ -74,9 +74,8 @@ const OrderSchema = new mongoose.Schema({
 });
 
 // Update timestamp before save
-OrderSchema.pre('save', function(next) {
+OrderSchema.pre('save', function() {
   this.updatedAt = new Date();
-  next();
 });
 
 // Add payment completed method

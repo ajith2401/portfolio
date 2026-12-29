@@ -60,12 +60,11 @@ const CommentSchema = new mongoose.Schema({
 });
 
 // Update timestamp on edit
-CommentSchema.pre('save', function(next) {
+CommentSchema.pre('save', function() {
   if (this.isModified('comment')) {
     this.isEdited = true;
   }
   this.updatedAt = new Date();
-  next();
 });
 
 // Add virtual for getting parent document

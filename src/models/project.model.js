@@ -204,77 +204,70 @@ ProjectSchema.index({ 'technologies.name': 1, status: 1 });
 ProjectSchema.index({ tags: 1, status: 1 });
 
 // Pre-validate middleware to generate base slug if not provided
-ProjectSchema.pre('validate', function(next) {
+ProjectSchema.pre('validate', function() {
   if (!this.slug && this.title) {
     this.slug = generateAsciiSlug(this.title);
   }
-  next();
 });
 
 // Pre-save middleware to generate slug and other fields
-ProjectSchema.pre('save', async function(next) {
-  try {
-    // Generate slug if not provided or if title has changed
-    if (!this.slug || this.isModified('title')) {
-      const baseSlug = generateAsciiSlug(this.title);
-      
-      if (baseSlug) {
-        // Ensure uniqueness
-        this.slug = await ensureUniqueSlug(
-          baseSlug,
-          async (slug, excludeId) => {
-            const query = { slug };
-            if (excludeId) query._id = { $ne: excludeId };
-            return await this.constructor.findOne(query);
-          },
-          this._id
-        );
-      }
-    }
+ProjectSchema.pre('save', async function() {
+  // Generate slug if not provided or if title has changed
+  if (!this.slug || this.isModified('title')) {
+    const baseSlug = generateAsciiSlug(this.title);
     
-    if (!this.shortCode) {
-      this.shortCode = await generateUniqueShortCode({
-        excludeModelName: 'Project',
-        excludeId: this._id,
-      });
+    if (baseSlug) {
+      // Ensure uniqueness
+      this.slug = await ensureUniqueSlug(
+        baseSlug,
+        async (slug, excludeId) => {
+          const query = { slug };
+          if (excludeId) query._id = { $ne: excludeId };
+          return await this.constructor.findOne(query);
+        },
+        this._id
+      );
     }
-
-    // Auto-generate meta description if not provided
-    if (!this.metaDescription && this.shortDescription) {
-      this.metaDescription = this.shortDescription.substring(0, 160);
-    }
-    
-    // Set published date
-    if (this.isModified('status') && this.status === 'published' && !this.publishedAt) {
-      this.publishedAt = new Date();
-    }
-    
-    // Calculate project duration if dates are set
-    if (this.timeline?.started && this.timeline?.completed) {
-      const start = new Date(this.timeline.started);
-      const end = new Date(this.timeline.completed);
-      const diffTime = Math.abs(end - start);
-      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-      
-      if (diffDays < 30) {
-        this.timeline.duration = `${diffDays} days`;
-      } else if (diffDays < 365) {
-        const months = Math.ceil(diffDays / 30);
-        this.timeline.duration = `${months} month${months > 1 ? 's' : ''}`;
-      } else {
-        const years = Math.floor(diffDays / 365);
-        const remainingMonths = Math.ceil((diffDays % 365) / 30);
-        this.timeline.duration = `${years} year${years > 1 ? 's' : ''}${remainingMonths > 0 ? ` ${remainingMonths} month${remainingMonths > 1 ? 's' : ''}` : ''}`;
-      }
-    }
-    
-    // Update lastModified
-    this.lastModified = new Date();
-    
-    next();
-  } catch (error) {
-    next(error);
   }
+  
+  if (!this.shortCode) {
+    this.shortCode = await generateUniqueShortCode({
+      excludeModelName: 'Project',
+      excludeId: this._id,
+    });
+  }
+
+  // Auto-generate meta description if not provided
+  if (!this.metaDescription && this.shortDescription) {
+    this.metaDescription = this.shortDescription.substring(0, 160);
+  }
+  
+  // Set published date
+  if (this.isModified('status') && this.status === 'published' && !this.publishedAt) {
+    this.publishedAt = new Date();
+  }
+  
+  // Calculate project duration if dates are set
+  if (this.timeline?.started && this.timeline?.completed) {
+    const start = new Date(this.timeline.started);
+    const end = new Date(this.timeline.completed);
+    const diffTime = Math.abs(end - start);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    
+    if (diffDays < 30) {
+      this.timeline.duration = `${diffDays} days`;
+    } else if (diffDays < 365) {
+      const months = Math.ceil(diffDays / 30);
+      this.timeline.duration = `${months} month${months > 1 ? 's' : ''}`;
+    } else {
+      const years = Math.floor(diffDays / 365);
+      const remainingMonths = Math.ceil((diffDays % 365) / 30);
+      this.timeline.duration = `${years} year${years > 1 ? 's' : ''}${remainingMonths > 0 ? ` ${remainingMonths} month${remainingMonths > 1 ? 's' : ''}` : ''}`;
+    }
+  }
+  
+  // Update lastModified
+  this.lastModified = new Date();
 });
 
 // Static method to find by slug or ObjectId
