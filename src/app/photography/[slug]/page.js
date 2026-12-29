@@ -652,7 +652,7 @@ const verifyPhoneOtp = async () => {
                   name="name"
                   value={bookingForm.name}
                   onChange={handleInputChange}
-                  className={`${formErrors.name ? 'border-red-500' : 'border-color'} focus:ring-primary focus:border-primary`}
+                  className={`${formErrors.name ? 'border-red-500' : 'border-border-color'} focus:ring-primary focus:border-primary`}
                   placeholder="Enter your full name"
                 />
                 {formErrors.name && (
@@ -671,7 +671,7 @@ const verifyPhoneOtp = async () => {
                     name="email"
                     value={bookingForm.email}
                     onChange={handleInputChange}
-                    className={`${formErrors.email ? 'border-red-500' : 'border-color'} flex-1 focus:ring-primary focus:border-primary`}
+                    className={`${formErrors.email ? 'border-red-500' : 'border-border-color'} flex-1 focus:ring-primary focus:border-primary`}
                     placeholder="Enter your email"
                     disabled={emailVerified}
                   />
@@ -703,7 +703,7 @@ const verifyPhoneOtp = async () => {
                         maxLength={6}
                         value={emailOtp}
                         onChange={(e) => setEmailOtp(e.target.value)}
-                        className="border-color focus:ring-primary focus:border-primary"
+                        className="border-border-color focus:ring-primary focus:border-primary"
                       />
                       <Button 
                         type="button" 
@@ -728,7 +728,7 @@ const verifyPhoneOtp = async () => {
                   name="phone"
                   value={bookingForm.phone}
                   onChange={handleInputChange}
-                  className={`${formErrors.phone ? 'border-red-500' : 'border-color'} mb-2 focus:ring-primary focus:border-primary`}
+                  className={`${formErrors.phone ? 'border-red-500' : 'border-border-color'} mb-2 focus:ring-primary focus:border-primary`}
                   placeholder="Enter your 10-digit phone number"
                   maxLength={10}
                   disabled={phoneVerified}
@@ -792,7 +792,7 @@ const verifyPhoneOtp = async () => {
                       value={bookingForm.date}
                       onChange={handleInputChange}
                       min={new Date().toISOString().split('T')[0]}
-                      className={`${formErrors.date ? 'border-red-500' : 'border-color'} pr-10 focus:ring-primary focus:border-primary`}
+                      className={`${formErrors.date ? 'border-red-500' : 'border-border-color'} pr-10 focus:ring-primary focus:border-primary`}
                     />
                     <svg xmlns="http://www.w3.org/2000/svg" className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 text-[var(--text-muted)] pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -810,7 +810,7 @@ const verifyPhoneOtp = async () => {
                       name="time"
                       value={bookingForm.time}
                       onChange={handleInputChange}
-                      className={`w-full h-10 px-3 py-2 rounded-md border ${formErrors.time ? 'border-red-500' : 'border-color'} focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary`}
+                      className={`w-full h-10 px-3 py-2 rounded-md border ${formErrors.time ? 'border-red-500' : 'border-border-color'} focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary`}
                     >
                       <option value="">Select a time</option>
                       {timeSlots.map(slot => (
@@ -836,7 +836,7 @@ const verifyPhoneOtp = async () => {
                   name="location"
                   value={bookingForm.location}
                   onChange={handleInputChange}
-                  className={`${formErrors.location ? 'border-red-500' : 'border-color'} focus:ring-primary focus:border-primary`}
+                  className={`${formErrors.location ? 'border-red-500' : 'border-border-color'} focus:ring-primary focus:border-primary`}
                   placeholder="Enter the event location"
                 />
                 {formErrors.location && (
@@ -854,7 +854,7 @@ const verifyPhoneOtp = async () => {
                       <select
                         value={bookingForm.selectedOptions[option.name] || ''}
                         onChange={(e) => handleOptionChange(option.name, e.target.value)}
-                        className="w-full h-10 px-3 py-2 rounded-md border border-color focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+                        className="w-full h-10 px-3 py-2 rounded-md border border-border-color focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
                       >
                         {option.values.map((value, vidx) => (
                           <option key={vidx} value={value}>
@@ -877,7 +877,7 @@ const verifyPhoneOtp = async () => {
                   value={bookingForm.notes}
                   onChange={handleInputChange}
                   rows={3}
-                  className="w-full rounded-md border border-color focus:ring-primary focus:border-primary p-2 text-foreground"
+                  className="w-full rounded-md border border-border-color focus:ring-primary focus:border-primary p-2 text-foreground"
                   placeholder="Any specific requirements or notes"
                 />
               </div>
@@ -889,7 +889,7 @@ const verifyPhoneOtp = async () => {
             <div className="space-y-4 animate-fade-in">
               <h3 className="font-medium text-primary">Review Your Booking</h3>
               
-              <div className="bg-[var(--bg-tertiary)] rounded-lg p-4 border border-color">
+              <div className="bg-[var(--bg-tertiary)] rounded-lg p-4 border border-border-color">
                 {/* Service Details */}
                 <div className="flex items-center gap-3 pb-3 border-b">
                   {service.images?.thumbnail && (
@@ -983,7 +983,7 @@ const verifyPhoneOtp = async () => {
           )}
           
           {/* Form Navigation */}
-          <div className="flex justify-between pt-4 border-t border-color">
+          <div className="flex justify-between pt-4 border-t border-border-color">
             {currentStep > 1 ? (
               <Button 
                 type="button" 

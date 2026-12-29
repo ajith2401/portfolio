@@ -235,7 +235,7 @@ export default function ProjectDetailClient({ project, projectId }) {
           )}
         </div>
 
-        <div className="w-full border-b border-color my-12 md:my-16" />
+        <div className="w-full border-b border-border-color my-12 md:my-16" />
 
         {/* Related Projects */}
         {Array.isArray(relatedProjects) && relatedProjects.length > 0 ? (

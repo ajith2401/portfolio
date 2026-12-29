@@ -136,7 +136,7 @@ export default function ScreenwriterPage() {
 
         {/* Hero Section */}
         <header className="mb-14 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tertiary border border-color text-xs font-semibold text-accent-primary uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tertiary border border-border-color text-xs font-semibold text-accent-primary uppercase tracking-wider">
             <Clapperboard className="w-3.5 h-3.5" />
             <span>Screenwriting &amp; Dramatic Narrative</span>
           </div>
@@ -149,16 +149,16 @@ export default function ScreenwriterPage() {
           </p>
 
           <div className="flex flex-wrap gap-2 pt-2">
-            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
+            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-border-color text-secondary">
               Feature Screenplay Treatments
             </span>
-            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
+            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-border-color text-secondary">
               Short Film Scripts
             </span>
-            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
+            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-border-color text-secondary">
               Dialogue Writing &amp; Subtext
             </span>
-            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
+            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-border-color text-secondary">
               Literary Background
             </span>
           </div>
@@ -174,7 +174,7 @@ export default function ScreenwriterPage() {
         </div>
 
         {/* Section: Screenwriting Approach & Philosophy */}
-        <section className="mb-16 border-t border-color/40 pt-10 space-y-6">
+        <section className="mb-16 border-t border-border-color pt-10 space-y-6">
           <h2 className="font-playfair text-2xl md:text-3xl font-bold text-foreground">
             Storytelling Philosophy &amp; Narrative Craft
           </h2>
@@ -212,7 +212,7 @@ export default function ScreenwriterPage() {
         </section>
 
         {/* Section: Original Scripts & Narrative Treatments in Development */}
-        <section className="mb-16 border-t border-color/40 pt-10">
+        <section className="mb-16 border-t border-border-color pt-10">
           <div className="mb-8">
             <h2 className="font-playfair text-2xl md:text-3xl font-bold text-foreground">
               Screenplays &amp; Treatments in Development
@@ -234,7 +234,7 @@ export default function ScreenwriterPage() {
                       {project.title}
                     </h3>
                   </div>
-                  <span className="text-xs px-3 py-1 rounded-lg bg-tertiary border border-color text-secondary font-medium">
+                  <span className="text-xs px-3 py-1 rounded-lg bg-tertiary border border-border-color text-secondary font-medium">
                     {project.genre}
                   </span>
                 </div>
@@ -243,7 +243,7 @@ export default function ScreenwriterPage() {
                   <strong>Logline:</strong> {project.logline}
                 </p>
 
-                <div className="pt-2 border-t border-color/40 grid sm:grid-cols-2 gap-4 text-xs text-secondary">
+                <div className="pt-2 border-t border-border-color grid sm:grid-cols-2 gap-4 text-xs text-secondary">
                   <div>
                     <span className="text-secondary-400 uppercase tracking-wider font-semibold block mb-1">Themes</span>
                     {project.themes}
@@ -257,13 +257,13 @@ export default function ScreenwriterPage() {
             ))}
           </div>
 
-          <div className="mt-8 p-4 rounded-xl bg-tertiary/40 border border-color text-xs text-secondary text-center">
+          <div className="mt-8 p-4 rounded-xl bg-tertiary/40 border border-border-color text-xs text-secondary text-center">
             Note: Full screenplay drafts, step outlines, and treatments are shared selectively under mutual confidentiality for serious production or directorial discussions.
           </div>
         </section>
 
         {/* Section: Connection to Author Identity & Directorial Vision */}
-        <section className="mb-16 border-t border-color/40 pt-10 space-y-6">
+        <section className="mb-16 border-t border-border-color pt-10 space-y-6">
           <h2 className="font-playfair text-2xl md:text-3xl font-bold text-foreground">
             Connecting Literature, Scriptwriting &amp; Direction
           </h2>
@@ -297,7 +297,7 @@ export default function ScreenwriterPage() {
         </section>
 
         {/* Section: Frequently Asked Questions (AEO Optimized) */}
-        <section className="mb-16 border-t border-color/40 pt-10 space-y-6">
+        <section className="mb-16 border-t border-border-color pt-10 space-y-6">
           <div className="flex items-center gap-2">
             <HelpCircle className="w-5 h-5 text-accent-primary" />
             <h2 className="font-playfair text-2xl md:text-3xl font-bold text-foreground">
@@ -319,7 +319,7 @@ export default function ScreenwriterPage() {
         </section>
 
         {/* Collaboration Footer */}
-        <footer className="border-t border-color/40 pt-10 text-center space-y-4">
+        <footer className="border-t border-border-color pt-10 text-center space-y-4">
           <h2 className="font-playfair text-2xl font-bold text-foreground">
             Interested in Reviewing a Screenplay or Collaborating?
           </h2>

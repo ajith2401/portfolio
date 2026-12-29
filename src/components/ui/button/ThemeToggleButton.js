@@ -14,8 +14,8 @@ export const ThemeToggleAnimated = () => {
       className={`
         relative p-3 rounded-xl transition-all duration-300
         ${isDark
-          ? 'bg-tertiary border border-color hover:bg-secondary shadow-lg'
-          : 'bg-card border border-color hover:bg-secondary shadow-lg'}
+          ? 'bg-tertiary border border-border-color hover:bg-secondary shadow-lg'
+          : 'bg-card border border-border-color hover:bg-secondary shadow-lg'}
         hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary
       `}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}

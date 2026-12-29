@@ -6,7 +6,7 @@ export function Badge({ variant = 'default', className = '', children, ...props 
     default: 'bg-accent-primary text-[var(--bg-primary)]',
     secondary: 'bg-tertiary text-primary',
     destructive: 'bg-error text-white',
-    outline: 'border border-color text-primary',
+    outline: 'border border-border-color text-primary',
     success: 'bg-success text-white',
     warning: 'bg-warning text-white',
     info: 'bg-info text-white',

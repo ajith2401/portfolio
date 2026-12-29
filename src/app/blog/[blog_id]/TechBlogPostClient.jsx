@@ -104,15 +104,15 @@ export default function TechBlogPostClient({ blog, blogId }) {
           </div>
         )}
         
-        <div className="w-full border-b border-color my-12 md:my-16" />
+        <div className="w-full border-b border-border-color my-12 md:my-16" />
         
         {/* Comments Section */}
         <section className="mb-8 md:mb-14 mt-12">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-0 mb-6 sm:mb-8">
             <h2 className="ink-section-h !mb-0">Reader Comments</h2>
             <div className="flex gap-2">
-              <button className="p-1.5 sm:p-2 rounded-full border border-color">&larr;</button>
-              <button className="p-1.5 sm:p-2 rounded-full border border-color">&rarr;</button>
+              <button className="p-1.5 sm:p-2 rounded-full border border-border-color">&larr;</button>
+              <button className="p-1.5 sm:p-2 rounded-full border border-border-color">&rarr;</button>
             </div>
           </div>
           
@@ -134,7 +134,7 @@ export default function TechBlogPostClient({ blog, blogId }) {
         {/* Rating Form */}
         <RatingForm contentType="TechBlog" contentId={blogId} />
         
-        <div className="w-full border-b border-color my-12 md:my-16" />
+        <div className="w-full border-b border-border-color my-12 md:my-16" />
         
         {/* Related Posts */}
         {relatedPosts && relatedPosts.length > 0 && (
@@ -184,7 +184,7 @@ export default function TechBlogPostClient({ blog, blogId }) {
                       </span>
                     </div>
 
-                    <div className="w-full border-b border-color" />
+                    <div className="w-full border-b border-border-color" />
                   </div>
                 </Link>
               ))}

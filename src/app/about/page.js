@@ -59,7 +59,7 @@ export default function About() {
       />
       <AboutClient />
       <section aria-labelledby="experience" className="max-w-4xl mx-auto px-6 pb-4">
-        <h2 id="experience" className="text-2xl md:text-3xl font-playfair font-bold text-foreground mb-6 border-t border-color/40 pt-10">
+        <h2 id="experience" className="text-2xl md:text-3xl font-playfair font-bold text-foreground mb-6 border-t border-border-color pt-10">
           Experience
         </h2>
         <ol className="space-y-4">
@@ -82,7 +82,7 @@ export default function About() {
       </section>
       {/* Answer-first facts, server-rendered so crawlers and AI answer engines read them without JS. */}
       <section aria-labelledby="quick-answers" className="max-w-4xl mx-auto px-6 pb-16">
-        <h2 id="quick-answers" className="text-2xl md:text-3xl font-playfair font-bold text-foreground mb-6 border-t border-color/40 pt-10">
+        <h2 id="quick-answers" className="text-2xl md:text-3xl font-playfair font-bold text-foreground mb-6 border-t border-border-color pt-10">
           Quick answers
         </h2>
         <dl className="space-y-5">

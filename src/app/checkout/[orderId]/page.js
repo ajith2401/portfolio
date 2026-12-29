@@ -215,7 +215,7 @@ export default function CheckoutPage() {
         </Alert>
       )}
       
-      <div className="bg-[var(--bg-secondary)] shadow-none border border-color rounded-lg overflow-hidden mb-6">
+      <div className="bg-[var(--bg-secondary)] shadow-none border border-border-color rounded-lg overflow-hidden mb-6">
         <div className="p-6 border-b">
           <h2 className="text-lg font-semibold">Order Summary</h2>
         </div>

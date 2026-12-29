@@ -142,7 +142,7 @@ export default function FilmmakerPage() {
 
         {/* Hero Section */}
         <header className="mb-14 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tertiary border border-color text-xs font-semibold text-accent-primary uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tertiary border border-border-color text-xs font-semibold text-accent-primary uppercase tracking-wider">
             <Film className="w-3.5 h-3.5" />
             <span>Independent Cinema &amp; Visual Direction</span>
           </div>
@@ -155,23 +155,23 @@ export default function FilmmakerPage() {
           </p>
 
           <div className="flex flex-wrap gap-2 pt-2">
-            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
+            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-border-color text-secondary">
               Directorial Vision in Development
             </span>
-            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
+            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-border-color text-secondary">
               Independent Short Films
             </span>
-            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
+            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-border-color text-secondary">
               Visual Poetry &amp; Music
             </span>
-            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
+            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-border-color text-secondary">
               Authentic Social Realism
             </span>
           </div>
         </header>
 
         {/* Section: Directorial Vision & Philosophy */}
-        <section className="mb-16 border-t border-color/40 pt-10 space-y-6">
+        <section className="mb-16 border-t border-border-color pt-10 space-y-6">
           <h2 className="font-playfair text-2xl md:text-3xl font-bold text-foreground">
             Directorial Vision &amp; Aesthetic Principles
           </h2>
@@ -206,7 +206,7 @@ export default function FilmmakerPage() {
         </section>
 
         {/* Section: Projects in Development */}
-        <section className="mb-16 border-t border-color/40 pt-10">
+        <section className="mb-16 border-t border-border-color pt-10">
           <div className="mb-8">
             <h2 className="font-playfair text-2xl md:text-3xl font-bold text-foreground">
               Directorial Works &amp; Film Projects in Development
@@ -235,7 +235,7 @@ export default function FilmmakerPage() {
                       {item.title}
                     </h3>
                   </div>
-                  <span className="text-xs px-3 py-1 rounded-lg bg-tertiary border border-color text-secondary font-medium">
+                  <span className="text-xs px-3 py-1 rounded-lg bg-tertiary border border-border-color text-secondary font-medium">
                     Role: {item.role}
                   </span>
                 </div>
@@ -244,7 +244,7 @@ export default function FilmmakerPage() {
                   <strong>Concept:</strong> {item.synopsis}
                 </p>
 
-                <div className="pt-2 border-t border-color/40 grid sm:grid-cols-2 gap-4 text-xs text-secondary">
+                <div className="pt-2 border-t border-border-color grid sm:grid-cols-2 gap-4 text-xs text-secondary">
                   <div>
                     <span className="text-secondary-400 uppercase tracking-wider font-semibold block mb-1">Visual Medium &amp; Style</span>
                     {item.medium}
@@ -259,13 +259,13 @@ export default function FilmmakerPage() {
             ))}
           </div>
 
-          <div className="mt-8 p-5 rounded-xl bg-tertiary/50 border border-color text-xs text-secondary leading-relaxed">
+          <div className="mt-8 p-5 rounded-xl bg-tertiary/50 border border-border-color text-xs text-secondary leading-relaxed">
             <strong className="text-foreground">Commitment to Integrity:</strong> Ajithkumar R values transparent professional attribution. He does not fabricate commercial theatrical credits or inflate roles. His filmmaking identity represents an active, dedicated path of independent cinema study, short-film direction, and narrative development.
           </div>
         </section>
 
         {/* Section: Connecting Literature & Screenplay */}
-        <section className="mb-16 border-t border-color/40 pt-10 space-y-6">
+        <section className="mb-16 border-t border-border-color pt-10 space-y-6">
           <h2 className="font-playfair text-2xl md:text-3xl font-bold text-foreground">
             Explore Associated Creative Disciplines
           </h2>
@@ -299,7 +299,7 @@ export default function FilmmakerPage() {
         </section>
 
         {/* Section: Frequently Asked Questions (AEO Optimized) */}
-        <section className="mb-16 border-t border-color/40 pt-10 space-y-6">
+        <section className="mb-16 border-t border-border-color pt-10 space-y-6">
           <div className="flex items-center gap-2">
             <HelpCircle className="w-5 h-5 text-accent-primary" />
             <h2 className="font-playfair text-2xl md:text-3xl font-bold text-foreground">
@@ -321,7 +321,7 @@ export default function FilmmakerPage() {
         </section>
 
         {/* Collaboration Footer */}
-        <footer className="border-t border-color/40 pt-10 text-center space-y-4">
+        <footer className="border-t border-border-color pt-10 text-center space-y-4">
           <h2 className="font-playfair text-2xl font-bold text-foreground">
             Collaborate on Independent Film Projects
           </h2>

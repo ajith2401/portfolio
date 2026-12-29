@@ -11,7 +11,7 @@ import { useGetPhotoServicesQuery } from '@/services/api';
 // Components for the page
 const PhotoServiceCard = ({ service }) => {
   return (
-    <div className="bg-[var(--bg-secondary)] shadow-none border border-color rounded-lg overflow-hidden transition-transform hover:shadow-lg hover:-translate-y-1">
+    <div className="bg-[var(--bg-secondary)] shadow-none border border-border-color rounded-lg overflow-hidden transition-transform hover:shadow-lg hover:-translate-y-1">
       <div className="relative h-48 w-full">
         {service.images?.thumbnail ? (
           <Image 

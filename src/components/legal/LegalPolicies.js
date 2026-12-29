@@ -29,7 +29,7 @@ export const LegalPoliciesLayout = ({ children, title, backUrl = null }) => {
           {children}
         </div>
         
-        <div className="mt-12 pt-8 border-t border-color">
+        <div className="mt-12 pt-8 border-t border-border-color">
           <p className="text-sm italic text-[var(--text-muted)]">
             Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
           </p>

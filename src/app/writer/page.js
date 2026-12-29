@@ -177,7 +177,7 @@ export default async function WriterPage() {
 
         {/* Hero Section */}
         <header className="mb-14 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tertiary border border-color text-xs font-semibold text-accent-primary uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tertiary border border-border-color text-xs font-semibold text-accent-primary uppercase tracking-wider">
             <PenTool className="w-3.5 h-3.5" />
             <span>Tamil Author &amp; Literary Portfolio</span>
           </div>
@@ -190,23 +190,23 @@ export default async function WriterPage() {
           </p>
 
           <div className="flex flex-wrap gap-2 pt-2">
-            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
+            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-border-color text-secondary">
               5 Published Collections
             </span>
-            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
+            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-border-color text-secondary">
               {archiveCount} Poems, Stories &amp; Essays
             </span>
-            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
+            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-border-color text-secondary">
               Tamil Song Lyrics
             </span>
-            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
+            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-border-color text-secondary">
               Screenplays in Development
             </span>
           </div>
         </header>
 
         {/* Section: Literary Biography & Themes */}
-        <section className="mb-16 border-t border-color/40 pt-10 space-y-6">
+        <section className="mb-16 border-t border-border-color pt-10 space-y-6">
           <h2 className="font-playfair text-2xl md:text-3xl font-bold text-foreground">
             Literary Background &amp; Writing Philosophy
           </h2>
@@ -244,7 +244,7 @@ export default async function WriterPage() {
         </section>
 
         {/* Section: Published Books */}
-        <section className="mb-16 border-t border-color/40 pt-10">
+        <section className="mb-16 border-t border-border-color pt-10">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
             <div>
               <h2 className="font-playfair text-2xl md:text-3xl font-bold text-foreground">
@@ -286,7 +286,7 @@ export default async function WriterPage() {
                     <p className="text-xs text-secondary line-clamp-3 pt-1">{book.description}</p>
                   </div>
                 </div>
-                <div className="p-4 pt-0 border-t border-color/30 mt-3 flex justify-between items-center text-xs">
+                <div className="p-4 pt-0 border-t border-border-color mt-3 flex justify-between items-center text-xs">
                   <Link href={`/spotlight/${encodeURIComponent(book.slug)}`} className="text-accent-primary font-semibold hover:underline">
                     Read Excerpt &amp; Info →
                   </Link>
@@ -302,7 +302,7 @@ export default async function WriterPage() {
         </section>
 
         {featuredPoems.length > 0 && (
-          <section className="mb-16 border-t border-color/40 pt-10" aria-labelledby="featured-poems-heading">
+          <section className="mb-16 border-t border-border-color pt-10" aria-labelledby="featured-poems-heading">
             <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
               <h2 id="featured-poems-heading" className="font-playfair text-2xl md:text-3xl font-bold text-foreground">
                 Read a Few Poems
@@ -319,7 +319,7 @@ export default async function WriterPage() {
                     className="modern-card !p-5 rounded-xl flex h-full flex-col hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
                   >
                     <h3 lang="ta" className="font-semibold text-foreground leading-snug">{poem.title}</h3>
-                    <div lang="ta" className="mt-3 flex-1 border-l-2 border-color pl-3 text-sm leading-7 text-secondary">
+                    <div lang="ta" className="mt-3 flex-1 border-l-2 border-border-color pl-3 text-sm leading-7 text-secondary">
                       {poem.preview.lines.map((line, i) => (
                         <p key={i}>{line}</p>
                       ))}
@@ -334,8 +334,8 @@ export default async function WriterPage() {
         )}
 
         {/* Section: Quill Archive Integration */}
-        <section className="mb-16 border-t border-color/40 pt-10">
-          <div className="p-8 rounded-2xl bg-tertiary/40 border border-color flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <section className="mb-16 border-t border-border-color pt-10">
+          <div className="p-8 rounded-2xl bg-tertiary/40 border border-border-color flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div className="space-y-2 max-w-xl">
               <span className="text-xs font-semibold uppercase tracking-wider text-accent-primary">Digital Literary Archive</span>
               <h2 className="font-playfair text-2xl font-bold text-foreground">
@@ -356,7 +356,7 @@ export default async function WriterPage() {
         </section>
 
         {/* Section: Connection to Screenwriting & Film */}
-        <section className="mb-16 border-t border-color/40 pt-10 space-y-4">
+        <section className="mb-16 border-t border-border-color pt-10 space-y-4">
           <h2 className="font-playfair text-2xl md:text-3xl font-bold text-foreground">
             From Poetry to Cinema: Screenwriting &amp; Direction
           </h2>
@@ -381,7 +381,7 @@ export default async function WriterPage() {
         </section>
 
         {/* Section: Frequently Asked Questions (AEO Optimized) */}
-        <section className="mb-16 border-t border-color/40 pt-10 space-y-6">
+        <section className="mb-16 border-t border-border-color pt-10 space-y-6">
           <div className="flex items-center gap-2">
             <HelpCircle className="w-5 h-5 text-accent-primary" />
             <h2 className="font-playfair text-2xl md:text-3xl font-bold text-foreground">
@@ -403,7 +403,7 @@ export default async function WriterPage() {
         </section>
 
         {/* Contact / Collaboration Callout */}
-        <footer className="border-t border-color/40 pt-10 text-center space-y-4">
+        <footer className="border-t border-border-color pt-10 text-center space-y-4">
           <h2 className="font-playfair text-2xl font-bold text-foreground">
             Connect for Literary Readings, Talks or Publications
           </h2>

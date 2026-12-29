@@ -197,7 +197,7 @@ const ContactForm = ({ isOpen, onClose }) => {
                 <label
                   key={t.value}
                   className={`flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent-primary ${
-                    formData.topic === t.value ? 'border-[var(--text-primary)] bg-tertiary font-medium' : 'border-color'
+                    formData.topic === t.value ? 'border-[var(--text-primary)] bg-tertiary font-medium' : 'border-border-color'
                   }`}
                 >
                   <input

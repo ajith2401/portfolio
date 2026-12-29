@@ -119,7 +119,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav ref={navRef} className="ink-nav sticky top-0 z-50 w-full border-b border-color">
+      <nav ref={navRef} className="ink-nav sticky top-0 z-50 w-full border-b border-border-color">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
           <Link
             href="/"
@@ -136,7 +136,7 @@ const Navbar = () => {
           <div className="flex items-center gap-1 lg:hidden">
             <ThemeToggleAnimated />
             <button
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-color px-4 text-[0.9375rem] text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border-color px-4 text-[0.9375rem] text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-expanded={isMenuOpen}
             >
@@ -177,7 +177,7 @@ const Navbar = () => {
                     </button>
                     {openGroup === entry.label && (
                       <div id={`nav-group-${entry.label}`} className="absolute left-0 top-full z-50 pt-2">
-                        <ul className="min-w-[16rem] border border-color bg-[var(--bg-secondary)] py-1.5 shadow-[0_18px_40px_-18px_var(--shadow-strong)]">
+                        <ul className="min-w-[16rem] border border-border-color bg-[var(--bg-secondary)] py-1.5 shadow-[0_18px_40px_-18px_var(--shadow-strong)]">
                           {entry.items.map((item) => (
                             <li key={item.href}>
                               <Link
@@ -218,11 +218,11 @@ const Navbar = () => {
 
         {/* Mobile menu */}
         {isMenuOpen && (
-          <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-color bg-[var(--bg-primary)] px-5 pb-6 pt-2 lg:hidden">
+          <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-border-color bg-[var(--bg-primary)] px-5 pb-6 pt-2 lg:hidden">
             <ul className="flex flex-col">
               {NAV.map((entry) =>
                 entry.items ? (
-                  <li key={entry.label} className="border-b border-color py-3">
+                  <li key={entry.label} className="border-b border-border-color py-3">
                     <p className="pb-1 text-[0.875rem] italic text-[var(--text-muted)]">{entry.label}</p>
                     <ul>
                       {entry.items.map((item) => (
@@ -241,7 +241,7 @@ const Navbar = () => {
                     </ul>
                   </li>
                 ) : (
-                  <li key={entry.href} className="border-b border-color py-3">
+                  <li key={entry.href} className="border-b border-border-color py-3">
                     <Link
                       href={entry.href}
                       onClick={() => setIsMenuOpen(false)}

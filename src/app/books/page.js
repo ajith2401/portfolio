@@ -221,7 +221,7 @@ export default async function BooksPage() {
 
         {/* Hero Section */}
         <header className="mb-14 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tertiary border border-color text-xs font-semibold text-accent-primary uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tertiary border border-border-color text-xs font-semibold text-accent-primary uppercase tracking-wider">
             <BookOpen className="w-3.5 h-3.5" />
             <span>Complete Literary Bibliography</span>
           </div>
@@ -234,13 +234,13 @@ export default async function BooksPage() {
           </p>
 
           <div className="flex flex-wrap gap-2 pt-2">
-            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
+            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-border-color text-secondary">
               5 Published Volumes (2017–2021)
             </span>
-            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
+            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-border-color text-secondary">
               Tamil Literature (தமிழ் இலக்கியம்)
             </span>
-            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-color text-secondary">
+            <span className="px-3 py-1 rounded-full text-xs bg-tertiary border border-border-color text-secondary">
               Published with Recognized Tamil Houses
             </span>
           </div>
@@ -281,7 +281,7 @@ export default async function BooksPage() {
                     {book.description}
                   </p>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 py-2 border-y border-color/40 text-xs text-secondary">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 py-2 border-y border-border-color text-xs text-secondary">
                     <div>
                       <span className="text-secondary-400 block font-semibold">Language</span>
                       Tamil (தமிழ்)
@@ -337,7 +337,7 @@ export default async function BooksPage() {
         </section>
 
         {/* Section: Literary Philosophy & Related Areas */}
-        <section className="mb-16 border-t border-color/40 pt-10 space-y-6">
+        <section className="mb-16 border-t border-border-color pt-10 space-y-6">
           <h2 className="font-playfair text-2xl md:text-3xl font-bold text-foreground">
             Explore Beyond the Books
           </h2>
@@ -378,7 +378,7 @@ export default async function BooksPage() {
         </section>
 
         {/* Frequently Asked Questions */}
-        <section className="mb-16 border-t border-color/40 pt-10 space-y-6">
+        <section className="mb-16 border-t border-border-color pt-10 space-y-6">
           <div className="flex items-center gap-2">
             <HelpCircle className="w-5 h-5 text-accent-primary" />
             <h2 className="font-playfair text-2xl md:text-3xl font-bold text-foreground">

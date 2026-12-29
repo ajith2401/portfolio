@@ -35,7 +35,7 @@ export default function NotFound() {
         The link may be old, or the page may have moved. Try one of these
         instead.
       </p>
-      <ul className="ink-index !mt-10 border-t border-color">
+      <ul className="ink-index !mt-10 border-t border-border-color">
         {PLACES.map((p) => (
           <li key={p.href}>
             <Link href={p.href} className="ink-index-link">

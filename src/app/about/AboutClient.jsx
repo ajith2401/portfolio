@@ -42,7 +42,7 @@ export default function AboutClient() {
         </p>
 
         {/* Entity Disambiguation Box */}
-        <div className="p-4 rounded-xl bg-tertiary/60 border border-color text-xs text-secondary leading-relaxed">
+        <div className="p-4 rounded-xl bg-tertiary/60 border border-border-color text-xs text-secondary leading-relaxed">
           <strong className="text-foreground">Not to be confused with:</strong> Ajithkumar R is an independent Indian author, poet, screenwriter, and software engineer based in Bengaluru. He is distinct from Tamil cinema actor Ajith Kumar (Thala) and Malayalam film editor and director B. Ajithkumar.
         </div>
       </section>
@@ -66,7 +66,7 @@ export default function AboutClient() {
         </ul>
       </nav>
 
-      <section id="engineering" className="mb-14 md:mb-16 scroll-mt-24 border-t border-color/40 pt-10">
+      <section id="engineering" className="mb-14 md:mb-16 scroll-mt-24 border-t border-border-color pt-10">
         <div className="flex items-center gap-3 mb-4">
           <Code2 className="w-6 h-6 text-accent-primary" />
           <h2 className="text-2xl md:text-3xl font-playfair font-bold text-foreground">
@@ -90,7 +90,7 @@ export default function AboutClient() {
           {coreSkills.map((skill) => (
             <span
               key={skill}
-              className="px-3.5 py-1.5 rounded-lg bg-tertiary text-foreground text-sm font-medium border border-color"
+              className="px-3.5 py-1.5 rounded-lg bg-tertiary text-foreground text-sm font-medium border border-border-color"
             >
               {skill}
             </span>
@@ -99,7 +99,7 @@ export default function AboutClient() {
       </section>
 
       {/* AI Architecture & Claude Certification */}
-      <section id="ai" className="mb-14 md:mb-16 scroll-mt-24 border-t border-color/40 pt-10">
+      <section id="ai" className="mb-14 md:mb-16 scroll-mt-24 border-t border-border-color pt-10">
         <div className="flex items-center gap-3 mb-4">
           <Sparkles className="w-6 h-6 text-accent-primary" />
           <h2 className="text-2xl md:text-3xl font-playfair font-bold text-foreground">
@@ -150,7 +150,7 @@ export default function AboutClient() {
       </section>
 
       {/* Public-Interest Technology */}
-      <section id="public-interest" className="mb-14 md:mb-16 scroll-mt-24 border-t border-color/40 pt-10">
+      <section id="public-interest" className="mb-14 md:mb-16 scroll-mt-24 border-t border-border-color pt-10">
         <div className="flex items-center gap-3 mb-4">
           <Users className="w-6 h-6 text-accent-primary" />
           <h2 className="text-2xl md:text-3xl font-playfair font-bold text-foreground">
@@ -198,7 +198,7 @@ export default function AboutClient() {
       </section>
 
       {/* Tamil Writer, Poet & Lyricist */}
-      <section id="writing" className="mb-14 md:mb-16 scroll-mt-24 border-t border-color/40 pt-10">
+      <section id="writing" className="mb-14 md:mb-16 scroll-mt-24 border-t border-border-color pt-10">
         <div className="flex items-center gap-3 mb-4">
           <BookOpen className="w-6 h-6 text-accent-primary" />
           <h2 className="text-2xl md:text-3xl font-playfair font-bold text-foreground">
@@ -228,7 +228,7 @@ export default function AboutClient() {
           </Link>
           <Link
             href="/books"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-tertiary border border-color text-foreground hover:bg-tertiary/80 transition-all text-sm font-medium"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-tertiary border border-border-color text-foreground hover:bg-tertiary/80 transition-all text-sm font-medium"
           >
             View 5 Published Books
             <ArrowRight className="w-4 h-4" />
@@ -237,7 +237,7 @@ export default function AboutClient() {
       </section>
 
       {/* Screenwriting & Filmmaking Exploration */}
-      <section id="film" className="mb-14 md:mb-16 scroll-mt-24 border-t border-color/40 pt-10">
+      <section id="film" className="mb-14 md:mb-16 scroll-mt-24 border-t border-border-color pt-10">
         <div className="flex items-center gap-3 mb-4">
           <Film className="w-6 h-6 text-accent-primary" />
           <h2 className="text-2xl md:text-3xl font-playfair font-bold text-foreground">
@@ -264,7 +264,7 @@ export default function AboutClient() {
           </Link>
           <Link
             href="/filmmaker"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-tertiary border border-color text-foreground hover:bg-tertiary/80 transition-all text-sm font-medium"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-tertiary border border-border-color text-foreground hover:bg-tertiary/80 transition-all text-sm font-medium"
           >
             Independent Filmmaking Vision
             <ArrowRight className="w-4 h-4" />
@@ -273,7 +273,7 @@ export default function AboutClient() {
       </section>
 
       {/* One Curiosity, Different Forms */}
-      <section id="curiosity" className="mb-14 md:mb-16 scroll-mt-24 border-t border-color/40 pt-10">
+      <section id="curiosity" className="mb-14 md:mb-16 scroll-mt-24 border-t border-border-color pt-10">
         <h2 className="text-2xl md:text-3xl font-playfair font-bold text-foreground mb-4">
           One Curiosity, Different Forms
         </h2>
@@ -292,7 +292,7 @@ export default function AboutClient() {
       </section>
 
       {/* Get in Touch CTA */}
-      <section id="contact" className="scroll-mt-24 border-t border-color/40 pt-10">
+      <section id="contact" className="scroll-mt-24 border-t border-border-color pt-10">
         <h2 className="text-2xl md:text-3xl font-playfair font-bold text-foreground mb-4">
           Get in Touch
         </h2>

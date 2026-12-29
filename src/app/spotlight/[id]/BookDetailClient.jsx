@@ -144,7 +144,7 @@ export default function BookDetailClient({ book: initialBook, relatedBooks = [] 
         
         {/* Content Tabs */}
         <div className="w-full mb-16 relative">
-          <div className="border-b border-color mb-8">
+          <div className="border-b border-border-color mb-8">
             <div className="flex overflow-x-auto">
               <button
                 className={`py-4 px-6 font-medium text-sm border-b-2 whitespace-nowrap ${
@@ -204,13 +204,13 @@ export default function BookDetailClient({ book: initialBook, relatedBooks = [] 
                 {book.poems.length > 0 ? (
                   <div className="space-y-8">
                     {book.poems.map((poem, index) => (
-                      <div key={index} className="border-b border-color pb-8 last:border-b-0">
+                      <div key={index} className="border-b border-border-color pb-8 last:border-b-0">
                         <h3 className="text-xl font-semibold text-primary-600 mb-4">{poem.title || 'Untitled Poem'}</h3>
                         <div className="prose max-w-none">
                           <MarkdownRenderer content={poem.content} />
                         </div>
                         {poem.translation && (
-                          <div className="mt-4 pt-4 border-t border-color">
+                          <div className="mt-4 pt-4 border-t border-border-color">
                             <h4 className="text-sm font-medium text-secondary-600 mb-2">Translation</h4>
                             <p className="text-secondary-700 italic">{poem.translation}</p>
                           </div>
@@ -230,7 +230,7 @@ export default function BookDetailClient({ book: initialBook, relatedBooks = [] 
                 {book.reviews.length > 0 ? (
                   <div className="space-y-6">
                     {book.reviews.map((review, index) => (
-                      <div key={index} className="border-b border-color pb-6 last:border-b-0">
+                      <div key={index} className="border-b border-border-color pb-6 last:border-b-0">
                         <div className="flex items-center justify-between mb-2">
                           <h3 className="font-semibold">{review.name || 'Anonymous'}</h3>
                           <div className="flex items-center">
@@ -263,7 +263,7 @@ export default function BookDetailClient({ book: initialBook, relatedBooks = [] 
           </div>
         </div>
         
-        <div className="w-full border-b border-color my-12 md:my-16" />
+        <div className="w-full border-b border-border-color my-12 md:my-16" />
         
         {/* Related Books */}
         {safeRelatedBooks.length > 0 && (
@@ -311,7 +311,7 @@ export default function BookDetailClient({ book: initialBook, relatedBooks = [] 
                       ) : null}
                     </div>
 
-                    <div className="w-full border-b border-color" />
+                    <div className="w-full border-b border-border-color" />
                   </div>
                 </Link>
               ))}

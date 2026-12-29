@@ -118,7 +118,7 @@ export default function WritingDetailClient({ writing, quillId, headings = [], r
 
         <ReaderShell headings={headings} lang={lang}>{children}</ReaderShell>
 
-        <div className="w-full border-b border-color my-12 md:my-16" />
+        <div className="w-full border-b border-border-color my-12 md:my-16" />
 
         <section className="mb-8 md:mb-14 mt-12" aria-labelledby="reviews-heading">
           <h2 id="reviews-heading" className="ink-section-h">Words About My Words</h2>
@@ -139,7 +139,7 @@ export default function WritingDetailClient({ writing, quillId, headings = [], r
 
         <RatingForm contentType="Writing" contentId={quillId} />
 
-        <div className="w-full border-b border-color my-12 md:my-16" />
+        <div className="w-full border-b border-border-color my-12 md:my-16" />
 
         <RelatedWorks related={related} />
       </div>

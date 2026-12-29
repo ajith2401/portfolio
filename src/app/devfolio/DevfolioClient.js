@@ -349,7 +349,7 @@ const DevfolioClient = ({ initialProjects = [] }) => {
               <button
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="p-1.5 sm:p-2 rounded-md border border-color disabled:opacity-50 disabled:cursor-not-allowed text-foreground hover:bg-[var(--bg-tertiary)] transition-colors"
+                className="p-1.5 sm:p-2 rounded-md border border-border-color disabled:opacity-50 disabled:cursor-not-allowed text-foreground hover:bg-[var(--bg-tertiary)] transition-colors"
                 aria-label="Previous page"
               >
                 <span className="text-sm sm:text-base">←</span>
@@ -379,7 +379,7 @@ const DevfolioClient = ({ initialProjects = [] }) => {
               <button
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="p-1.5 sm:p-2 rounded-md border border-color disabled:opacity-50 disabled:cursor-not-allowed text-foreground hover:bg-[var(--bg-tertiary)] transition-colors"
+                className="p-1.5 sm:p-2 rounded-md border border-border-color disabled:opacity-50 disabled:cursor-not-allowed text-foreground hover:bg-[var(--bg-tertiary)] transition-colors"
                 aria-label="Next page"
               >
                 <span className="text-sm sm:text-base">→</span>

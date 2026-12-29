@@ -146,7 +146,7 @@ class ErrorBoundary extends React.Component {
 
               <Link
                 href="/"
-                className="w-full flex items-center justify-center gap-2 border border-color text-primary px-6 py-3 rounded-lg hover:bg-[var(--bg-tertiary)] transition-colors font-medium"
+                className="w-full flex items-center justify-center gap-2 border border-border-color text-primary px-6 py-3 rounded-lg hover:bg-[var(--bg-tertiary)] transition-colors font-medium"
               >
                 <Home className="w-4 h-4" />
                 Return Home
@@ -154,7 +154,7 @@ class ErrorBoundary extends React.Component {
             </div>
 
             {/* Support Link */}
-            <div className="mt-6 pt-6 border-t border-color">
+            <div className="mt-6 pt-6 border-t border-border-color">
               <p className="text-sm text-[var(--text-secondary)] mb-3">
                 Still having trouble?
               </p>
