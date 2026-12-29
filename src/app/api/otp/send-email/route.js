@@ -5,6 +5,7 @@ import connectDB from '@/lib/db';
 import { OTP } from '@/models/otp.model';
 import { getClientIP } from '@/lib/rateLimit';
 import { rateLimitShared } from '@/lib/sharedRateLimit';
+import { parseSingleEmail } from '@/lib/email-address';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -35,11 +36,19 @@ export async function POST(request) {
       );
     }
 
-    const { email } = await request.json();
+    const { email: rawEmail } = await request.json();
     
-    if (!email) {
+    if (!rawEmail) {
       return NextResponse.json(
         { success: false, message: 'Email is required' },
+        { status: 400 }
+      );
+    }
+    
+    const email = parseSingleEmail(rawEmail);
+    if (!email) {
+      return NextResponse.json(
+        { success: false, message: 'Enter a single valid email address' },
         { status: 400 }
       );
     }
